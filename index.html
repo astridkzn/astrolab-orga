@@ -100,6 +100,17 @@ fieldset.pk{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1
 .gtab tr[data-guest]{cursor:pointer}
 .gtab tr[data-guest]:active{background:var(--l)}
 #gwrap .pop{left:auto;right:0}
+.gtab td.ed{cursor:text;padding:0}
+.gtab td.ed span{display:block;min-height:44px;line-height:44px;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px}
+.gtab td.ed:hover span{background:var(--l)}
+.gtab td.ed.on{padding:4px}
+@media(max-width:767px){
+#gsum{padding:12px}
+#gsum .gs3{grid-template-columns:repeat(3,1fr);gap:10px}
+#gsum h2{font-size:11px;margin:0 0 4px;line-height:1.2}
+#gsum .big{font-size:18px}
+#gsum .pb{height:5px;margin-top:6px}
+}
 .k:focus-visible,.btn:focus-visible,.x:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 main{max-width:none;margin:0;padding:20px 16px 100px}
 h1{margin:0 0 14px;font-size:26px;color:var(--h)}
@@ -467,13 +478,13 @@ const tw = t => cvx.measureText(t).width + 18;
 /* ---- Festivaliers : récap, recherche, tri, filtres ---- */
 const nz = v => String(v ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 let gq = '', gs = null, gf = {};
-const GF = [['name','Nom','t'], ['first_name','Prénom','t'], ['phone','Numéro','t'], ['whatsapp','WhatsApp','b'],
-  ['ticket_taken','Place prise','b'], ['inside','Intérieur','b'], ['amount_paid','Montant','m'], ['allergies','Allergies','o'], ['invited_by','Invité par','s'], ['note','Note','o']];
+const GF = [['whatsapp','WhatsApp','b'],
+  ['ticket_taken','Place prise','b'], ['inside','Intérieur','b'], ['allergies','Allergies','o'], ['invited_by','Invité par','s'], ['note','Note','o']];
 function gsum(){
   const g = S.guests, p = g.filter(x => x.ticket_taken).length, n = g.filter(x => x.inside).length;
   const bar = v => `<div class="pb"><i style="width:${Math.min(100, v)}%"></i></div>`;
   return `<div class="gs3"><div><h2>Places prises</h2><div class="big">${p} / ${CAP}</div>${bar(p / CAP * 100)}</div>
-    <div><h2>Place intérieur</h2><div class="big">${n} / ${CAP_IN}</div>${bar(n / CAP_IN * 100)}</div>
+    <div><h2>Places intérieures</h2><div class="big">${n} / ${CAP_IN}</div>${bar(n / CAP_IN * 100)}</div>
     <div><h2>Nombre d’invités</h2><div class="big">${g.length}</div></div></div>`;
 }
 function gRows(){
@@ -489,7 +500,9 @@ function gRows(){
       return (v === 'y') === filled(g[k]);
     });
   });
-  if (gs) r.sort((a, b) => (nz(a.name) + ' ' + nz(a.first_name)).localeCompare(nz(b.name) + ' ' + nz(b.first_name), 'fr') * (gs === 'za' ? -1 : 1));
+  const nm = (a, b) => (nz(a.name) + ' ' + nz(a.first_name)).localeCompare(nz(b.name) + ' ' + nz(b.first_name), 'fr');
+  if (gs === 'az' || gs === 'za') r.sort((a, b) => nm(a, b) * (gs === 'za' ? -1 : 1));
+  else if ((gs === 'mp' || gs === 'pm') && hasAmt()) r.sort((a, b) => ((+b.amount_paid || 0) - (+a.amount_paid || 0)) * (gs === 'pm' ? -1 : 1) || nm(a, b));
   return r;
 }
 const GW = {name:150, first_name:150, phone:110, whatsapp:90, ticket_taken:100, inside:90, amount_paid:80, allergies:170, invited_by:140, note:240};
@@ -497,7 +510,7 @@ const GM = ['name', 'first_name', 'ticket_taken', 'amount_paid', 'invited_by'];
 function gro(r, [k, , ty]){
   const v = r[k];
   if (ty === 'bool') return v ? '✓' : '';
-  if (ty === 'num') return +v > 0 ? esc(v) : '';
+  if (ty === 'num') return +v > 0 ? esc(v) + ' €' : '';
   return esc(v);
 }
 function gtable(){
@@ -508,14 +521,16 @@ function gtable(){
     <thead><tr>${c.map(x => `<th>${x[1]}</th>`).join('')}${m ? '' : '<th></th>'}</tr></thead><tbody>` +
     (rows.length ? rows.map(r => m
       ? `<tr data-guest="${r.id}">${c.map(x => `<td class="${x[2] === 'bool' ? 'c' : ''}">${gro(r, x)}</td>`).join('')}</tr>`
-      : `<tr>${c.map(x => `<td class="${x[2] === 'bool' ? 'c' : ''}">${fld('guests', r, x)}</td>`).join('')}
+      : `<tr>${c.map(x => x[2] === 'bool' ? `<td class="c">${fld('guests', r, x)}</td>` : `<td class="ed" data-ed="${r.id}:${x[0]}" title="Cliquer pour modifier"><span>${gro(r, x) || '&nbsp;'}</span></td>`).join('')}
       <td><button class="x" data-del="guests:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
       : `<tr><td colspan="${c.length + 1}" class="mu" style="padding:16px">Aucun invité à afficher.</td></tr>`) + `</tbody></table></div>`;
 }
-const gUpdate = () => { const g = $('gt'); if (g) g.innerHTML = gtable(); };
+const gUpdate = () => { const g = $('gt'); if (g) g.innerHTML = gtable(); const p = $('gsortp'); if (p) p.innerHTML = gsortp(); };
+const hasAmt = () => S.guests.some(x => +x.amount_paid > 0);
 function gsortp(){
-  return [['', 'Ordre d’ajout'], ['az', 'A → Z'], ['za', 'Z → A']].map(([k, l]) =>
-    `<label><input type="radio" name="gsort" data-gs="${k}" ${(gs || '') === k ? 'checked' : ''}>${l}</label>`).join('');
+  const o = [['', 'Ordre d’ajout'], ['az', 'A → Z'], ['za', 'Z → A']];
+  if (hasAmt()) o.push(['mp', 'Montant : du + au -'], ['pm', 'Montant : du - au +']);
+  return o.map(([k, l]) => `<label><input type="radio" name="gsort" data-gs="${k}" ${(gs || '') === k ? 'checked' : ''}>${l}</label>`).join('');
 }
 function gfp(){
   return GF.map(([k, l, ty]) => {
@@ -622,6 +637,30 @@ $('gmodal').addEventListener('click', async e => {
     logAct('a supprimé', 'guests', lbl(S.guests.find(x => x.id === GM_ID)));
     S.guests = S.guests.filter(x => x.id !== GM_ID); closeGuest(); refresh(); gUpdate();
   }
+});
+
+/* ---- Édition au clic dans le tableau des festivaliers ---- */
+function editCell(td0){
+  const key = td0.dataset.ed, act = document.activeElement;
+  if (act && act.closest && act.closest('td.ed.on')) act.blur();
+  gUpdate();
+  const td = document.querySelector(`td.ed[data-ed="${key}"]`); if (!td) return;
+  const [id, k] = key.split(':'), r = S.guests.find(x => x.id === id), col = CFG.guests.cols.find(x => x[0] === k);
+  if (!r || !col) return;
+  td.classList.add('on'); td.innerHTML = fld('guests', r, col);
+  const i = td.querySelector('input,select'); i.focus(); if (i.select) i.select();
+}
+$('app').addEventListener('keydown', e => {
+  if (!e.target.closest || !e.target.closest('td.ed')) return;
+  if (e.key === 'Enter'){ e.preventDefault(); e.target.blur(); }
+  else if (e.key === 'Escape'){ e.stopPropagation(); if (e.target.defaultValue !== undefined && e.target.tagName === 'INPUT') e.target.value = e.target.defaultValue; gUpdate(); }
+});
+$('app').addEventListener('focusout', e => {
+  if (e.target.closest && e.target.closest('td.ed.on')) setTimeout(() => { if (!(document.activeElement && document.activeElement.closest('td.ed.on'))) gUpdate(); }, 0);
+});
+$('app').addEventListener('mousedown', e => {
+  const ed = e.target.closest('td.ed:not(.on)');
+  if (ed && !mob() && e.button === 0){ e.preventDefault(); editCell(ed); }
 });
 
 /* ---- Actions ---- */
