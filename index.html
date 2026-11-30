@@ -168,7 +168,7 @@ const CFG = {
   budget_lines:{order:'created_at', def:{label:'Nouvelle ligne', pole:'global', kind:'depense'}, cols:[
     ['label','Ligne','text'], ['pole','Pôle','sel',POLE_OPT], ['kind','Type','sel',{depense:'Dépense', revenu:'Revenu'}],
     ['estimated','Estimé (€)','num'], ['actual','Réel (€)','num'], ['note','Note','text']]},
-  guests:{order:'created_at', def:{whatsapp:false}, cols:[
+  guests:{order:'created_at', def:{name:'', whatsapp:false}, cols:[
     ['name','Nom','text'], ['first_name','Prénom','text'], ['phone','Numéro','text'], ['whatsapp','WhatsApp','bool'],
     ['ticket_taken','Place prise','bool'], ['inside','Intérieur','bool'], ['amount_paid','Montant (€)','num'],
     ['allergies','Allergies','text'], ['invited_by','Invité par','sel',INV], ['note','Note (300 max)','text',{max:300}]]},
