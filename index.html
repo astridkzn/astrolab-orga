@@ -9,12 +9,27 @@
 :root{--c:#1b1530;--l:#2a2046;--m:#b4aacd;--ac:#a78bfa}
 *{box-sizing:border-box}
 body{margin:0;background:#0f0b19;color:#ece8f7;font:15px/1.4 Inter,system-ui,sans-serif}
-nav{position:sticky;top:0;z-index:5;background:#110d1d;display:flex;gap:8px;align-items:center;padding:10px 16px;overflow-x:auto}
-nav b{font-size:19px;color:#fff;margin-right:10px}
-.k{flex:none;min-height:44px;border:0;border-radius:99px;background:var(--c);color:#c9c0e0;font:inherit;padding:0 16px;cursor:pointer}
+nav{display:none}
+#fab{display:flex;position:fixed;left:16px;bottom:16px;width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:#0f0b19;align-items:center;justify-content:center;cursor:pointer;z-index:20;box-shadow:0 4px 16px #0008}
+nav.open{display:flex;flex-direction:column;gap:4px;position:fixed;left:16px;bottom:84px;z-index:20;background:#110d1d;border:1px solid var(--l);border-radius:16px;padding:8px;min-width:230px}
+.lo{display:none}
+.k{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;border:0;border-radius:12px;background:none;color:#c9c0e0;font:inherit;padding:0 11px;cursor:pointer;white-space:nowrap;text-align:left}
+.k svg{flex:none}
+.k:hover{background:var(--c)}
 .k.on{background:var(--l);color:#fff}
+.k.out{background:#fff;color:#0f0b19;margin-top:8px;font-weight:600}
+.k.out:hover{background:#e9e5f5}
+@media(min-width:768px){
+body.in{padding-left:64px}
+#fab{display:none}
+nav{display:flex;flex-direction:column;gap:4px;position:fixed;left:0;top:0;bottom:0;width:64px;padding:10px;background:#110d1d;overflow:hidden;z-index:20;transition:width .18s}
+nav:hover,nav:focus-within{width:220px}
+.lo{display:flex;align-items:center;gap:14px;color:#fff;font-weight:700;font-size:18px;height:44px;padding:0 11px;margin-bottom:12px;white-space:nowrap}
+main{padding-bottom:60px}
+}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
 .k:focus-visible,.btn:focus-visible,.x:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 100px}
 h1{margin:0 0 14px;font-size:26px;color:#fff}
 h2{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--m)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:14px}
@@ -104,6 +119,7 @@ const loadAll = () => Promise.all(Object.keys(CFG).map(load));
 
 /* ---- Connexion par mot de passe d'équipe ---- */
 function login(){
+  document.body.classList.remove('in');
   $('app').innerHTML = `<form id="lf" class="lg"><h1>Astrolab</h1>
     <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe" required>
     <button class="btn">Entrer</button><p id="er" class="mu"></p></form>`;
@@ -188,10 +204,24 @@ function view(){
   if (tab === 'guests') return `<h1>Festivaliers</h1><div class="grid"><div class="card" id="gs">${places()}</div></div>${tbl('guests')}`;
   return `<h1>Comptes rendus</h1>${tbl('meetings')}`;
 }
+const ic = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  logo: ic('<path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9L17 19l-5-3.1L7 19l1.4-5.8L4 9.3l5.8-.7z"/>'),
+  dash: ic('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+  retro: ic('<rect x="3" y="4" width="10" height="4" rx="1.5"/><rect x="8" y="10" width="13" height="4" rx="1.5"/><rect x="5" y="16" width="9" height="4" rx="1.5"/>'),
+  budget: ic('<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3.5 3.5 0 0 0-3-1.5c-2 0-3.5 1.6-3.5 4s1.5 4 3.5 4a3.5 3.5 0 0 0 3-1.5M7 11h6M7 13h6"/>'),
+  guests: ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c1.9.7 3.2 2.4 3.5 5.2"/>'),
+  meetings: ic('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+  out: ic('<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>'),
+  menu: ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  close: ic('<path d="M6 6l12 12M18 6L6 18"/>')
+};
 function render(){
-  $('app').innerHTML = `<nav><b>Astrolab</b>${Object.entries(TABS).map(([k, n]) =>
-    `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}
-    <button class="k" data-out="1">Quitter</button></nav><main>${view()}</main>`;
+  document.body.classList.add('in');
+  $('app').innerHTML = `<nav id="nav"><div class="lo">${IC.logo}<span>Astrolab</span></div>${Object.entries(TABS).map(([k, n]) =>
+    `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}
+    <button class="k out" style="margin-top:auto" data-out="1">${IC.out}<span>Quitter</span></button></nav>
+    <button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main>${view()}</main>`;
 }
 function refresh(){
   [['tot', tot], ['gs', places], ['gantt', gantt]].forEach(([id, f]) => { const e = $(id); if (e) e.innerHTML = f(); });
@@ -211,7 +241,8 @@ $('app').addEventListener('change', async e => {
 $('app').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.tab){ tab = d.tab; render(); }
+  if (d.menu){ const o = $('nav').classList.toggle('open'); b.setAttribute('aria-expanded', o); b.innerHTML = o ? IC.close : IC.menu; }
+  else if (d.tab){ tab = d.tab; render(); }
   else if (d.out){ await db.auth.signOut(); login(); }
   else if (d.add){
     const {data, error} = await db.from(d.add).insert(CFG[d.add].def).select().single();
