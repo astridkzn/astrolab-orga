@@ -56,7 +56,9 @@ main.rt{max-width:none;margin:0;height:100dvh;display:flex;flex-direction:column
 #modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 #modal.on{display:flex}
 .md{background:var(--c);border-radius:16px;width:100%;max-width:480px;max-height:100%;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
-.mh{display:flex;justify-content:space-between;align-items:center}
+.mh{display:flex;justify-content:flex-end}
+.f[hidden]{display:none}
+.dr.one{grid-template-columns:1fr}
 .mh h2{margin:0;font-size:18px;color:#fff}
 .f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--m)}
 .dr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -317,11 +319,11 @@ function openTask(t, pre = {}){
   M = t ? t.id : null;
   const v = t || {title:'', description:'', poles:pre.poles || [], start_date:pre.start || today(), end_date:'', assignee:''};
   const one = !t || v.end_date === v.start_date, sel = v.poles || [];
-  $('modal').innerHTML = `<form class="md" id="mf"><div class="mh"><h2>${t ? 'Modifier la tâche' : 'Nouvelle tâche'}</h2>${t ? `<button type="button" class="x" data-mdel="1" aria-label="Supprimer la tâche">${IC.trash}</button>` : ''}</div>
+  $('modal').innerHTML = `<form class="md" id="mf">${t ? `<div class="mh"><button type="button" class="x" data-mdel="1" aria-label="Supprimer la tâche">${IC.trash}</button></div>` : ''}
     <label class="f">Titre<input id="m-title" value="${esc(v.title)}" required></label>
     <label class="f">Description (optionnel)<textarea id="m-desc" rows="3" style="min-width:0">${esc(v.description)}</textarea></label>
-    <div class="dr"><label class="f">Début<input id="m-start" type="date" value="${v.start_date || ''}" required></label>
-    <label class="f">Fin<input id="m-end" type="date" value="${one ? '' : v.end_date}" ${one ? 'disabled' : ''}></label></div>
+    <div class="dr${one ? ' one' : ''}" id="m-dr"><label class="f"><span id="m-sl">${one ? 'Date' : 'Début'}</span><input id="m-start" type="date" value="${v.start_date || ''}" required></label>
+    <label class="f" id="m-endw" ${one ? 'hidden' : ''}>Fin<input id="m-end" type="date" value="${one ? '' : v.end_date}"></label></div>
     <label class="ck"><input type="checkbox" id="m-one" ${one ? 'checked' : ''}>Jour unique (pas de date de fin)</label>
     <fieldset class="pk"><legend>Pôles</legend>${['global', ...ORDER].map(k => `<label><input type="checkbox" data-p="${k}" ${sel.includes(k) ? 'checked' : ''}>${POLES[k][0]}</label>`).join('')}</fieldset>
     <label class="f">Responsable (optionnel)<input id="m-who" value="${esc(v.assignee)}"></label>
@@ -356,7 +358,10 @@ $('modal').addEventListener('click', async e => {
 });
 $('modal').addEventListener('change', e => {
   const i = e.target;
-  if (i.id === 'm-one'){ $('m-end').disabled = i.checked; if (i.checked) $('m-end').value = ''; }
+  if (i.id === 'm-one'){
+    $('m-endw').hidden = i.checked; $('m-dr').classList.toggle('one', i.checked);
+    $('m-sl').textContent = i.checked ? 'Date' : 'Début'; if (i.checked) $('m-end').value = '';
+  }
   if (i.dataset.p && i.checked) document.querySelectorAll('#modal [data-p]').forEach(x => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
