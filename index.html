@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrolab · orga</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--c:#1b1530;--l:#2a2046;--m:#b4aacd;--ac:#a78bfa}
+*{box-sizing:border-box}
+body{margin:0;background:#0f0b19;color:#ece8f7;font:15px/1.4 Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:#110d1d;display:flex;gap:8px;align-items:center;padding:10px 16px;overflow-x:auto}
+nav b{font-size:19px;color:#fff;margin-right:10px}
+.k{flex:none;min-height:44px;border:0;border-radius:99px;background:var(--c);color:#c9c0e0;font:inherit;padding:0 16px;cursor:pointer}
+.k.on{background:var(--l);color:#fff}
+.k:focus-visible,.btn:focus-visible,.x:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{margin:0 0 14px;font-size:26px;color:#fff}
+h2{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--c);border-radius:14px;padding:18px;overflow-x:auto}
+.big{font-size:28px;font-weight:700}
+.mu{color:var(--m)}
+.pb{height:8px;border-radius:99px;background:var(--l);margin-top:10px}
+.pb i{display:block;height:8px;border-radius:99px;background:var(--ac)}
+.tw{overflow-x:auto;background:var(--c);border-radius:14px;padding:8px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th{text-align:left;color:var(--m);font-size:13px;font-weight:600;padding:8px}
+td{padding:4px}
+input,select,textarea{width:100%;min-height:44px;background:#120e20;border:1px solid #3a2f5c;border-radius:8px;color:#ece8f7;font:inherit;padding:0 10px}
+textarea{padding:10px;min-width:260px}
+input[type=checkbox]{width:22px;min-height:22px}
+.btn{min-height:44px;border:0;border-radius:8px;background:var(--ac);color:#0f0b19;font:inherit;font-weight:600;padding:0 18px;cursor:pointer}
+.x{min-height:44px;min-width:44px;background:none;border:0;color:var(--m);cursor:pointer;font-size:16px}
+.lg{max-width:340px;margin:20vh auto;display:flex;flex-direction:column;gap:12px;padding:0 16px}
+.gt{min-width:720px}
+.gm,.gr{display:flex;align-items:center}
+.gr{border-top:1px solid var(--l);padding:6px 0}
+.gl{width:190px;flex:none;display:flex;gap:8px;align-items:center;font-size:14px;padding-right:8px;overflow:hidden;white-space:nowrap}
+.gl i{width:10px;height:10px;border-radius:50%;flex:none}
+.gb{flex:1;position:relative;height:30px}
+.gm .gb{display:flex;height:auto;color:var(--m);font-size:13px}
+.bar{position:absolute;top:2px;height:26px;border-radius:7px;color:#0f0b19;font-size:12px;font-weight:600;padding:5px 8px;overflow:hidden;white-space:nowrap}
+.lgd{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-bottom:12px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dl{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+.dl i{width:10px;height:10px;border-radius:50%;flex:none}
+.dl span{flex:1}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;background:#3a2f10;color:#fcd34d;border-radius:8px;padding:12px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="alert"></div>
+<script>
+/* ---- À MODIFIER : l'e-mail du compte partagé créé dans Supabase, et le nombre de places ---- */
+const TEAM_EMAIL = 'astrolabfestival@gmail.com';
+const CAP = 90;
+/* ------------------------------------------------------------------------------------------- */
+const SB_URL = 'https://knbgatdgjcukdwzvcvgg.supabase.co';
+const SB_KEY = 'sb_publishable_L54cqw6EMnpLGrCl7U2Y8A_hN8j0Qsm';
+const db = supabase.createClient(SB_URL, SB_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur = n => new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:0}).format(n || 0);
+const sum = (a, k) => a.reduce((s, x) => s + (+x[k] || 0), 0);
+const P = d => new Date(d + 'T00:00');
+const fd = d => d ? P(d).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}) : '';
+const today = () => new Date().toISOString().slice(0, 10);
+function toast(m){ const t = $('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
+
+const POLES = {
+  global:['Global','#ffffff'], programmation:['Programmation','#a78bfa'], catering:['Catering','#fb923c'],
+  communication:['Communication','#38bdf8'], prestas:['Prestas','#facc15'], logistique:['Logistique','#4ade80'],
+  scenographie:['Scénographie','#f472b6']
+};
+const POLE_OPT = Object.fromEntries(Object.entries(POLES).map(([k, v]) => [k, v[0]]));
+
+/* Une table = une liste de colonnes [clé, libellé, type, options] */
+const CFG = {
+  tasks:{order:'end_date', def:{title:'Nouvelle tâche', pole:'global'}, cols:[
+    ['title','Tâche','text'], ['pole','Pôle','sel',POLE_OPT], ['start_date','Début','date'],
+    ['end_date','Fin','date'], ['assignee','Responsable','text'], ['done','Fait','bool']]},
+  budget_lines:{order:'created_at', def:{label:'Nouvelle ligne', pole:'global', kind:'depense'}, cols:[
+    ['label','Ligne','text'], ['pole','Pôle','sel',POLE_OPT], ['kind','Type','sel',{depense:'Dépense', revenu:'Revenu'}],
+    ['estimated','Estimé (€)','num'], ['actual','Réel (€)','num'], ['note','Note','text']]},
+  guests:{order:'created_at', def:{name:'Nouveau·elle invité·e'}, cols:[
+    ['name','Nom','text'], ['contact','Contact','text'], ['ticket_taken','Place prise','bool'],
+    ['amount_paid','Payé (€)','num'], ['note','Note','text']]},
+  meetings:{order:'meeting_date', def:{title:'Réunion', meeting_date:today()}, cols:[
+    ['meeting_date','Date','date'], ['title','Titre','text'], ['content','Compte rendu','area']]}
+};
+const S = {tasks:[], budget_lines:[], guests:[], meetings:[]};
+let tab = 'dash';
+
+/* ---- Données ---- */
+async function load(t){
+  const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
+  if (error) return toast(error.message);
+  S[t] = data;
+}
+const loadAll = () => Promise.all(Object.keys(CFG).map(load));
+
+/* ---- Connexion par mot de passe d'équipe ---- */
+function login(){
+  $('app').innerHTML = `<form id="lf" class="lg"><h1>Astrolab</h1>
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe" required>
+    <button class="btn">Entrer</button><p id="er" class="mu"></p></form>`;
+  $('lf').onsubmit = async e => {
+    e.preventDefault();
+    const {error} = await db.auth.signInWithPassword({email:TEAM_EMAIL, password:$('pw').value});
+    if (error) $('er').textContent = 'Mot de passe incorrect.'; else enter();
+  };
+}
+async function enter(){
+  await loadAll(); render();
+  db.channel('live').on('postgres_changes', {event:'*', schema:'public'}, p => {
+    if (!CFG[p.table]) return;
+    load(p.table).then(() => { if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render(); });
+  }).subscribe();
+}
+
+/* ---- Vues ---- */
+function tot(){
+  const L = S.budget_lines, f = k => L.filter(x => x.kind === k);
+  return `<div class="card"><h2>Dépenses</h2><div class="big">${eur(sum(f('depense'),'actual'))}</div>
+      <div class="mu">sur ${eur(sum(f('depense'),'estimated'))} estimés</div></div>
+    <div class="card"><h2>Revenus</h2><div class="big">${eur(sum(f('revenu'),'actual'))}</div>
+      <div class="mu">sur ${eur(sum(f('revenu'),'estimated'))} estimés</div></div>`;
+}
+function places(){
+  const n = S.guests.filter(x => x.ticket_taken).length;
+  return `<h2>Places prises</h2><div class="big">${n} / ${CAP}</div>
+    <div class="pb"><i style="width:${Math.min(100, n / CAP * 100)}%"></i></div>
+    <div class="mu" style="margin-top:8px">${eur(sum(S.guests,'amount_paid'))} encaissés auprès des festivaliers</div>`;
+}
+function next(){
+  const L = S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today())
+    .sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 8);
+  return `<h2>Prochaines échéances</h2>` + (L.length ? L.map(x =>
+    `<div class="dl"><i style="background:${(POLES[x.pole] || POLES.global)[1]}"></i><span>${esc(x.title)}</span>
+     <span class="mu" style="flex:none">${fd(x.end_date)}</span><b>${esc(x.assignee || 'Tout le monde')}</b></div>`).join('')
+    : '<p class="mu">Aucune échéance à venir. Ajoute des tâches avec une date de fin dans le rétroplanning.</p>');
+}
+function gantt(){
+  const T = S.tasks.filter(x => x.start_date && x.end_date);
+  if (!T.length) return '<p class="mu">Ajoute des tâches avec une date de début et de fin pour voir le rétroplanning.</p>';
+  const mn = new Date(Math.min(...T.map(x => +P(x.start_date)))), mx = new Date(Math.max(...T.map(x => +P(x.end_date))));
+  const a = new Date(mn.getFullYear(), mn.getMonth(), 1), z = new Date(mx.getFullYear(), mx.getMonth() + 1, 1), span = z - a;
+  let m = '';
+  for (let d = new Date(a); d < z; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) {
+    const n = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+    m += `<div style="width:${(n - d) / span * 100}%">${d.toLocaleDateString('fr-FR', {month:'short', year:'2-digit'})}</div>`;
+  }
+  const order = Object.keys(POLES);
+  const rows = [...T].sort((x, y) => order.indexOf(x.pole) - order.indexOf(y.pole) || (x.start_date > y.start_date ? 1 : -1)).map(x => {
+    const col = (POLES[x.pole] || POLES.global)[1];
+    const left = (P(x.start_date) - a) / span * 100, w = Math.max((P(x.end_date) - P(x.start_date) + 864e5) / span * 100, 1.5);
+    return `<div class="gr"><div class="gl" title="${esc(x.title)}"><i style="background:${col}"></i>${esc(x.title)}</div>
+      <div class="gb"><div class="bar" style="left:${left}%;width:${w}%;background:${col};opacity:${x.done ? .45 : 1}"
+      title="${fd(x.start_date)} – ${fd(x.end_date)}">${esc(x.assignee || '')}</div></div></div>`;
+  }).join('');
+  return `<div class="gt"><div class="gm"><div class="gl"></div><div class="gb">${m}</div></div>${rows}</div>`;
+}
+function fld(t, r, [k, l, ty, o]){
+  const v = r[k] ?? '', a = `data-t="${t}" data-id="${r.id}" data-k="${k}" data-ty="${ty}" aria-label="${l}"`;
+  if (ty === 'bool') return `<input type="checkbox" ${a} ${r[k] ? 'checked' : ''}>`;
+  if (ty === 'sel') return `<select ${a}>${Object.entries(o).map(([x, n]) => `<option value="${x}" ${x === v ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  if (ty === 'area') return `<textarea ${a} rows="3">${esc(v)}</textarea>`;
+  return `<input ${a} type="${ty === 'num' ? 'number' : ty === 'date' ? 'date' : 'text'}" ${ty === 'num' ? 'step="any"' : ''} value="${esc(v)}">`;
+}
+function tbl(t){
+  const c = CFG[t];
+  return `<div class="tw"><table><thead><tr>${c.cols.map(x => `<th>${x[1]}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${S[t].map(r => `<tr>${c.cols.map(x => `<td>${fld(t, r, x)}</td>`).join('')}
+    <td><button class="x" data-del="${t}:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')}
+    </tbody></table></div><button class="btn" data-add="${t}">Ajouter une ligne</button>`;
+}
+const TABS = {dash:'Dashboard', retro:'Rétroplanning', budget:'Budget', guests:'Festivaliers', meetings:'Comptes rendus'};
+function view(){
+  if (tab === 'dash') return `<h1>Vue globale</h1><div class="grid" id="tot">${tot()}</div>
+    <div class="grid"><div class="card" id="gs">${places()}</div><div class="card">${next()}</div></div>`;
+  if (tab === 'retro') return `<h1>Rétroplanning</h1>
+    <div class="lgd">${Object.values(POLES).map(p => `<span><i style="background:${p[1]}"></i>${p[0]}</span>`).join('')}</div>
+    <div class="card" id="gantt" style="margin-bottom:14px">${gantt()}</div>${tbl('tasks')}`;
+  if (tab === 'budget') return `<h1>Budget</h1><div class="grid" id="tot">${tot()}</div>${tbl('budget_lines')}`;
+  if (tab === 'guests') return `<h1>Festivaliers</h1><div class="grid"><div class="card" id="gs">${places()}</div></div>${tbl('guests')}`;
+  return `<h1>Comptes rendus</h1>${tbl('meetings')}`;
+}
+function render(){
+  $('app').innerHTML = `<nav><b>Astrolab</b>${Object.entries(TABS).map(([k, n]) =>
+    `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${n}</button>`).join('')}
+    <button class="k" data-out="1">Quitter</button></nav><main>${view()}</main>`;
+}
+function refresh(){
+  [['tot', tot], ['gs', places], ['gantt', gantt]].forEach(([id, f]) => { const e = $(id); if (e) e.innerHTML = f(); });
+}
+
+/* ---- Actions ---- */
+$('app').addEventListener('change', async e => {
+  const d = e.target.dataset; if (!d.t) return;
+  let v = d.ty === 'bool' ? e.target.checked : e.target.value;
+  if (d.ty === 'num') v = v === '' ? 0 : +v;
+  if (d.ty === 'date' && v === '') v = null;
+  const r = S[d.t].find(x => x.id === d.id); if (!r) return;
+  r[d.k] = v; refresh();
+  const {error} = await db.from(d.t).update({[d.k]: v}).eq('id', d.id);
+  if (error) toast('Modification non enregistrée : ' + error.message);
+});
+$('app').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab){ tab = d.tab; render(); }
+  else if (d.out){ await db.auth.signOut(); login(); }
+  else if (d.add){
+    const {data, error} = await db.from(d.add).insert(CFG[d.add].def).select().single();
+    if (error) return toast(error.message);
+    S[d.add].push(data); render();
+  } else if (d.del){
+    const [t, id] = d.del.split(':');
+    if (!confirm('Supprimer cette ligne ?')) return;
+    const {error} = await db.from(t).delete().eq('id', id);
+    if (error) return toast(error.message);
+    S[t] = S[t].filter(x => x.id !== id); render();
+  }
+});
+
+db.auth.getSession().then(({data}) => data.session ? enter() : login());
+</script>
+</body>
+</html>
