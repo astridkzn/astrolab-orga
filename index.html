@@ -300,6 +300,8 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac);padding:0;ba
 .ctab td.ed span .st-b,.ctab .st-b{display:inline-block;min-height:0;line-height:1.5}.btab .acts .x{display:inline-grid;place-items:center;vertical-align:middle}.ctab td.num,.ctab td.neg,.ctab td.pos{padding-right:22px}@media(max-width:760px){.ctab .st-b{font-size:11px;padding:2px 7px}.ctab td{padding-left:6px;padding-right:6px}}
 .cht{max-width:760px;display:block;margin:auto}
 @media(min-width:1100px){.cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.bw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.bw .bbar{margin-top:0}}
+body .btab tbody tr:nth-child(even){background:transparent}
+.btab tr.sub td{background:color-mix(in srgb,var(--pc) 9%,var(--c))}
 .st-b{vertical-align:middle}.bsub{font:600 14px var(--mono,inherit);margin:18px 0 6px;color:var(--m)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -377,6 +379,18 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
   @keyframes dotin{from{opacity:0}to{opacity:1}}@keyframes grow{from{opacity:0}to{opacity:1}}@keyframes glow{0%,100%{opacity:1}}
   .card:hover,.dc:hover,.kcard:hover,.k:hover,.tk:hover:not(.dragging),.k:hover svg,.dc:hover .dty{transform:none!important}
 }
+@media(min-width:769px){
+.btab{font-size:11px}.btab th{font-size:10px;padding:6px 6px;text-transform:uppercase;letter-spacing:.04em}
+.btab td{height:28px;padding:0 6px}.btab td.ed{padding:0 6px}.btab td.ed.on{padding:2px}
+.btab td.ed span{min-height:26px;line-height:26px}.btab td.ed input{font-size:11px;min-height:24px;padding:2px 5px}
+.btab tr.cat td{height:28px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-top:12px solid var(--c)}
+.btab tbody tr:first-child td{border-top:0}
+.btab tr.sub td{height:26px;font-weight:700;border-top:1px solid var(--bd);border-bottom:0}
+.btab tr.tot td{height:34px;font-size:12px;border-top:12px solid var(--c);box-shadow:inset 0 2px 0 var(--ac)}
+.btab tr.addr td{height:22px}.btab tr.addr .lk{font-size:10px;min-height:20px}
+.btab .mu{font-size:10px}
+.btab .dcell a,.btab .dcell .x{width:24px;height:24px;min-width:24px;min-height:24px}.btab .acts .x{min-width:24px;min-height:24px}.btab svg{width:13px;height:13px}
+}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -425,7 +439,8 @@ const db = supabase.createClient(SB_URL, SB_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const eur = n => new Intl.NumberFormat('fr-FR', {style:'currency', currency:'EUR', maximumFractionDigits:0}).format(n || 0);
-const sum = (a, k) => a.reduce((s, x) => s + (+x[k] || 0), 0);
+const bav = x => ((+x.v_min || 0) + (+x.v_high || 0)) / 2;
+const sum = (a, k) => a.reduce((s, x) => s + (k === 'v_avg' && 'v_high' in x ? bav(x) : (+x[k] || 0)), 0);
 const P = d => new Date(d + 'T00:00');
 const fd = d => d ? P(d).toLocaleDateString('fr-FR', {day:'numeric', month:'short'}) : '';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -1282,24 +1297,24 @@ const BCAT = [...FORDER, 'global'], BK = {min:'v_min', avg:'v_avg', high:'v_high
 let bg = {basis:'avg', mode:'pole', n:90, price:null};
 try { Object.assign(bg, JSON.parse(localStorage.getItem('astrolab-bg') || '{}')); } catch (e) {}
 const bSave = () => { try { localStorage.setItem('astrolab-bg', JSON.stringify(bg)); } catch (e) {} };
-const bval = l => +l[BK[bg.basis]] || 0;
+const bval = l => bg.basis === 'avg' ? bav(l) : (+l[BK[bg.basis]] || 0);
 const bpol = p => S.budget_est.filter(l => l.pole === p);
 const bTotal = () => S.budget_est.reduce((t, l) => t + bval(l), 0);
 function btable(){
   const m = mob(), L = S.budget_est, nf2 = v => m ? fnum(v) : eur(v), NC = m ? 4 : 7;
   const W = [null, 78, 78, 78, 120, 50, 78];
-  const sumRow = (cls, label, ls) => `<tr class="${cls}"><td>${label}</td>${['v_min', 'v_avg', 'v_high'].map(k => `<td class="num">${nf2(sum(ls, k))}</td>`).join('')}${m ? '' : '<td colspan="3"></td>'}</tr>`;
+  const sumRow = (cls, label, ls, c) => `<tr class="${cls}"${c ? ` style="--pc:${c}"` : ''}><td>${label}</td>${['v_min', 'v_avg', 'v_high'].map(k => `<td class="num">${nf2(sum(ls, k))}</td>`).join('')}${m ? '' : '<td colspan="3"></td>'}</tr>`;
   const body = BCAT.map(p => {
     const ls = bpol(p), c = POLES[p][1];
     return `<tr class="cat" style="--pc:${c}"><td colspan="${NC}"><i></i>${POLES[p][0]}</td></tr>` +
       ls.map(l => m
-        ? `<tr data-brow="${l.id}"><td>${esc(l.label)}</td>${['v_min', 'v_avg', 'v_high'].map(k => `<td class="num">${fnum(l[k])}</td>`).join('')}</tr>`
+        ? `<tr data-brow="${l.id}"><td>${esc(l.label)}</td>${['v_min', 'v_avg', 'v_high'].map(k => `<td class="num">${fnum(k === 'v_avg' ? bav(l) : l[k])}</td>`).join('')}</tr>`
         : `<tr><td class="ed" data-et="budget_est" data-ed="${l.id}:label"><span>${esc(l.label) || '&nbsp;'}</span></td>
-          ${['v_min', 'v_avg', 'v_high'].map(k => `<td class="ed num" data-et="budget_est" data-ed="${l.id}:${k}"><span>${+l[k] ? eur(l[k]) : '&nbsp;'}</span></td>`).join('')}
+          ${['v_min', 'v_avg', 'v_high'].map(k => k === 'v_avg' ? `<td class="num bav" title="Calculé : moyenne du min. et du high">${bav(l) ? eur(bav(l)) : '&nbsp;'}</td>` : `<td class="ed num" data-et="budget_est" data-ed="${l.id}:${k}"><span>${+l[k] ? eur(l[k]) : '&nbsp;'}</span></td>`).join('')}
           <td class="ed" data-et="budget_est" data-ed="${l.id}:note"><span class="mu">${esc(l.note) || '&nbsp;'}</span></td>
           <td class="dcell">${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le document de ${esc(l.label)}" title="Ouvrir le document">${IC.link}</a>` : `<button class="x dim" data-bedit="${l.id}" aria-label="Ajouter un lien vers un document" title="Ajouter un lien">${IC.link}</button>`}</td>
-          <td class="acts"><button class="x" data-bedit="${l.id}" aria-label="Modifier la ligne" title="Modifier">${IC.edit}</button><button class="x" data-del="budget_est:${l.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('') +
-      `<tr class="addr"><td colspan="${NC}"><button class="lk" data-badd="${p}">+ Ajouter une ligne</button></td></tr>` + sumRow('sub', 'Sous-total ' + POLES[p][0], ls);
+          <td class="acts"><button class="x" data-bedit="${l.id}" aria-label="Modifier la ligne" title="Modifier">${IC.edit}</button></td></tr>`).join('') +
+      `<tr class="addr"><td colspan="${NC}"><button class="lk" data-badd="${p}">+ Ajouter une ligne</button></td></tr>` + sumRow('sub', 'Sous-total ' + POLES[p][0], ls, c);
   }).join('');
   return `<div class="tw"><table class="btab"><colgroup>${m ? '<col style="width:37%"><col style="width:21%"><col style="width:21%"><col style="width:21%">' : W.map(w => w ? `<col style="width:${w}px">` : '<col>').join('')}</colgroup>
     <thead><tr><th>Ligne</th><th class="num">Min.</th><th class="num">Moy.</th><th class="num">High</th>${m ? '' : '<th>Note</th><th>Doc</th><th></th>'}</tr></thead><tbody>${body}${sumRow('tot', 'Total', L)}</tbody></table></div>`;
@@ -1355,20 +1370,21 @@ function btarv(){
 const SCN = [['Pire cas', -15, '#f87171', 'tout le monde met 15 € de moins'], ['Équilibré', 0, 'var(--ac)', 'tout le monde met le tarif indiqué'], ['Meilleur cas', 10, '#4ade80', 'tout le monde met 10 € de plus']];
 function bchart(){
   const C = bTotal(), p = bprice(), N = []; for (let n = 85; n <= 100; n++) N.push(n);
-  const val = (d, n) => n * (p + d) - C, all = SCN.flatMap(([, d]) => N.map(n => val(d, n))).concat([0]);
-  let lo = Math.min(...all), hi = Math.max(...all); if (lo === hi){ lo -= 100; hi += 100; }
+  const rev = (d, n) => n * (p + d), val = (d, n) => rev(d, n) - C, all = SCN.flatMap(([, d]) => N.map(n => rev(d, n))).concat([C]);
+  let lo = Math.min(...all) * .95, hi = Math.max(...all) * 1.03; if (lo === hi){ lo -= 100; hi += 100; }
   const step = (() => { const raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * mag; })();
   lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
   const W = 640, H = 290, L = 62, R = 14, Tp = 14, B = 34, X = n => L + (n - 85) / 15 * (W - L - R), Y = v => Tp + (hi - v) / (hi - lo) * (H - Tp - B);
   let grid = ''; for (let v = lo; v <= hi + 1e-6; v += step) grid += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${new Intl.NumberFormat('fr-FR', {maximumFractionDigits:0}).format(v)} €</text>`;
   const xt = [85, 90, 95, 100].map(n => `<text x="${X(n)}" y="${H - 10}" text-anchor="middle">${n}</text>`).join('');
-  const lines = SCN.map(([, d, c]) => `<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${N.map(n => `${X(n).toFixed(1)},${Y(val(d, n)).toFixed(1)}`).join(' ')}"/>`).join('');
-  const cur = SCN.map(([, d, c]) => `<circle cx="${X(bg.n)}" cy="${Y(val(d, bg.n))}" r="5" fill="${c}" stroke="var(--c)" stroke-width="2"/>`).join('');
+  const lines = SCN.map(([, d, c]) => `<polyline fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${N.map(n => `${X(n).toFixed(1)},${Y(rev(d, n)).toFixed(1)}`).join(' ')}"/>`).join('');
+  const cur = SCN.map(([, d, c]) => `<circle cx="${X(bg.n)}" cy="${Y(rev(d, bg.n))}" r="5" fill="${c}" stroke="var(--c)" stroke-width="2"/>`).join('');
+  const be = SCN.map(([, d, c]) => { const n = C / (p + d); return p + d > 0 && n >= 85 && n <= 100 ? `<circle cx="${X(n)}" cy="${Y(C)}" r="6" fill="var(--c)" stroke="${c}" stroke-width="3"/>` : ''; }).join('');
   const sg = v => (v >= 0 ? '+' : '−') + eur(Math.abs(v));
-  return `<svg class="cht" viewBox="0 0 ${W} ${H}" role="img" aria-label="Solde selon le nombre d’invités">${grid}<line class="z" x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}"/>${lines}
+  return `<svg class="cht" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recettes selon le nombre d’invités, comparées au coût total">${grid}${lines}<line x1="${L}" x2="${W - R}" y1="${Y(C)}" y2="${Y(C)}" stroke="#fb923c" stroke-width="2.4" stroke-dasharray="7 5"/><text x="${W - R}" y="${Y(C) - 7}" text-anchor="end" fill="#fb923c" font-weight="600">Coût total ${eur(C)}</text>${be}
     <line x1="${X(bg.n)}" x2="${X(bg.n)}" y1="${Tp}" y2="${H - B}" stroke="var(--m)" stroke-dasharray="3 4"/>${cur}${xt}</svg>
-    <div class="mu" style="text-align:center;font-size:12px;margin-top:-2px">Nombre d’invités · solde = recettes − dépenses (${BLAB[bg.basis]})</div>
-    <div class="cvl">${SCN.map(([n, d, c, t]) => { const v = val(d, bg.n); return `<div><i class="dot" style="background:${c};margin:0"></i><span><b style="color:var(--h)">${n}</b> · ${t} (${eur(p + d)}) : <b class="${v >= 0 ? 'pos' : 'neg'}">${sg(v)}</b></span></div>`; }).join('')}</div>`;
+    <div class="mu" style="text-align:center;font-size:12px;margin-top:-2px">Nombre d’invités · recettes selon le scénario · coût total (${BLAB[bg.basis]}) · ○ = point d’équilibre</div>
+    <div class="cvl">${SCN.map(([n, d, c, t]) => { const v = val(d, bg.n); return `<div><i class="dot" style="background:${c};margin:0"></i><span><b style="color:var(--h)">${n}</b> · ${t} (${eur(p + d)}) : <b class="${v >= 0 ? 'pos' : 'neg'}">${sg(v)}</b>${p + d > 0 ? ` · équilibre dès <b style="color:var(--h)">${Math.ceil(C / (p + d))}</b> invités` : ''}</span></div>`; }).join('')}</div>`;
 }
 function bsec(){
   const pmax = Math.max(120, Math.ceil(bTotal() / 85 * 1.4 / 10) * 10), sel = (k, cur, o) => Object.entries(o).map(([v, l]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-${k}="${v}">${l}</button>`).join('');
@@ -1396,6 +1412,7 @@ $('app').addEventListener('input', e => {
   if (t.dataset.bn !== undefined){ bg.n = +t.value; bSave(); bOut(); }
   else if (t.dataset.bp !== undefined){ bg.price = +t.value; $('bpv').textContent = eur(bg.price); bSave(); const c = $('bchart'); if (c) c.innerHTML = bchart(); }
 });
+document.addEventListener('input', e => { if (e.target.id === 'b-min' || e.target.id === 'b-high'){ const a = $('b-avg'); if (a) a.value = ((pnum($('b-min').value) || 0) + (pnum($('b-high').value) || 0)) / 2 || ''; } });
 ['mouseover', 'focusin'].forEach(ev => $('app').addEventListener(ev, e => { const p = e.target.closest && e.target.closest('[data-pi]'); if (p) pieHover(+p.dataset.pi); }));
 $('app').addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('[data-pi]')) pieHover(null); });
 
@@ -1407,7 +1424,7 @@ function openBud(l, pole){
   $('bmodal').innerHTML = `<form class="md" id="bf" novalidate>
     <label class="f">Ligne<input id="b-label" value="${esc(v.label)}" maxlength="120" autocomplete="off" placeholder="Ex. Site, Bières…"></label>
     <label class="f">Pôle<select id="b-pole">${BCAT.map(p => `<option value="${p}" ${v.pole === p ? 'selected' : ''}>${POLES[p][0]}</option>`).join('')}</select></label>
-    <div class="dr" style="grid-template-columns:repeat(3,1fr)">${[['b-min', 'Min.', 'v_min'], ['b-avg', 'Moy.', 'v_avg'], ['b-high', 'High', 'v_high']].map(([i, n, k]) => `<label class="f">${n} (€)<input id="${i}" inputmode="decimal" autocomplete="off" value="${+v[k] ? esc(v[k]) : ''}"></label>`).join('')}</div>
+    <div class="dr" style="grid-template-columns:repeat(3,1fr)">${[['b-min', 'Min.', 'v_min'], ['b-avg', 'Moy.', 'v_avg'], ['b-high', 'High', 'v_high']].map(([i, n, k]) => `<label class="f">${n} (€)${k === 'v_avg' ? ' · auto' : ''}<input id="${i}" inputmode="decimal" autocomplete="off" ${k === 'v_avg' ? 'readonly tabindex="-1" style="opacity:.65"' : ''} value="${k === 'v_avg' ? (bav(v) || '') : (+v[k] ? esc(v[k]) : '')}"></label>`).join('')}</div>
     <label class="f">Lien vers un document (Drive…)<input id="b-url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://…" value="${esc(v.url)}"></label>
     <label class="f">Note<input id="b-note" maxlength="200" autocomplete="off" placeholder="Ex. Prix ferme" value="${esc(v.note)}"></label>
     <p id="b-err" class="mu" role="alert"></p>
@@ -1418,7 +1435,7 @@ async function saveBud(){
   const label = $('b-label').value.trim(), err = m => $('b-err').textContent = m; if (!label) return err('Ajoute un nom de ligne.');
   let url = $('b-url').value.trim();
   if (url){ if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url; try { if (!/^https?:$/.test(new URL(url).protocol)) throw 0; } catch (x) { return err('Ce lien n’a pas l’air valide.'); } }
-  const n = id => pnum($(id).value) || 0, p = {label, pole:$('b-pole').value, v_min:n('b-min'), v_avg:n('b-avg'), v_high:n('b-high'), url:url || null, note:$('b-note').value.trim() || null};
+  const n = id => pnum($(id).value) || 0, p = {label, pole:$('b-pole').value, v_min:n('b-min'), v_avg:(n('b-min') + n('b-high')) / 2, v_high:n('b-high'), url:url || null, note:$('b-note').value.trim() || null};
   const {data, error} = await (BM_ID ? db.from('budget_est').update(p).eq('id', BM_ID).select().single() : db.from('budget_est').insert(p).select().single());
   if (error) return err('Non enregistré : ' + error.message);
   logAct(BM_ID ? 'a modifié' : 'a ajouté', 'budget_est', label);
