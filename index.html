@@ -189,7 +189,7 @@ input[type=checkbox]{width:22px;min-height:22px}
 .dl{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px}
 .dl i{width:10px;height:10px;border-radius:50%;flex:none}
 .dl span{flex:1}
-#toast{position:fixed;bottom:16px;left:16px;right:16px;background:#3a2f10;color:#fcd34d;border-radius:8px;padding:12px;display:none;z-index:9}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#000;color:#fff;border-radius:10px;padding:12px 18px;font-size:14px;box-shadow:0 10px 30px #0008;display:none;z-index:99;text-align:center}
 
 /* ---- Documentation ---- */
 .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips:empty{display:none}
@@ -354,7 +354,7 @@ main.enter~#add{animation:pop .55s .35s var(--ease) both}
 main.enter .chips .chip{animation:dotin .3s var(--ease) both}
 #nav.first .k{animation:slide .5s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
 .lg{animation:up .7s var(--ease) both}
-#toast{animation:up .3s var(--ease) both}
+#toast{animation:fade .25s ease both}
 .tline{animation:glow 3s ease-in-out infinite}
 /* ===== Survols élégants ===== */
 .k svg{transition:transform .35s var(--ease)}.k:hover svg{transform:scale(1.12) rotate(-4deg)}
@@ -612,10 +612,10 @@ async function sendNotif(id){
   cUpdate();
 }
 async function notifyPlace(g){
-  if (!g || !g.invited_by || g.invited_by === whoGet()) return;
-  if (S.notifs.some(n => n.kind === 'place' && n.ref === g.id && n.to_user === g.invited_by && !n.done)) return;
-  const {data} = await db.from('notifs').insert({to_user:g.invited_by, kind:'place', ref:g.id, text:`${gname(g)} a pris sa place !`}).select().single();
-  if (data) S.notifs.push(data);
+  if (!g) return; const me = whoGet();
+  const to = NAMES.filter(n => n !== me && !S.notifs.some(x => x.kind === 'place' && x.ref === g.id && x.to_user === n && !x.done));
+  const res = await Promise.all(to.map(n => db.from('notifs').insert({to_user:n, kind:'place', ref:g.id, text:`${gname(g)} a pris sa place !`}).select().single()));
+  res.forEach(r => { if (r.data) S.notifs.push(r.data); });
 }
 let nf = {pole:'', who:''};
 try { nf = Object.assign(nf, JSON.parse(sessionStorage.getItem('astrolab-next') || '{}')); } catch (e) {}
@@ -1280,7 +1280,7 @@ function cro(r, k){
   return '';
 }
 let cs = {sort:'recent', who:''};
-const CSORT = {recent:'Plus récent d’abord', status:'Statut : À rembourser, À venir, Remboursé', amount:'Montant : du plus élevé au plus bas', pole:'Pôle'};
+const CSORT = {recent:'Récence', status:'Statut', amount:'Montant', pole:'Pôle'};
 const csortp = () => Object.entries(CSORT).map(([k, l]) => `<label><input type="radio" name="csort" data-csort="${k}" ${cs.sort === k ? 'checked' : ''}>${l}</label>`).join('');
 const cfp = () => `<label class="f">Payé par<select data-cwho="1" aria-label="Filtrer par personne"><option value="">Tout le monde</option>${NAMES.map(n => `<option value="${esc(n)}" ${cs.who === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
 const cchips = () => cs.who ? chip('c:who', cs.who) : '';
