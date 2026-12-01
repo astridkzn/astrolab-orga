@@ -125,7 +125,9 @@ fieldset.pk{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1
 #plan{user-select:none}
 .sel{position:absolute;top:0;bottom:0;background:#a78bfa33;border:1px solid var(--ac);border-radius:6px;pointer-events:none}
 .gbar{display:flex;gap:8px;align-items:center;margin:14px 0}
+.gbar{flex-wrap:wrap}
 .gbar input{flex:1;min-width:0}
+@media(min-width:768px){.gbar input{flex:none;width:260px}}
 .btn.ib{display:flex;align-items:center;gap:8px;flex:none}
 .gs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
 .pop{max-width:calc(100vw - 32px)}
@@ -190,7 +192,14 @@ input[type=checkbox]{width:22px;min-height:22px}
 #toast{position:fixed;bottom:16px;left:16px;right:16px;background:#3a2f10;color:#fcd34d;border-radius:8px;padding:12px;display:none;z-index:9}
 
 /* ---- Documentation ---- */
-.dbar{display:flex;gap:8px;align-items:center;margin:14px 0}.dbar input{flex:1;min-width:0}.dbar select{flex:none;width:auto;max-width:46%}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:34px;border:0;border-radius:99px;background:var(--l);color:var(--h);font:inherit;font-size:13px;padding:0 5px 0 12px;cursor:pointer}
+.chip i{width:9px;height:9px;border-radius:50%;flex:none;margin-right:-2px}
+.chip .cx{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:var(--bd);transition:background .15s}
+.chip:hover .cx,.chip:focus-visible .cx{background:var(--ac);color:#0f0b19}
+@media(max-width:767px){.chips{display:none}}
+.nh{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.nh h2{margin:0}
+#nxt{overflow:visible}
 .dg{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:700px){.dg{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1280px){.dg{grid-template-columns:repeat(4,1fr)}}
@@ -207,6 +216,11 @@ input[type=checkbox]{width:22px;min-height:22px}
 @media(hover:hover){.dedit{opacity:0}.dc:hover .dedit,.dedit:focus-visible{opacity:1}}
 .lgd{margin:18px 0 4px;font-size:13px;font-weight:600;color:var(--m);text-transform:capitalize}.lgd:first-of-type{margin-top:4px}
 .dl .lgt{flex:none;color:var(--m);font-variant-numeric:tabular-nums}
+.tline{position:absolute;top:0;bottom:0;width:2px;background:#ef4444;box-shadow:0 0 6px #ef444488;pointer-events:none;z-index:5;opacity:.9}
+.tk.done,.kcard.done{opacity:.4}.tk.done:hover,.kcard.done:hover{opacity:.8}
+.tk,.kcard{transition:opacity .25s}
+.mg{display:flex;gap:8px;margin-right:auto}.ma .mg .ib{margin-right:0}
+.btn.dn.on{background:var(--ac);color:#0f0b19}
 </style>
 </head>
 <body>
@@ -321,10 +335,20 @@ function next(){
   const L = S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (!nf.pole || (x.poles || []).includes(nf.pole)) && (!nf.who || who(x.assignee).includes(nf.who)))
     .sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 8);
   const o = (v, cur, l) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`;
-  return `<h2>Prochaines échéances</h2><div class="nf">
-    <select data-nf="pole" aria-label="Filtrer par pôle">${o('', nf.pole, 'Tous les pôles')}${['global', ...ORDER].map(k => o(k, nf.pole, POLES[k][0])).join('')}</select>
-    <select data-nf="who" aria-label="Filtrer par personne">${o('', nf.who, 'Toutes les personnes')}${NAMES.map(n => o(n, nf.who, n)).join('')}</select></div>` +
-    (L.length ? L.map(x =>
+  return `<div class="nh"><h2>Prochaines échéances</h2><div style="position:relative">${fbtn('nfp')}<div id="nfp" class="pop" style="left:auto;right:0" hidden>
+    <label class="f">Pôle<select data-nf="pole" aria-label="Filtrer par pôle">${o('', nf.pole, 'Tous')}${['global', ...ORDER].map(k => o(k, nf.pole, POLES[k][0])).join('')}</select></label>
+    <label class="f">Personne<select data-nf="who" aria-label="Filtrer par personne">${o('', nf.who, 'Toutes')}${NAMES.map(n => o(n, nf.who, n)).join('')}</select></label></div></div></div>
+    <div class="chips" id="nchips" style="margin-bottom:8px">${nchips()}</div><div id="nlist">${nlist(L, act)}</div>`;
+}
+const nSave = () => { try { sessionStorage.setItem('astrolab-next', JSON.stringify(nf)); } catch (x) {} };
+function nlistNow(){
+  const L = S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (!nf.pole || (x.poles || []).includes(nf.pole)) && (!nf.who || who(x.assignee).includes(nf.who)))
+    .sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 8);
+  return nlist(L, nf.pole || nf.who);
+}
+const nchips = () => (nf.pole ? chip('n:pole', POLES[nf.pole][0], POLES[nf.pole][1]) : '') + (nf.who ? chip('n:who', nf.who) : '');
+function nlist(L, act){
+  return (L.length ? L.map(x =>
     `<div class="dl"><i style="background:${pcol(x)}"></i><span>${esc(x.title)}</span>
      <span class="mu" style="flex:none">${fd(x.end_date)}</span><b>${esc(x.assignee || 'Tout le monde')}</b></div>`).join('')
     : `<p class="mu">${act ? 'Aucune échéance à venir pour ce filtre.' : 'Aucune échéance à venir. Ajoute des tâches avec une date de fin dans le rétroplanning.'}</p>`);
@@ -348,13 +372,13 @@ function view(){
   if (tab === 'dash') return `<h1>Vue globale</h1><div class="grid" id="tot">${tot()}</div>
     <div class="grid"><div class="card" id="gs">${places()}</div><div class="card" id="nxt">${next()}</div></div>
 `;
-  if (tab === 'docs') return `<h1>Documentation</h1><div class="dbar"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
-    <select id="dpole" aria-label="Filtrer par pôle"><option value="">Tous les pôles</option>${['global', ...FORDER].map(k => `<option value="${k}" ${dpole === k ? 'selected' : ''}>${POLES[k][0]}</option>`).join('')}</select></div>
+  if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
+    <div id="dwrap" style="position:relative;display:flex;gap:8px">${fbtn('dfp')}<div id="dfp" class="pop" hidden>${dfp()}</div></div><div class="chips" id="dchips">${dchips()}</div></div>
     <div id="dgal">${dgal()}</div>`;
   if (tab === 'logs') return `<h1>Logs</h1><div class="card" id="hist">${hist()}</div>`;
   if (tab === 'retro') return `<h1>Rétroplanning</h1>
-    <div id="fwrap" style="position:relative;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn sc" data-pop="fpop">Filtrer</button>
-    <div class="seg" role="group" aria-label="Type de vue"><button class="${rview === 'gantt' ? 'on' : ''}" data-rview="gantt">Planning</button><button class="${rview === 'kanban' ? 'on' : ''}" data-rview="kanban">Phases</button><button class="${rview === 'person' ? 'on' : ''}" data-rview="person">Par personne</button></div>
+    <div id="fwrap" style="position:relative;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">${fbtn('fpop')}
+    <div class="seg" role="group" aria-label="Type de vue"><button class="${rview === 'gantt' ? 'on' : ''}" data-rview="gantt">Planning</button><button class="${rview === 'kanban' ? 'on' : ''}" data-rview="kanban">Phases</button><button class="${rview === 'person' ? 'on' : ''}" data-rview="person">Par personne</button></div><div class="chips" id="rchips">${rchips()}</div>
     <div id="fpop" class="pop wide" hidden>${fpop()}</div></div>
     <div id="plan"></div>`;
   if (tab === 'budget') return `<h1>Budget</h1><div class="grid" id="tot">${tot()}</div>${tbl('budget_lines')}`;
@@ -362,8 +386,8 @@ function view(){
     <div class="gbar"><input id="gq" type="search" placeholder="Rechercher" aria-label="Rechercher" value="${esc(gq)}">
     <div id="gwrap" style="position:relative;display:flex;gap:8px">
     <button class="btn sc ib" data-pop="gsortp" aria-label="Trier">${IC.sort}<span class="bl">Trier</span></button>
-    <button class="btn sc ib" data-pop="gfp" aria-label="Filtrer">${IC.filter}<span class="bl">Filtrer</span></button>
-    <div id="gsortp" class="pop" hidden>${gsortp()}</div><div id="gfp" class="pop wide" hidden>${gfp()}</div></div></div>
+    ${fbtn('gfp')}
+    <div id="gsortp" class="pop" hidden>${gsortp()}</div><div id="gfp" class="pop wide" hidden>${gfp()}</div></div><div class="chips" id="gchips">${gchips()}</div></div>
     <div id="gt">${gtable()}</div>`;
   return `<h1>Comptes rendus</h1>${tbl('meetings')}`;
 }
@@ -377,6 +401,7 @@ const IC = {
   docs: ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   logs: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   edit: ic('<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'),
+  check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
   out: ic('<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>'),
   menu: ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   close: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
@@ -413,6 +438,10 @@ function pcol(t){ const p = t.poles || []; return POLES[!p.length || p.includes(
 const PH = [['Cadrage', '2026-11-01', '2027-01-09'], ['Pré-prod', '2027-01-10', '2027-01-31'], ['Prod', '2027-02-01', '2027-05-23'], ['Montage', '2027-05-24', '2027-06-04']];
 const PHN = ['Phase de cadrage', 'Phase de pré-prod', 'Phase de prod', 'Phase de montage'];
 const phaseOf = t => PH.findIndex(([, a, b]) => t.start_date >= a && t.start_date <= b);
+/* ---- Filtres : bouton commun + pastilles des filtres actifs (desktop) ---- */
+const fbtn = id => `<button class="btn sc ib" data-pop="${id}" aria-label="Filtrer">${IC.filter}<span class="bl">Filtrer</span></button>`;
+const chip = (rm, label, col) => `<button class="chip" data-rm="${esc(rm)}" aria-label="Retirer le filtre ${esc(label)}">${col ? `<i style="background:${col}"></i>` : ''}${esc(label)}<span class="cx" aria-hidden="true">✕</span></button>`;
+
 let fpe = new Set(), rview = 'gantt';
 try { const v = localStorage.getItem('astrolab-rview'); rview = ['kanban', 'person'].includes(v) ? v : 'gantt'; } catch (e) {}
 const okWho = t => !fpe.size || who(t.assignee).some(n => fpe.has(n));
@@ -422,6 +451,11 @@ function fpop(){
     FORDER.map(k => c('data-f', k, POLES[k][0], flt.has(k))).join('') +
     `<div class="ph3">Personnes (aucune cochée = tout le monde)</div><div class="pgrid">${NAMES.map(n => c('data-fp', esc(n), esc(n), fpe.has(n))).join('')}</div>`;
 }
+function rchips(){
+  return (flt.size < ORDER.length ? (flt.size ? FORDER.filter(k => flt.has(k)).map(k => chip('rp:' + k, POLES[k][0], POLES[k][1])) : [chip('rp:all', 'Aucun pôle')]) : []).join('')
+    + [...fpe].map(n => chip('rw:' + n, n)).join('');
+}
+function syncRP(){ const p = $('fpop'); if (p) p.innerHTML = fpop(); }
 function setFilter(i){
   const k = i.dataset.f;
   if (k === 'all') flt = i.checked ? new Set(ORDER) : new Set(); else if (i.checked) flt.add(k); else flt.delete(k);
@@ -432,7 +466,7 @@ function kcard(t){
   const ps = t.poles && t.poles.length ? t.poles : ['global'], cs = ps.map(p => (POLES[p] || POLES.global)[1]);
   const bg = cs.length === 1 ? cs[0] : `linear-gradient(90deg, ${cs.map((c, i) => `${c} ${i / cs.length * 100}% ${(i + 1) / cs.length * 100}%`).join(', ')})`;
   const w = who(t.assignee);
-  return `<button class="kcard${ps.length === 1 && ps[0] === 'global' ? ' kg' : ''}" data-task="${t.id}" style="background:${bg}"><b>${esc(t.title)}</b>
+  return `<button class="kcard${t.done ? ' done' : ''}${ps.length === 1 && ps[0] === 'global' ? ' kg' : ''}" data-task="${t.id}" style="background:${bg}"><b>${esc(t.title)}</b>
     <span>${fd(t.start_date)}${t.end_date !== t.start_date ? ' – ' + fd(t.end_date) : ''}</span>
     <span>${ps.map(p => (POLES[p] || POLES.global)[0]).join(' · ')}</span>
     ${w.length ? `<span>${w.map(n => (INIT[n] ? `<span class="av">${INIT[n]}</span>` : '') + esc(n)).join(' &nbsp; ')}</span>` : ''}
@@ -479,6 +513,7 @@ function startMove(e, tk, dw){
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', cancel);
 }
 function drawPlan(){
+  const rc = $('rchips'); if (rc) rc.innerHTML = rchips();
   const el = $('plan'); if (!el) return;
   if (rview === 'kanban') return drawKanban(el);
   const dw = DW(), lw = LW(), m = mob(), lh = m ? 30 : 42, td = iso(new Date());
@@ -496,6 +531,7 @@ function drawPlan(){
   }
   const bands = T.filter(t => (t.poles || []).includes('global')).map(t => [Math.max(di(t.start_date), 0), Math.min(di(t.end_date), N - 1)]).filter(([a, b]) => b >= a)
     .map(([a, b]) => `<div class="gband" style="left:${a * dw}px;width:${(b - a + 1) * dw}px"></div>`).join('');
+  const tdi = di(td), tl = tdi >= 0 && tdi < N ? `<div class="tline" style="left:${tdi * dw + dw / 2 - 1}px" aria-hidden="true"></div>` : '';
   const cardH = m ? 22 : 30, dotH = m ? 20 : 22, pm = m ? 3 : 2;
   const defs = person
     ? [...(fpe.size ? NAMES.filter(n => fpe.has(n)) : NAMES), ...(fpe.size ? [] : [''])].map(n => ({r:n, label:n || 'Non attribué', stripe:'var(--bd)', ini:INIT[n], pick:t => n ? who(t.assignee).includes(n) : !who(t.assignee).length, col:t => pcol(t)}))
@@ -522,15 +558,15 @@ function drawPlan(){
     if (free > 0){ const add = Math.floor(free / data.length); data.forEach(d => d.h += add); }
   }
   const phRow = `<div class="pr"><div class="pn" style="box-shadow:inset 4px 0 0 var(--bd)">Phases</div>
-    <div class="pt" style="width:${N * dw}px;height:${phH}px;background-size:${dw}px 100%">${PH.map(([n, a, b], i) => {
+    <div class="pt" style="width:${N * dw}px;height:${phH}px;background-size:${dw}px 100%">${tl}${PH.map(([n, a, b], i) => {
       const x = Math.max(di(a), 0), y = Math.min(di(b), N - 1); if (y < x) return '';
       return `<div class="phb" style="left:${x * dw + 2}px;width:${(y - x + 1) * dw - 4}px;background:color-mix(in srgb, var(--ac) ${10 + i * 9}%, var(--c))"><span>${n}</span></div>`;
     }).join('')}</div></div>`;
   const rows = data.map(d => {
     const df = d.df, p0 = (d.h - d.nl * lh) / 2;
     return `<div class="pr"><div class="pn" style="box-shadow:inset 4px 0 0 ${df.stripe}">${df.ini ? `<span class="av" style="margin:0 6px 0 0">${df.ini}</span>` : ''}${esc(df.label)}</div>
-      <div class="pt" data-row="${esc(df.r)}" ${person ? 'data-pm="1"' : ''} style="width:${N * dw}px;height:${d.h}px;background-size:${dw}px 100%">${bands}${d.its.map(i => { const c = df.col(i.t);
-      return `<button class="tk${i.sm ? ' sm' : ''}${i.cl ? ' cl' : ''}${c === POLES.global[1] ? ' gl' : ''}" data-task="${i.t.id}" style="left:${i.x}px;top:${p0 + i.l * lh + (lh - (i.sm ? dotH : cardH)) / 2}px;width:${i.w}px;background:${c};--tc:${c}${i.sm || i.cl ? ';--fw:' + (i.sm || i.cl) + 'px' : ''}" title="${esc(i.t.title)}${i.t.assignee ? ' · ' + esc(who(i.t.assignee).join(', ')) : ''} · ${fd(i.t.start_date)}${i.t.end_date !== i.t.start_date ? ' – ' + fd(i.t.end_date) : ''}">${av(i.t.assignee)}${esc(i.t.title)}</button>`; }).join('')}</div></div>`;
+      <div class="pt" data-row="${esc(df.r)}" ${person ? 'data-pm="1"' : ''} style="width:${N * dw}px;height:${d.h}px;background-size:${dw}px 100%">${bands}${tl}${d.its.map(i => { const c = df.col(i.t);
+      return `<button class="tk${i.t.done ? ' done' : ''}${i.sm ? ' sm' : ''}${i.cl ? ' cl' : ''}${c === POLES.global[1] ? ' gl' : ''}" data-task="${i.t.id}" style="left:${i.x}px;top:${p0 + i.l * lh + (lh - (i.sm ? dotH : cardH)) / 2}px;width:${i.w}px;background:${c};--tc:${c}${i.sm || i.cl ? ';--fw:' + (i.sm || i.cl) + 'px' : ''}" title="${esc(i.t.title)}${i.t.assignee ? ' · ' + esc(who(i.t.assignee).join(', ')) : ''} · ${fd(i.t.start_date)}${i.t.end_date !== i.t.start_date ? ' – ' + fd(i.t.end_date) : ''}">${av(i.t.assignee)}${esc(i.t.title)}</button>`; }).join('')}</div></div>`;
   }).join('');
   if (ps.x === null){ const i = di(td); ps.x = i > 0 && i < N ? Math.max(0, i * dw - 40) : 0; ps.y = 0; }
   const kx = ps.x, ky = ps.y;
@@ -573,7 +609,7 @@ function openTask(t, pre = {}){
     <fieldset class="pk"><legend>Pôles</legend>${['global', ...ORDER].map(k => `<label><input type="checkbox" data-p="${k}" ${sel.includes(k) ? 'checked' : ''}>${POLES[k][0]}</label>`).join('')}</fieldset>
     <fieldset class="pk"><legend>Responsables (optionnel)</legend>${[...NAMES, ...who(v.assignee).filter(n => !NAMES.includes(n))].map(n => `<label><input type="checkbox" data-w="${esc(n)}" ${who(v.assignee).includes(n) ? 'checked' : ''}>${esc(n)}</label>`).join('')}</fieldset>
     <p id="m-err" class="mu" role="alert"></p>
-    <div class="ma">${t ? `<button type="button" class="btn sc ib" data-mdel="1" aria-label="Supprimer la tâche">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-mcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+    <div class="ma">${t ? `<span class="mg"><button type="button" class="btn sc ib" data-mdel="1" aria-label="Supprimer la tâche">${IC.trash}</button><button type="button" class="btn sc ib dn${v.done ? ' on' : ''}" data-mdone="1" aria-pressed="${!!v.done}" aria-label="Marquer comme faite" title="Marquer comme faite">${IC.check}<span class="bl">Faite</span></button></span>` : ''}<button type="button" class="btn sc" data-mcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
   $('modal').classList.add('on'); if (!mob()) $('m-title').focus();
 }
 async function saveTask(){
@@ -595,6 +631,14 @@ async function saveTask(){
 $('modal').addEventListener('submit', e => { e.preventDefault(); saveTask(); });
 $('modal').addEventListener('click', async e => {
   if (e.target.id === 'modal' || e.target.closest('[data-mcancel]')) return closeTask();
+  const dn = e.target.closest('[data-mdone]');
+  if (dn){
+    const t = S.tasks.find(x => x.id === M); if (!t) return;
+    const v = !t.done, {data, error} = await db.from('tasks').update({done:v}).eq('id', M).select().single();
+    if (error) return $('m-err').textContent = 'Non enregistré : ' + error.message;
+    S.tasks = S.tasks.map(x => x.id === M ? data : x); logAct(v ? 'a terminé' : 'a rouvert', 'tasks', t.title);
+    dn.classList.toggle('on', v); dn.setAttribute('aria-pressed', v); afterTasks(); return;
+  }
   if (e.target.closest('[data-mdel]')){
     if (!await sure()) return;
     const {error} = await db.from('tasks').delete().eq('id', M);
@@ -693,7 +737,11 @@ function gtable(){
       <td><button class="x" data-del="guests:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
       : `<tr><td colspan="${c.length + 1}" class="mu" style="padding:16px">Aucun invité à afficher.</td></tr>`) + `</tbody></table></div>`;
 }
-const gUpdate = () => { const g = $('gt'); if (g) g.innerHTML = gtable(); const p = $('gsortp'); if (p) p.innerHTML = gsortp(); };
+const gOpt = ty => ty === 'b' ? ['Oui', 'Non'] : ty === 'm' ? ['Payé', 'Non payé'] : ['Renseigné', 'Vide'];
+function gchips(){
+  return GF.filter(([k]) => gf[k]).map(([k, l, ty]) => chip('g:' + k, `${l} : ${ty === 't' || ty === 's' ? gf[k] : gf[k] === 'y' ? gOpt(ty)[0] : gOpt(ty)[1]}`)).join('');
+}
+const gUpdate = () => { const c = $('gchips'); if (c) c.innerHTML = gchips(); const g = $('gt'); if (g) g.innerHTML = gtable(); const p = $('gsortp'); if (p) p.innerHTML = gsortp(); };
 const hasAmt = () => S.guests.some(x => +x.amount_paid > 0);
 function gsortp(){
   const o = [['', 'Ordre d’ajout'], ['az', 'A → Z'], ['za', 'Z → A']];
@@ -717,7 +765,7 @@ $('app').addEventListener('input', e => {
 });
 
 /* ---- Documentation : galerie de liens ---- */
-let dq = '', dpole = '';
+let dq = '', dpole = new Set();
 const DT = {
   doc:['Google Doc', ic('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>')],
   sheet:['Excel / Sheets', ic('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>')],
@@ -747,14 +795,18 @@ function dcard(d){
     <span class="dpo">${glob ? 'Global' : ps.map(p => POLES[p][0]).join(' · ')}</span>
     <button class="dedit" data-editdoc="${d.id}" aria-label="Modifier ${esc(d.title)}">${IC.edit}</button></div>`;
 }
+const dfp = () => ['global', ...FORDER].map(k => `<label><input type="checkbox" data-dfp="${k}" ${dpole.has(k) ? 'checked' : ''}>${POLES[k][0]}</label>`).join('');
+const dchips = () => ['global', ...FORDER].filter(k => dpole.has(k)).map(k => chip('d:' + k, POLES[k][0], POLES[k][1])).join('');
 function dgal(){
   const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), q = norm(dq.trim());
-  const L = [...S.docs].reverse().filter(d => (!dpole || (dpole === 'global' ? !(d.poles || []).some(p => p !== 'global') : (d.poles || []).includes(dpole)))
+  const hit = d => !dpole.size || [...dpole].some(k => k === 'global' ? !(d.poles || []).some(p => p !== 'global') : (d.poles || []).includes(k));
+  const L = [...S.docs].reverse().filter(d => hit(d)
     && (!q || norm(d.title).includes(q) || (d.poles || []).some(p => POLES[p] && norm(POLES[p][0]).includes(q))));
   return L.length ? `<div class="dg">${L.map(dcard).join('')}</div>`
     : `<p class="mu">${S.docs.length ? 'Aucun document ne correspond.' : 'Aucun document pour l’instant. Ajoute le premier avec le bouton « + Nouveau ».'}</p>`;
 }
-const dUpdate = () => { const g = $('dgal'); if (g) g.innerHTML = dgal(); };
+const dUpdate = () => { const g = $('dgal'); if (g) g.innerHTML = dgal(); const c = $('dchips'); if (c) c.innerHTML = dchips();
+  document.querySelectorAll('[data-dfp]').forEach(x => x.checked = dpole.has(x.dataset.dfp)); };
 let DM_ID = null;
 function closeDoc(){ $('dmodal').classList.remove('on'); $('dmodal').innerHTML = ''; DM_ID = null; }
 function openDoc(d){
@@ -793,7 +845,7 @@ $('dmodal').addEventListener('click', async e => {
     S.docs = S.docs.filter(x => x.id !== DM_ID); closeDoc(); dUpdate();
   }
 });
-$('app').addEventListener('change', e => { if (e.target.id === 'dpole'){ dpole = e.target.value; dUpdate(); } });
+$('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k){ if (e.target.checked) dpole.add(k); else dpole.delete(k); dUpdate(); } });
 
 /* ---- Historique des modifications + identité par appareil ---- */
 const SECT = {tasks:'Rétroplanning', budget_lines:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation'};
@@ -917,7 +969,7 @@ $('app').addEventListener('mousedown', e => {
 $('app').addEventListener('change', async e => {
   const d = e.target.dataset; if (d.f) return setFilter(e.target);
   if (d.fp !== undefined){ if (e.target.checked) fpe.add(d.fp); else fpe.delete(d.fp); return drawPlan(); }
-  if (d.nf){ nf[d.nf] = e.target.value; try { sessionStorage.setItem('astrolab-next', JSON.stringify(nf)); } catch (x) {} const n = $('nxt'); if (n) n.innerHTML = next(); return; }
+  if (d.nf){ nf[d.nf] = e.target.value; nSave(); const l = $('nlist'); if (l){ l.innerHTML = nlistNow(); $('nchips').innerHTML = nchips(); } return; }
   if (d.gs !== undefined){ gs = d.gs || null; return gUpdate(); }
   if (d.gf){ gf[d.gf] = e.target.value; return gUpdate(); }
   if (!d.t) return;
@@ -937,7 +989,15 @@ $('app').addEventListener('click', async e => {
   if (gr && mob()) return openGuest(S.guests.find(g => g.id === gr.dataset.guest));
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.newguest !== undefined) openGuest(null);
+  if (d.rm){
+    const [t, k] = [d.rm.slice(0, d.rm.indexOf(':')), d.rm.slice(d.rm.indexOf(':') + 1)];
+    if (t === 'rp'){ if (k === 'all') flt = new Set(ORDER); else { flt.delete(k); if (!flt.size) flt = new Set(ORDER); } syncRP(); drawPlan(); }
+    else if (t === 'rw'){ fpe.delete(k); syncRP(); drawPlan(); }
+    else if (t === 'g'){ delete gf[k]; const p = $('gfp'); if (p) p.innerHTML = gfp(); gUpdate(); }
+    else if (t === 'd'){ dpole.delete(k); dUpdate(); }
+    else if (t === 'n'){ nf[k] = ''; nSave(); $('nxt').innerHTML = next(); }
+  }
+  else if (d.newguest !== undefined) openGuest(null);
   else if (d.newdoc !== undefined) openDoc(null);
   else if (d.editdoc) openDoc(S.docs.find(x => x.id === d.editdoc));
   else if (d.menu){ const o = $('nav').classList.toggle('open'); b.setAttribute('aria-expanded', o); b.innerHTML = o ? IC.close : IC.menu; }
