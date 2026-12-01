@@ -242,7 +242,7 @@ input[type=checkbox]{width:22px;min-height:22px}
 .neg{color:var(--red)}.pos{color:var(--grn)}
 .cs{margin-bottom:28px}
 .cs .card{margin-bottom:10px}.cs .card .big{margin:2px 0}
-.ctab,.btab{table-layout:fixed;width:100%;min-width:760px}
+.ctab,.btab{table-layout:fixed;width:100%;min-width:0}
 .ctab th,.btab th{white-space:nowrap;padding:8px}
 .ctab td,.btab td{padding:0 8px;height:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctab td.ed span,.btab td.ed span{display:block;min-height:44px;line-height:44px;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px}
@@ -281,7 +281,7 @@ td.ed.neg input,td.ed.pos input{font-weight:600}td.ed.neg input{color:var(--red)
 .lgd2 div:hover,.lgd2 div.on{background:var(--l)}.lgd2 div b{margin-left:auto;font-weight:600;color:var(--h);white-space:nowrap}.lgd2 div em{font-style:normal;color:var(--m);min-width:42px;text-align:right}
 .sl2{display:grid;gap:6px;margin:6px 0 14px}.sl2 label{display:flex;justify-content:space-between;font-size:14px;color:var(--m)}.sl2 label b{color:var(--h)}
 input[type=range]{width:100%;min-height:36px;accent-color:var(--ac);padding:0;background:none;border:0}
-.ph-t{width:100%;border-collapse:collapse}.ph-t th{text-align:right;color:var(--m);font-size:13px;font-weight:600;padding:6px 8px}.ph-t th:first-child{text-align:left}
+.ph-t{width:100%;min-width:0;border-collapse:collapse}.ph-t th{text-align:right;color:var(--m);font-size:13px;font-weight:600;padding:6px 8px}.ph-t th:first-child{text-align:left}
 .ph-t td{text-align:right;padding:9px 8px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}.ph-t td:first-child{text-align:left}.ph-t tr.t td{font-weight:700;color:var(--h);border-top:2px solid var(--bd)}
 .tarif{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap}.tarif .big{font-size:44px}
 .cvl{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}.cvl div{display:flex;gap:8px;align-items:center}
@@ -299,6 +299,8 @@ input[type=range]{width:100%;min-height:36px;accent-color:var(--ac);padding:0;ba
 }
 .ctab td.ed span .st-b,.ctab .st-b{display:inline-block;min-height:0;line-height:1.5}.btab .acts .x{display:inline-grid;place-items:center;vertical-align:middle}.ctab td.num,.ctab td.neg,.ctab td.pos{padding-right:22px}@media(max-width:760px){.ctab .st-b{font-size:11px;padding:2px 7px}.ctab td{padding-left:6px;padding-right:6px}}
 .cht{max-width:760px;display:block;margin:auto}
+@media(min-width:1100px){.cw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.bw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.bw .bbar{margin-top:0}}
+.st-b{vertical-align:middle}.bsub{font:600 14px var(--mono,inherit);margin:18px 0 6px;color:var(--m)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -1180,7 +1182,7 @@ function cro(r, k){
 function ctDep(){
   const m = mob(), keys = m ? ['label', 'actual', 'paid_by', 'status'] : ['label', 'pole', 'actual', 'paid_by', 'status', 'spent_date'];
   const cols = CFG.budget_lines.cols.filter(c => keys.includes(c[0]));
-  const W = {label:null, pole:150, actual:110, paid_by:130, status:140, spent_date:110}, WM = {label:27, actual:23, paid_by:21, status:29};
+  const W = {label:null, pole:104, actual:84, paid_by:96, status:116, spent_date:84}, WM = {label:27, actual:23, paid_by:21, status:29};
   const rows = [...cdep()].sort((a, b) => (b.spent_date || '').localeCompare(a.spent_date || ''));
   return `<div class="tw"><table class="ctab"><colgroup>${cols.map(c => m ? `<col style="width:${WM[c[0]]}%">` : (W[c[0]] ? `<col style="width:${W[c[0]]}px">` : '<col>')).join('')}${m ? '' : '<col style="width:52px">'}</colgroup>
     <thead><tr>${cols.map(c => `<th class="${c[0] === 'actual' ? 'num' : ''}">${c[1]}</th>`).join('')}${m ? '' : '<th></th>'}</tr></thead><tbody>` +
@@ -1193,7 +1195,7 @@ function ctDep(){
 function ctRev(){
   const m = mob();
   const rows = [...crev()].sort((a, b) => (b.paid_date || '').localeCompare(a.paid_date || '') || gname(a).localeCompare(gname(b), 'fr'));
-  return `<div class="tw"><table class="ctab"><colgroup>${m ? '<col style="width:50%"><col style="width:26%"><col style="width:24%">' : '<col><col style="width:140px"><col style="width:130px"><col style="width:52px">'}</colgroup>
+  return `<div class="tw"><table class="ctab"><colgroup>${m ? '<col style="width:50%"><col style="width:26%"><col style="width:24%">' : '<col><col style="width:110px"><col style="width:100px"><col style="width:48px">'}</colgroup>
     <thead><tr><th>Festivalier</th><th class="num">Montant</th><th>Date</th>${m ? '' : '<th></th>'}</tr></thead><tbody>` +
     (rows.length ? rows.map(g => m
       ? `<tr data-crow="rev:${g.id}"><td>${esc(gname(g))}</td><td class="num pos">${eur2(g.amount_paid)}</td><td>${fd(g.paid_date)}</td></tr>`
@@ -1285,7 +1287,7 @@ const bpol = p => S.budget_est.filter(l => l.pole === p);
 const bTotal = () => S.budget_est.reduce((t, l) => t + bval(l), 0);
 function btable(){
   const m = mob(), L = S.budget_est, nf2 = v => m ? fnum(v) : eur(v), NC = m ? 4 : 7;
-  const W = [null, 100, 100, 100, 190, 64, 92];
+  const W = [null, 78, 78, 78, 120, 50, 78];
   const sumRow = (cls, label, ls) => `<tr class="${cls}"><td>${label}</td>${['v_min', 'v_avg', 'v_high'].map(k => `<td class="num">${nf2(sum(ls, k))}</td>`).join('')}${m ? '' : '<td colspan="3"></td>'}</tr>`;
   const body = BCAT.map(p => {
     const ls = bpol(p), c = POLES[p][1];
@@ -1371,8 +1373,9 @@ function bchart(){
 function bsec(){
   const pmax = Math.max(120, Math.ceil(bTotal() / 85 * 1.4 / 10) * 10), sel = (k, cur, o) => Object.entries(o).map(([v, l]) => `<button type="button" class="${cur === v ? 'on' : ''}" data-${k}="${v}">${l}</button>`).join('');
   return `<div class="bbar"><span class="mu">Base de calcul des graphiques</span><div class="seg" role="group" aria-label="Base de calcul">${sel('bbasis', bg.basis, BLAB)}</div></div>
-  <section class="card"><div class="bh"><h2>Répartition</h2><div class="seg" role="group" aria-label="Mode du camembert">${sel('bmode', bg.mode, {pole:'Par pôle', line:'Par ligne'})}</div></div><div id="bpie">${bpie()}</div></section>
-  <section class="card"><h2>Coût par tête</h2><div class="sl2"><label>Invités <b class="bnv">${bg.n}</b></label><input type="range" min="85" max="100" step="1" value="${bg.n}" data-bn="1" aria-label="Nombre d’invités"></div><div id="bhead">${bhead()}</div></section>
+  <section class="card"><div class="bh"><h2>Répartition</h2><div class="seg" role="group" aria-label="Mode du camembert">${sel('bmode', bg.mode, {pole:'Par pôle', line:'Par ligne'})}</div></div>
+    <div class="sl2"><label>Invités <b class="bnv">${bg.n}</b></label><input type="range" min="85" max="100" step="1" value="${bg.n}" data-bn="1" aria-label="Nombre d’invités"></div>
+    <div id="bpie">${bpie()}</div><h3 class="bsub">Coût par tête</h3><div id="bhead">${bhead()}</div></section>
   <section class="card"><h2>Tarif indiqué</h2><div id="btarv">${btarv()}</div>
     <div class="sl2" style="margin-top:14px"><label>Tarif utilisé dans le graphique <b id="bpv">${eur(bprice())}</b></label><input type="range" min="0" max="${pmax}" step="1" value="${bprice()}" data-bp="1" aria-label="Tarif de la place"></div>
     <div class="sl2"><label>Invités <b class="bnv">${bg.n}</b></label><input type="range" min="85" max="100" step="1" value="${bg.n}" data-bn="1" aria-label="Nombre d’invités"></div>
