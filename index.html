@@ -253,8 +253,8 @@ td.ed.neg input,td.ed.pos input{font-weight:600}td.ed.neg input{color:var(--red)
 .cw .tw,.bw .tw{overflow:visible}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
 .st-b{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap}
-.st-a{background:#f59e0b2e;color:#f59e0b}.st-r{background:#4ade802e;color:var(--grn)}
-:root[data-theme=light] .st-a{color:#a16207}
+.st-a{background:#f871712e;color:#f87171}.st-v{background:#f59e0b2e;color:#f59e0b}.st-r{background:#4ade802e;color:var(--grn)}
+:root[data-theme=light] .st-a{color:#b91c1c}:root[data-theme=light] .st-v{color:#a16207}
 .ctab td.num,.btab td.num{text-align:right}.ctab th.num,.btab th.num{text-align:right}
 .btab tr.cat td{height:44px;padding:0 8px;font-weight:700;color:var(--h);background:color-mix(in srgb,var(--pc) 18%,transparent);box-shadow:inset 4px 0 0 var(--pc)}
 .btab tr.cat td i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pc);margin-right:8px}
@@ -391,6 +391,24 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 .btab .mu{font-size:10px}
 .btab .dcell a,.btab .dcell .x{width:24px;height:24px;min-width:24px;min-height:24px}.btab .acts .x{min-width:24px;min-height:24px}.btab svg{width:13px;height:13px}
 }
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch}
+@media(max-width:767px){.grid2{grid-template-columns:1fr}}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}.stack .card .mu+.mu{margin-top:4px}.stack .card{margin:0}
+.nbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--ac);color:#fff;font:600 12px var(--sans,inherit);vertical-align:middle;margin-left:6px}
+.nlst{display:grid;gap:8px;max-height:320px;overflow:auto}
+.nt{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}
+.nt .ni{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}.nt .ni svg{width:18px;height:18px}
+.nt.rembourse .ni{background:#4ade802e;color:var(--grn)}.nt.task .ni{background:#f59e0b2e;color:#f59e0b}
+.nt .nb{flex:1;min-width:0;display:grid;gap:2px}.nt .nb b{font-weight:600;color:var(--h);font-size:14px;line-height:1.35}.nt .nb small{color:var(--m);font-size:12px}
+.nt .nx{min-width:32px;min-height:32px;flex:none;border-radius:8px;font-size:14px}.nt .nx:hover{background:var(--l)}
+.pch{width:100%;height:auto;display:block;margin-top:4px}.pch text{fill:var(--m);font-size:12px}.pch .gl{stroke:var(--ln);stroke-width:1}
+.cbar{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+@media(max-width:1099px){.cbar.ghost{display:none}}
+.ctab td.acts{overflow:visible;text-align:right;white-space:nowrap;padding:0 4px}.ctab td.acts .x{min-width:32px;min-height:32px;display:inline-grid;place-items:center;vertical-align:middle}.ctab td.acts svg{width:16px;height:16px}
+.ctab .sd{color:var(--m);border-radius:8px}.ctab .sd:hover,.ctab .sd:focus-visible{color:var(--ac);background:var(--l)}.ctab .sd.sent{color:var(--ac)}
+[data-tip]{position:relative}
+[data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);right:-6px;white-space:nowrap;background:var(--in);color:var(--h);border:1px solid var(--bd);box-shadow:0 8px 22px var(--sh);font:500 12px/1 var(--sans,inherit);padding:7px 10px;border-radius:8px;z-index:30;pointer-events:none}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -477,20 +495,21 @@ const CFG = {
     ['meeting_date','Date','date'], ['title','Titre','text'], ['content','Compte rendu','area']]}
 };
 const PAYER = Object.fromEntries(NAMES.map(n => [n, n]));
-const STAT = {a_rembourser:'À rembourser', rembourse:'Remboursé'};
+const STAT = {a_rembourser:'À rembourser', a_venir:'À venir', rembourse:'Remboursé'};
 CFG.budget_lines = {order:'created_at', def:{label:'Nouvelle dépense', pole:'global', kind:'depense', status:'a_rembourser'}, cols:[
   ['label','Libellé','text'], ['pole','Pôle','sel',POLE_OPT], ['actual','Montant','num',{cls:'neg'}],
   ['paid_by','Payé par','sel',PAYER], ['status','Statut','sel',STAT], ['spent_date','Date','date']]};
 CFG.guests.extra = [['paid_date','Date','date']];
+CFG.notifs = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
-const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[]};
+const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error) return toast(error.message);
+  if (error){ if (t === 'notifs') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -528,13 +547,75 @@ const fnum = n => new Intl.NumberFormat('fr-FR', {maximumFractionDigits:0}).form
 const cardD = c => `<h2>Dépenses</h2><div class="big ${c}">${eur2(sum(cdep(), 'actual'))}</div><div class="mu">sur ${eur(sum(S.budget_est, 'v_avg'))} estimés</div>`;
 const cardR = c => { const n = crev().length; return `<h2>Revenus</h2><div class="big ${c}">${eur2(sum(S.guests, 'amount_paid'))}</div><div class="mu">${n} festivalier${n > 1 ? 's ont' : ' a'} payé</div>`; };
 function tot(){
-  return `<div class="card" data-go="compta" role="link" tabindex="0" aria-label="Ouvrir la compta">${cardD('')}</div><div class="card" data-go="compta" role="link" tabindex="0" aria-label="Ouvrir la compta">${cardR('')}</div>`;
+  const d = cdep(), ar = sum(d.filter(x => x.status === 'a_rembourser' || !x.status), 'actual'), av = sum(d.filter(x => x.status === 'a_venir'), 'actual');
+  const sol = sum(S.guests, 'amount_paid') - sum(d, 'actual');
+  const dx = `<div class="mu">À rembourser : <b style="color:#f87171">${eur2(ar)}</b>${av ? ` · À venir : <b style="color:#f59e0b">${eur2(av)}</b>` : ''}</div>`;
+  const rx = `<div class="mu">Solde revenus − dépenses : <b style="color:var(--${sol >= 0 ? 'grn' : 'h'})">${sol >= 0 ? '+' : '−'}${eur2(Math.abs(sol))}</b></div>`;
+  return `<div class="card" data-go="compta" role="link" tabindex="0" aria-label="Ouvrir la compta">${cardD('')}${dx}</div><div class="card" data-go="compta" role="link" tabindex="0" aria-label="Ouvrir la compta">${cardR('')}${rx}</div>`;
+}
+function pchart(T){
+  const ds = T.map(g => String(g.taken_at || g.paid_date || g.created_at || '').slice(0, 10)).filter(Boolean).sort();
+  if (!ds.length) return '';
+  const t0 = P(ds[0]), t1 = P(today()) > P(ds[ds.length - 1]) ? P(today()) : P(ds[ds.length - 1]);
+  const span = Math.max(1, Math.round((t1 - t0) / 864e5)), cnt = Array(span + 1).fill(0);
+  ds.forEach(d => { cnt[Math.min(span, Math.max(0, Math.round((P(d) - t0) / 864e5)))]++; });
+  let c = 0; const cum = cnt.map(x => c += x), ymax = Math.max(5, Math.ceil(cum[span] * 1.2 / 5) * 5);
+  const W = 640, H = 210, L = 30, R = 10, Tp = 12, B = 26, X = i => L + i / span * (W - L - R), Y = v => Tp + (1 - v / ymax) * (H - Tp - B);
+  const pts = cum.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`);
+  const area = `M${X(0)},${Y(0)} L${pts.join(' L')} L${X(span)},${Y(0)}Z`;
+  const grid = [0, ymax / 2, ymax].map(v => `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 5}" y="${Y(v) + 3}" text-anchor="end">${Math.round(v)}</text>`).join('');
+  return `<svg class="pch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du nombre de places prises">${grid}<path d="${area}" fill="var(--ac)" opacity=".16"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(span)}" cy="${Y(cum[span])}" r="4.5" fill="var(--ac)" stroke="var(--c)" stroke-width="2"/><text x="${L}" y="${H - 5}">${fd(iso(t0))}</text><text x="${W - R}" y="${H - 5}" text-anchor="end">${fd(iso(t1))}</text></svg>`;
 }
 function places(){
-  const n = S.guests.filter(x => x.ticket_taken).length;
-  return `<h2>Places prises</h2><div class="big">${n} / ${CAP}</div>
+  const T = S.guests.filter(x => x.ticket_taken), n = T.length;
+  return `<h2>Festivaliers</h2><div class="big">${n} / ${CAP}</div>
     <div class="pb"><i style="width:${Math.min(100, n / CAP * 100)}%"></i></div>
-    <div class="mu" style="margin-top:8px">${eur(sum(S.guests,'amount_paid'))} encaissés auprès des festivaliers</div>`;
+    <div class="mu" style="margin-top:8px">places prises · ${Math.max(0, CAP - n)} restantes</div>
+    <div class="mu" style="margin:14px 0 2px;font-size:12px">Évolution des places prises</div>${pchart(T)}`;
+}
+/* ---- Notifications ---- */
+const ME = () => whoGet() || '';
+const ndKey = () => 'astrolab-nd-' + ME();
+function ndLoad(){ try { return new Set(JSON.parse(localStorage.getItem(ndKey()) || '[]')); } catch (e) { return new Set(); } }
+function ndAdd(k){ const x = ndLoad(); x.add(k); try { localStorage.setItem(ndKey(), JSON.stringify([...x].slice(-300))); } catch (e) {} }
+function notifList(){
+  const me = ME(), out = []; if (!me) return out;
+  const dis = ndLoad(), t0 = P(today());
+  S.tasks.forEach(t => {
+    if (t.done || !t.end_date || !who(t.assignee).includes(me)) return;
+    const d = Math.round((P(t.end_date) - t0) / 864e5), key = 't:' + t.id + ':' + t.end_date;
+    if (d < 0 || d > 2 || dis.has(key)) return;
+    out.push({key, kind:'task', text:`Rappel : « ${t.title} » ${d === 0 ? 'est à rendre aujourd’hui' : d === 1 ? 'est à rendre demain' : 'est à rendre dans 2 jours'}`, detail:'Échéance le ' + fd(t.end_date), ts:''});
+  });
+  (S.notifs || []).filter(n => n.to_user === me && !n.done).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+    .forEach(n => out.push({key:'n:' + n.id, id:n.id, kind:n.kind, text:n.text, detail:n.detail || '', ts:n.created_at}));
+  return out;
+}
+function notifBox(){
+  const L = notifList(), ik = {task:IC.logs, rembourse:IC.check, place:IC.guests};
+  return `<div class="nh"><h2>Notifications${L.length ? ` <span class="nbd">${L.length}</span>` : ''}</h2></div>` + (L.length
+    ? `<div class="nlst">${L.map(n => `<div class="nt ${n.kind}"><span class="ni">${ik[n.kind] || IC.bell}</span><div class="nb"><b>${esc(n.text)}</b>${n.detail || n.ts ? `<small>${esc(n.detail)}${n.detail && n.ts ? ' · ' : ''}${n.ts ? ago(n.ts) : ''}</small>` : ''}</div><button class="x nx" data-ndone="${esc(n.key)}" aria-label="Supprimer la notification">✕</button></div>`).join('')}</div>`
+    : `<p class="mu">Aucune notification pour le moment.</p>`);
+}
+async function ndDone(key){
+  if (key.startsWith('t:')) ndAdd(key);
+  else { const id = key.slice(2), n = S.notifs.find(x => x.id === id); if (n) n.done = true; const {error} = await db.from('notifs').update({done:true}).eq('id', id); if (error) toast('Non enregistré : ' + error.message); }
+  const e = $('nt'); if (e) e.innerHTML = notifBox();
+}
+async function sendNotif(id){
+  const r = S.budget_lines.find(x => x.id === id); if (!r) return;
+  if (!r.paid_by) return toast('Choisis d’abord qui a payé cette dépense.');
+  if (S.notifs.some(n => n.kind === 'rembourse' && n.ref === id && n.to_user === r.paid_by && !n.done)) return toast(`${r.paid_by} a déjà reçu cette notification.`);
+  const {data, error} = await db.from('notifs').insert({to_user:r.paid_by, kind:'rembourse', ref:id, text:'Ta dépense a été remboursée !', detail:r.label || ''}).select().single();
+  if (error) return toast('Notification non envoyée : ' + error.message);
+  S.notifs.push(data); logAct('a envoyé une notification pour', 'budget_lines', r.label); toast(`Notification envoyée à ${r.paid_by}.`);
+  cUpdate();
+}
+async function notifyPlace(g){
+  if (!g || !g.invited_by || g.invited_by === whoGet()) return;
+  if (S.notifs.some(n => n.kind === 'place' && n.ref === g.id && n.to_user === g.invited_by && !n.done)) return;
+  const {data} = await db.from('notifs').insert({to_user:g.invited_by, kind:'place', ref:g.id, text:`${gname(g)} a pris sa place !`}).select().single();
+  if (data) S.notifs.push(data);
 }
 let nf = {pole:'', who:''};
 try { nf = Object.assign(nf, JSON.parse(sessionStorage.getItem('astrolab-next') || '{}')); } catch (e) {}
@@ -577,9 +658,9 @@ function tbl(t){
 }
 const TABS = {dash:'Dashboard', retro:'Rétroplanning', budget:'Budget', compta:'Compta', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', logs:'Logs'};
 function view(){
-  if (tab === 'dash') return `<h1>Vue globale</h1><div class="grid" id="tot">${tot()}</div>
-    <div class="grid"><div class="card" id="gs" data-go="guests" role="link" tabindex="0" aria-label="Ouvrir les festivaliers">${places()}</div><div class="card" id="nxt" data-go="retro" role="link" tabindex="0" aria-label="Ouvrir le rétroplanning">${next()}</div></div>
-`;
+  if (tab === 'dash') return `<h1>Vue globale</h1>
+    <div class="grid2"><div class="card" id="nt">${notifBox()}</div><div class="card" id="nxt" data-go="retro" role="link" tabindex="0" aria-label="Ouvrir le rétroplanning">${next()}</div></div>
+    <div class="grid2"><div class="card" id="gs" data-go="guests" role="link" tabindex="0" aria-label="Ouvrir les festivaliers">${places()}</div><div class="stack" id="tot">${tot()}</div></div>`;
   if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar st"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
     <div id="dwrap" style="position:relative;display:flex;gap:8px">${fbtn('dfp')}<div id="dfp" class="pop" hidden>${dfp()}</div></div><div class="chips" id="dchips">${dchips()}</div></div>
     <div id="dgal">${dgal()}</div>`;
@@ -612,6 +693,8 @@ const IC = {
   logs: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   link: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   edit: ic('<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'),
+  send: ic('<path d="M21 3L3 10.5l7 3 3 7z"/><path d="M21 3L10 13.5"/>'),
+  bell: ic('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/>'),
   check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
   out: ic('<path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/>'),
   menu: ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),
@@ -634,7 +717,7 @@ function render(){
   animEnter();
 }
 function refresh(){
-  [['tot', tot], ['gs', places], ['gsum', gsum], ['nxt', next], ['ccd', () => cardD('neg')], ['ccr', () => cardR('pos')]].forEach(([id, f]) => { const e = $(id); if (e) e.innerHTML = f(); });
+  [['tot', tot], ['gs', places], ['nt', notifBox], ['gsum', gsum], ['nxt', next], ['ccd', () => cardD('neg')], ['ccr', () => cardR('pos')]].forEach(([id, f]) => { const e = $(id); if (e) e.innerHTML = f(); });
 }
 
 /* ---- Planning ---- */
@@ -1137,10 +1220,12 @@ async function saveGuest(){
     inside:$('g-in').checked, amount_paid:isNaN(amt) ? 0 : amt,
     paid_date:(isNaN(amt) || amt <= 0) ? null : ((g0 && g0.paid_date) || today()), allergies:$('g-all').value.trim() || null,
     invited_by:$('g-by').value || null, note:$('g-note').value.trim() || null};
+  p.taken_at = p.ticket_taken ? ((g0 && g0.ticket_taken && g0.taken_at) || new Date().toISOString()) : null;
   const q = GM_ID ? db.from('guests').update(p).eq('id', GM_ID).select().single() : db.from('guests').insert(p).select().single();
   const {data, error} = await q;
   if (error) return $('g-err').textContent = 'Non enregistré : ' + error.message;
   logAct(GM_ID ? 'a modifié' : 'a ajouté', 'guests', lbl(data));
+  if (p.ticket_taken && !(g0 && g0.ticket_taken)) notifyPlace(data);
   S.guests = GM_ID ? S.guests.map(x => x.id === GM_ID ? data : x) : [...S.guests, data];
   closeGuest(); refresh(); gUpdate();
 }
@@ -1184,7 +1269,7 @@ $('app').addEventListener('mousedown', e => {
 
 /* ================= COMPTA ================= */
 const cpole = p => POLES[p] ? `<i class="dot" style="background:${POLES[p][1]}"></i>${POLES[p][0]}` : '';
-const cstat = v => `<span class="st-b ${v === 'rembourse' ? 'st-r' : 'st-a'}">${STAT[v] || STAT.a_rembourser}</span>`;
+const cstat = v => `<span class="st-b ${v === 'rembourse' ? 'st-r' : v === 'a_venir' ? 'st-v' : 'st-a'}">${STAT[v] || STAT.a_rembourser}</span>`;
 function cro(r, k){
   if (k === 'label') return esc(r.label);
   if (k === 'pole') return cpole(r.pole);
@@ -1194,18 +1279,29 @@ function cro(r, k){
   if (k === 'spent_date') return fd(r.spent_date);
   return '';
 }
+let cs = {sort:'recent', who:''};
+const CSORT = {recent:'Plus récent d’abord', status:'Statut : À rembourser, À venir, Remboursé', amount:'Montant : du plus élevé au plus bas', pole:'Pôle'};
+const csortp = () => Object.entries(CSORT).map(([k, l]) => `<label><input type="radio" name="csort" data-csort="${k}" ${cs.sort === k ? 'checked' : ''}>${l}</label>`).join('');
+const cfp = () => `<label class="f">Payé par<select data-cwho="1" aria-label="Filtrer par personne"><option value="">Tout le monde</option>${NAMES.map(n => `<option value="${esc(n)}" ${cs.who === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+const cchips = () => cs.who ? chip('c:who', cs.who) : '';
+function csorted(){
+  const rk = {a_rembourser:0, a_venir:1, rembourse:2}, po = Object.fromEntries(BCAT.map((k, i) => [k, i]));
+  const rec = (a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  const cmp = {recent:rec, status:(a, b) => (rk[a.status] ?? 0) - (rk[b.status] ?? 0) || rec(a, b), amount:(a, b) => (+b.actual || 0) - (+a.actual || 0) || rec(a, b), pole:(a, b) => (po[a.pole] ?? 99) - (po[b.pole] ?? 99) || rec(a, b)}[cs.sort] || rec;
+  return cdep().filter(r => !cs.who || r.paid_by === cs.who).sort(cmp);
+}
 function ctDep(){
   const m = mob(), keys = m ? ['label', 'actual', 'paid_by', 'status'] : ['label', 'pole', 'actual', 'paid_by', 'status', 'spent_date'];
   const cols = CFG.budget_lines.cols.filter(c => keys.includes(c[0]));
-  const W = {label:null, pole:104, actual:84, paid_by:96, status:116, spent_date:84}, WM = {label:27, actual:23, paid_by:21, status:29};
-  const rows = [...cdep()].sort((a, b) => (b.spent_date || '').localeCompare(a.spent_date || ''));
-  return `<div class="tw"><table class="ctab"><colgroup>${cols.map(c => m ? `<col style="width:${WM[c[0]]}%">` : (W[c[0]] ? `<col style="width:${W[c[0]]}px">` : '<col>')).join('')}${m ? '' : '<col style="width:52px">'}</colgroup>
+  const W = {label:null, pole:88, actual:88, paid_by:84, status:104, spent_date:74}, WM = {label:27, actual:23, paid_by:21, status:29};
+  const rows = csorted();
+  return `<div class="tw"><table class="ctab"><colgroup>${cols.map(c => m ? `<col style="width:${WM[c[0]]}%">` : (W[c[0]] ? `<col style="width:${W[c[0]]}px">` : '<col>')).join('')}${m ? '' : '<col style="width:78px">'}</colgroup>
     <thead><tr>${cols.map(c => `<th class="${c[0] === 'actual' ? 'num' : ''}">${c[1]}</th>`).join('')}${m ? '' : '<th></th>'}</tr></thead><tbody>` +
     (rows.length ? rows.map(r => m
       ? `<tr data-crow="dep:${r.id}">${cols.map(c => `<td class="${c[0] === 'actual' ? 'num neg' : ''}">${cro(r, c[0])}</td>`).join('')}</tr>`
       : `<tr>${cols.map(c => `<td class="ed ${c[0] === 'actual' ? 'num neg' : ''}" data-et="budget_lines" data-ed="${r.id}:${c[0]}" title="Cliquer pour modifier"><span>${cro(r, c[0]) || '&nbsp;'}</span></td>`).join('')}
-      <td><button class="x" data-del="budget_lines:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
-      : `<tr><td colspan="${cols.length + 1}" class="mu" style="padding:16px">Aucune dépense pour l’instant.</td></tr>`) + `</tbody></table></div>`;
+      <td class="acts"><button class="x sd ${S.notifs.some(n => n.kind === 'rembourse' && n.ref === r.id && !n.done) ? 'sent' : ''}" data-nsend="${r.id}" data-tip="Envoyer une notification" aria-label="Envoyer une notification">${IC.send}</button><button class="x" data-del="budget_lines:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
+      : `<tr><td colspan="${cols.length + 1}" class="mu" style="padding:16px">${cs.who ? 'Aucune dépense pour ce filtre.' : 'Aucune dépense pour l’instant.'}</td></tr>`) + `</tbody></table></div>`;
 }
 function ctRev(){
   const m = mob();
@@ -1222,10 +1318,12 @@ function ctRev(){
 }
 function cview(){
   return `<h1>Compta</h1><div class="cw">
-    <section class="cs"><div class="card" id="ccd">${cardD('neg')}</div><div id="ctd">${ctDep()}</div></section>
-    <section class="cs"><div class="card" id="ccr">${cardR('pos')}</div><div id="ctr">${ctRev()}</div></section></div>`;
+    <section class="cs"><div class="card" id="ccd">${cardD('neg')}</div>
+      <div class="cbar" id="cwrap"><button class="btn sc ib" data-pop="csortp" aria-label="Trier">${IC.sort}<span class="bl">Trier</span></button>${fbtn('cfp')}<div id="csortp" class="pop" hidden>${csortp()}</div><div id="cfp" class="pop" hidden>${cfp()}</div><div class="chips" id="cchips">${cchips()}</div></div>
+      <div id="ctd">${ctDep()}</div></section>
+    <section class="cs"><div class="card" id="ccr">${cardR('pos')}</div><div class="cbar ghost" aria-hidden="true"><span class="btn sc ib" style="visibility:hidden">${IC.sort}</span></div><div id="ctr">${ctRev()}</div></section></div>`;
 }
-function cUpdate(){ const a = $('ctd'); if (!a) return; a.innerHTML = ctDep(); $('ctr').innerHTML = ctRev(); refresh(); }
+function cUpdate(){ const a = $('ctd'); if (!a) return; a.innerHTML = ctDep(); $('ctr').innerHTML = ctRev(); const c = $('cchips'); if (c) c.innerHTML = cchips(); const sp = $('csortp'); if (sp) sp.innerHTML = csortp(); refresh(); }
 
 /* Fenêtre « + » : deux onglets Revenus / Dépenses */
 let CM = {kind:'dep', id:null};
@@ -1251,7 +1349,7 @@ function drawCm(){
   $('cmodal').innerHTML = `<form class="md" id="cf" novalidate>
     ${edit ? `<h2 style="margin:0;color:var(--h);font-size:20px">${dep ? 'Dépense' : 'Revenu'}</h2>` : `<div class="seg" role="tablist" aria-label="Type d’opération" style="align-self:flex-start"><button type="button" role="tab" aria-selected="${!dep}" class="${!dep ? 'on' : ''}" data-ctab="rev">Revenus</button><button type="button" role="tab" aria-selected="${dep}" class="${dep ? 'on' : ''}" data-ctab="dep">Dépenses</button></div>`}
     ${form}<p id="c-err" class="mu" role="alert"></p>
-    <div class="ma">${edit ? `<button type="button" class="btn sc ib" data-cdel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-ccancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+    <div class="ma">${edit ? `<button type="button" class="btn sc ib" data-cdel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}${edit && dep ? `<button type="button" class="btn sc ib" data-nsend="${esc(CM.id)}" aria-label="Envoyer une notification" title="Envoyer une notification">${IC.send}</button>` : ''}<button type="button" class="btn sc" data-ccancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
 }
 const pnum = x => { const n = parseFloat(String(x).replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? null : n; };
 async function saveCompta(){
@@ -1275,6 +1373,7 @@ async function saveCompta(){
 $('cmodal').addEventListener('submit', e => { e.preventDefault(); saveCompta(); });
 $('cmodal').addEventListener('click', async e => {
   if (e.target.id === 'cmodal' || e.target.closest('[data-ccancel]')) return closeCompta();
+  const sn = e.target.closest('[data-nsend]'); if (sn) return sendNotif(sn.dataset.nsend);
   const t = e.target.closest('[data-ctab]'); if (t){ CM.kind = t.dataset.ctab; return drawCm(); }
   if (e.target.closest('[data-cdel]')){
     if (!await sure()) return;
@@ -1465,6 +1564,8 @@ $('app').addEventListener('change', async e => {
   if (d.fp !== undefined){ if (e.target.checked) fpe.add(d.fp); else fpe.delete(d.fp); return drawPlan(); }
   if (d.nf){ nf[d.nf] = e.target.value; nSave(); const l = $('nlist'); if (l){ l.innerHTML = nlistNow(); $('nchips').innerHTML = nchips(); } return; }
   if (d.gs !== undefined){ gs = d.gs || null; return gUpdate(); }
+  if (d.csort){ cs.sort = d.csort; return cUpdate(); }
+  if (d.cwho !== undefined){ cs.who = e.target.value; return cUpdate(); }
   if (d.gf){ gf[d.gf] = e.target.value; return gUpdate(); }
   if (!d.t) return;
   let v = d.ty === 'bool' ? e.target.checked : e.target.value;
@@ -1473,9 +1574,11 @@ $('app').addEventListener('change', async e => {
   const r = S[d.t].find(x => x.id === d.id); if (!r) return;
   const up = {[d.k]: v};
   if (d.t === 'guests' && d.k === 'amount_paid'){ if (v > 0 && !r.paid_date) up.paid_date = today(); else if (!(v > 0) && r.paid_date) up.paid_date = null; }
+  const was = r[d.k];
+  if (d.t === 'guests' && d.k === 'ticket_taken') up.taken_at = v ? new Date().toISOString() : null;
   Object.assign(r, up); refresh();
   const {error} = await db.from(d.t).update(up).eq('id', d.id);
-  if (error) toast('Modification non enregistrée : ' + error.message); else logAct('a modifié', d.t, lbl(r));
+  if (error) toast('Modification non enregistrée : ' + error.message); else { logAct('a modifié', d.t, lbl(r)); if (d.t === 'guests' && d.k === 'ticket_taken' && v && !was) notifyPlace(r).then(refresh); }
 });
 $('app').addEventListener('click', async e => {
   document.querySelectorAll('.pop').forEach(p => { if (!p.parentElement.contains(e.target)) p.hidden = true; });
@@ -1497,8 +1600,11 @@ $('app').addEventListener('click', async e => {
     else if (t === 'rw'){ fpe.delete(k); syncRP(); drawPlan(); }
     else if (t === 'g'){ delete gf[k]; const p = $('gfp'); if (p) p.innerHTML = gfp(); gUpdate(); }
     else if (t === 'd'){ dpole.delete(k); dUpdate(); }
+    else if (t === 'c'){ cs.who = ''; const pp = $('cfp'); if (pp) pp.innerHTML = cfp(); cUpdate(); }
     else if (t === 'n'){ nf[k] = ''; nSave(); $('nxt').innerHTML = next(); }
   }
+  else if (d.ndone) ndDone(d.ndone);
+  else if (d.nsend) sendNotif(d.nsend);
   else if (d.newguest !== undefined) openGuest(null);
   else if (d.newc !== undefined) openCompta(null, null);
   else if (d.crdel){ if (await sure()){ await clearPay(d.crdel); cUpdate(); gUpdate(); } }
