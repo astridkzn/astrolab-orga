@@ -409,6 +409,7 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 .ctab .sd{color:var(--m);border-radius:8px}.ctab .sd:hover,.ctab .sd:focus-visible{color:var(--ac);background:var(--l)}.ctab .sd.sent{color:var(--ac)}
 [data-tip]{position:relative}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);right:-6px;white-space:nowrap;background:var(--in);color:var(--h);border:1px solid var(--bd);box-shadow:0 8px 22px var(--sh);font:500 12px/1 var(--sans,inherit);padding:7px 10px;border-radius:8px;z-index:30;pointer-events:none}
+.me{margin:-6px 0 14px;font-size:13px}.me b{color:var(--h);font-weight:600}.me .lk{font-size:13px}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -658,7 +659,7 @@ function tbl(t){
 }
 const TABS = {dash:'Dashboard', retro:'Rétroplanning', budget:'Budget', compta:'Compta', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', logs:'Logs'};
 function view(){
-  if (tab === 'dash') return `<h1>Vue globale</h1>
+  if (tab === 'dash') return `<h1>Vue globale</h1><p class="mu me" id="me">${meLine()}</p>
     <div class="grid2"><div class="card" id="nt">${notifBox()}</div><div class="card" id="nxt" data-go="retro" role="link" tabindex="0" aria-label="Ouvrir le rétroplanning">${next()}</div></div>
     <div class="grid2"><div class="card" id="gs" data-go="guests" role="link" tabindex="0" aria-label="Ouvrir les festivaliers">${places()}</div><div class="stack" id="tot">${tot()}</div></div>`;
   if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar st"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
@@ -1177,6 +1178,7 @@ function hist(){
   }).join('') : '<p class="mu">Aucune modification pour l’instant.</p>') +
     `<p class="mu" style="margin:16px 0 0;font-size:13px">Tu es ${esc(whoGet() || '…')} · <button class="lk" data-who-change="1">changer</button></p>`;
 }
+const meLine = () => `Tu es <b>${esc(whoGet() || '…')}</b> · <button class="lk" data-who-change="1">changer</button>`;
 function askWho(){
   const w = $('who');
   w.innerHTML = `<div class="md" style="max-width:380px"><h2 style="margin:0;color:var(--h);font-size:20px">Qui es-tu ?</h2>
@@ -1189,6 +1191,8 @@ function askWho(){
     if (b) { try { localStorage.setItem('astrolab-who', b.dataset.who); } catch (x) {} }
     w.classList.remove('on'); w.innerHTML = ''; w.onclick = null;
     const h = $('hist'); if (h) h.innerHTML = hist();
+    const me = $('me'); if (me) me.innerHTML = meLine();
+    if (b) refresh();
   };
 }
 
