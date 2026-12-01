@@ -221,6 +221,11 @@ input[type=checkbox]{width:22px;min-height:22px}
 .tk,.kcard{transition:opacity .25s}
 .mg{display:flex;gap:8px;margin-right:auto}.ma .mg .ib{margin-right:0}
 .btn.dn.on{background:var(--ac);color:#0f0b19}
+.gbar.st{position:sticky;top:0;z-index:18;background:var(--bg);margin:2px 0 0;padding:12px 0}
+@media(max-width:767px){.gbar.st{padding-right:56px}}
+#gt .tw{overflow:visible}
+@media(max-width:767px){#gt .tw{overflow-x:clip;padding:8px 4px}.gtab.m th,.gtab.m td{padding-left:5px;padding-right:5px}.gtab.m th{white-space:normal;line-height:1.15;vertical-align:bottom}}
+.gtab thead th{position:sticky;top:var(--gbh,68px);z-index:3;background:var(--c)}
 </style>
 </head>
 <body>
@@ -372,7 +377,7 @@ function view(){
   if (tab === 'dash') return `<h1>Vue globale</h1><div class="grid" id="tot">${tot()}</div>
     <div class="grid"><div class="card" id="gs">${places()}</div><div class="card" id="nxt">${next()}</div></div>
 `;
-  if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
+  if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar st"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
     <div id="dwrap" style="position:relative;display:flex;gap:8px">${fbtn('dfp')}<div id="dfp" class="pop" hidden>${dfp()}</div></div><div class="chips" id="dchips">${dchips()}</div></div>
     <div id="dgal">${dgal()}</div>`;
   if (tab === 'logs') return `<h1>Logs</h1><div class="card" id="hist">${hist()}</div>`;
@@ -383,7 +388,7 @@ function view(){
     <div id="plan"></div>`;
   if (tab === 'budget') return `<h1>Budget</h1><div class="grid" id="tot">${tot()}</div>${tbl('budget_lines')}`;
   if (tab === 'guests') return `<h1>Festivaliers</h1><div class="card" id="gsum">${gsum()}</div>
-    <div class="gbar"><input id="gq" type="search" placeholder="Rechercher" aria-label="Rechercher" value="${esc(gq)}">
+    <div class="gbar st"><input id="gq" type="search" placeholder="Rechercher" aria-label="Rechercher" value="${esc(gq)}">
     <div id="gwrap" style="position:relative;display:flex;gap:8px">
     <button class="btn sc ib" data-pop="gsortp" aria-label="Trier">${IC.sort}<span class="bl">Trier</span></button>
     ${fbtn('gfp')}
@@ -417,6 +422,8 @@ function render(){
     `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}
     <button class="k th" data-theme-toggle="1">${isLight() ? IC.moon : IC.sun}<span>${isLight() ? 'Mode sombre' : 'Mode clair'}</span></button><button class="k out" data-out="1">${IC.out}<span>Quitter</span></button></nav>
     <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : ''}`;
+  const gb = document.querySelector('.gbar.st');
+  if (gb){ const f = () => document.documentElement.style.setProperty('--gbh', gb.offsetHeight + 'px'); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(gb); }
   if (tab === 'retro') drawPlan();
 }
 function refresh(){
