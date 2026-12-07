@@ -488,9 +488,10 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:0}
 .rtab{min-width:0}.rtab .sm{display:none}@media(max-width:767px){.rtab .sm{display:inline}}
 @media(max-width:767px){
-#plan,#plan .tw{overflow-x:hidden}
-#gsum .gs3>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
-#gsum h2{min-height:2.4em;display:flex;align-items:flex-end}
+#plan:has(>.rtab){overflow-x:hidden}
+#gsum .gs3>div{display:flex;flex-direction:column;justify-content:flex-start;min-width:0}
+#gsum h2{min-height:2.4em;display:block;margin-bottom:10px}
+#gsum .pb.ph{visibility:hidden}
 #gsum .pb{margin-top:6px}
 }
 .fbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:1px dashed var(--bd);border-radius:10px;background:var(--in);color:var(--t);font:inherit;font-size:14px;cursor:pointer;text-align:left}
@@ -1335,7 +1336,7 @@ function gsum(){
   const bar = v => `<div class="pb"><i style="width:${Math.min(100, v)}%"></i></div>`;
   return `<div class="gs3"><div><h2>Places prises</h2><div class="big">${p} / ${CAP}</div>${bar(p / CAP * 100)}</div>
     <div><h2>Places intérieures</h2><div class="big">${n} / ${CAP_IN}</div>${bar(n / CAP_IN * 100)}</div>
-    <div><h2>Nombre d’invités</h2><div class="big">${g.length}</div></div></div>`;
+    <div><h2>Nombre d’invités</h2><div class="big">${g.length}</div><div class="pb ph"></div></div></div>`;
 }
 function gRows(){
   const filled = v => !!String(v ?? '').trim();
