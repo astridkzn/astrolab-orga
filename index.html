@@ -477,10 +477,10 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 .mtab td.acts .x{min-width:36px;min-height:36px;border-radius:8px}
 .meetings-tw,body[data-tab=meetings] .tw{overflow:visible}
 @media(max-width:767px){
-  body[data-tab=meetings] #add{display:none}
+  .rhint{display:none}.rf{position:sticky;bottom:-16px;background:var(--c);padding:10px 0 4px;margin-top:6px;z-index:5}.rtb{position:sticky;top:0;z-index:4;background:var(--bg)}.red{min-height:240px}
   .rm{height:100%;width:100%;border-radius:0;overflow:auto;padding:10px 12px 16px}
   .rg{display:flex;flex-direction:column;flex:none}.rc{overflow:visible}.rt1 input{font-size:20px}
-  .red{overflow:visible;padding:14px 16px}.rt4 .cmw{height:280px;flex:none}.mtab col.c1{width:110px}
+  .red{overflow:visible;padding:14px 16px}.rt4 .cmw{height:280px;flex:none}.mtab col.c1{width:104px}
 }
 </style>
 <script>
@@ -909,7 +909,7 @@ function clean(html){
 const toHtml = c => /<[a-z][\s\S]*>/i.test(c || '') ? clean(c) : String(c || '').split(/\n/).map(l => `<p>${l ? esc(l) : '<br>'}</p>`).join('');
 const mrows = () => {
   const L = [...S.meetings].sort((a, b) => String(b.meeting_date || '').localeCompare(String(a.meeting_date || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
-  return L.length ? L.map(r => `<tr class="mr" data-mopen="${r.id}" tabindex="0"><td class="rd">${fdl(r.meeting_date)}</td><td class="rn"><b>${esc(r.title)}</b></td><td class="acts">${mob() ? '' : `<button class="x" data-mdel="${r.id}" aria-label="Supprimer le compte rendu">✕</button>`}</td></tr>`).join('')
+  return L.length ? L.map(r => `<tr class="mr" data-mopen="${r.id}" tabindex="0"><td class="rd">${fdl(r.meeting_date)}</td><td class="rn"><b>${esc(r.title)}</b></td><td class="acts"><button class="x" data-mdel="${r.id}" aria-label="Supprimer le compte rendu">✕</button></td></tr>`).join('')
     : `<tr><td colspan="3" class="mu" style="padding:16px">Aucun compte rendu pour l’instant.</td></tr>`;
 };
 const mview = () => `<h1>Comptes rendus</h1><div class="tw"><table class="mtab"><colgroup><col class="c1"><col><col class="cx"></colgroup><thead><tr><th>Date</th><th>Titre</th><th></th></tr></thead><tbody id="mbody">${mrows()}</tbody></table></div>`;
@@ -1004,7 +1004,7 @@ async function sendCm(){
 
 /* ---- modale ---- */
 function openCR(m){
-  const ro = mob(); RM = {id:m ? m.id : null, dirty:false};
+  const ro = false; RM = {id:m ? m.id : null, dirty:false};
   const v = m || {title:'', meeting_date:today(), content:''};
   $('rmodal').innerHTML = `<div class="rm"><div class="rtop"><b>${m ? (ro ? 'Compte rendu' : 'Modifier le compte rendu') : 'Nouveau compte rendu'}</b><button class="x" data-rclose="1" aria-label="Fermer">✕</button></div>
     <div class="rg">
@@ -1086,7 +1086,7 @@ $('rmodal').addEventListener('keydown', e => {
 });
 $('rmodal').addEventListener('paste', e => { if (e.target.closest && e.target.closest('#r-ed')){ e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); } });
 $('app').addEventListener('click', e => {
-  if (e.target.closest('[data-newcr]')){ if (!mob()) openCR(null); return; }
+  if (e.target.closest('[data-newcr]')){ openCR(null); return; }
   const dl = e.target.closest('[data-mdel]'); if (dl){ e.stopPropagation(); return askDelCR(dl.dataset.mdel); }
   const r = e.target.closest('[data-mopen]'); if (r) openCR(S.meetings.find(x => x.id === r.dataset.mopen));
 });
