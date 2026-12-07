@@ -425,6 +425,63 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 .rtab tr.rph b{font:700 21px var(--mono,inherit);color:var(--h);margin-right:16px;letter-spacing:.02em}.rtab tr.rph span{margin-right:14px;font-size:16px;color:var(--t);opacity:.85}
 .rtab tbody tr.rph:first-child td{border-top:0}
 @media(max-width:767px){.rtab .hm{display:none}.rtab col.c1{width:56px}.rtab col.c3{width:auto}.rtab col.c6{width:96px}.rtab td,.rtab thead th{padding:8px 6px;font-size:12px}.rtab tr.rph td{padding:10px 8px;font-size:15px}.rtab tr.rph b{font-size:17px}.rtab tr.rph span{font-size:13px}.rtab .pw1 .av{display:none}}
+
+#rmodal,#kmodal{position:fixed;inset:0;background:#000a;display:none;z-index:40}
+#rmodal.on{display:flex;align-items:flex-end;justify-content:center;animation:fade .22s ease both}
+#kmodal{z-index:55;align-items:center;justify-content:center;padding:16px}#kmodal.on{display:flex;animation:fade .22s ease both}
+#confirm{z-index:60}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.rm,.rm *{box-sizing:border-box}.rm{max-width:100vw;background:var(--c);width:min(1560px,97vw);height:94vh;border-radius:20px 20px 0 0;padding:12px 20px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 -12px 50px #0009;animation:rise .45s var(--ease) both}
+.rtop{display:flex;align-items:center;justify-content:space-between;flex:none}.rtop b{font:600 13px var(--mono,inherit);color:var(--m);text-transform:uppercase;letter-spacing:.07em}
+.rtop .x{min-width:38px;min-height:38px;font-size:18px;border-radius:10px}
+.rg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+.rc{background:var(--bg);border:1px solid var(--l);border-radius:14px;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.rt1 input,.rt2 input{width:100%;border:0;background:transparent;color:var(--h);padding:14px 18px;outline:0;font:inherit}
+.rt1 input{font:700 24px var(--mono,inherit)}.rt2 input{font-size:16px;text-align:center}
+.rc:focus-within{border-color:var(--ac)}
+.rtb{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--l);flex:none;flex-wrap:wrap}
+.rtb button{min-width:36px;min-height:34px;border:1px solid var(--bd);background:var(--in);color:var(--t);border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+.rtb button:hover{background:var(--l)}.rtb button.on{background:var(--ac);color:#0f0b19;border-color:var(--ac)}
+.rtb select{width:auto;min-height:34px;border:1px solid var(--bd);background:var(--in);color:var(--t);border-radius:8px;padding:0 10px;font:inherit;font-size:14px;margin-left:6px}
+.rhint{margin-left:auto;font-size:12px}.rhint b{color:var(--h)}
+.red{flex:1;min-height:0;overflow:auto;padding:18px 24px;outline:0;font-size:15px;line-height:1.6;color:var(--t);user-select:text;-webkit-user-select:text}
+.red h2{font:700 24px var(--mono,inherit);color:var(--h);margin:.9em 0 .3em}.red h3{font:700 18px var(--mono,inherit);color:var(--h);margin:.8em 0 .25em}
+.red p,.red div{margin:0 0 .5em}.red ul{margin:.2em 0 .6em;padding-left:1.4em}.red li{margin:.1em 0}
+.mn{background:color-mix(in srgb,var(--ac) 24%,transparent);color:var(--h);border-radius:6px;padding:0 5px;font-weight:600}
+.cmh{padding:12px 14px 8px;font:600 13px var(--mono,inherit);color:var(--h);flex:none}
+.cmw{position:relative;flex:1;min-height:0}.cml{position:absolute;inset:0;overflow:auto;padding:4px 14px 12px;display:flex;flex-direction:column;gap:12px}
+.cmw::before,.cmw::after{content:'';position:absolute;left:0;right:0;height:38px;pointer-events:none;z-index:2;opacity:0;transition:opacity .2s}
+.cmw::before{top:0;background:linear-gradient(var(--bg),transparent)}.cmw::after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.cmw.fu::before,.cmw.fd::after{opacity:1}
+.cmgo{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--c);color:var(--h);cursor:pointer;display:none;place-items:center;font-size:11px;padding:0}
+.cmgo.u{top:4px}.cmgo.d{bottom:4px}.cmw.fu .cmgo.u,.cmw.fd .cmgo.d{display:grid}.cmgo:hover{background:var(--ac);color:#0f0b19}
+.cmi{display:flex;gap:9px;align-items:flex-start}.cmi .av{flex:none}.cmb{min-width:0;flex:1}
+.cmm{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.cmm b{color:var(--h);font-size:13px}.cmm small{color:var(--m);font-size:11px}
+.cmb p{margin:2px 0 0;font-size:13px;line-height:1.45;color:var(--t);overflow-wrap:anywhere}
+.cme{text-align:center;font-size:13px;margin:auto}
+.cmin{flex:none;border-top:1px solid var(--l);padding:10px 12px;background:var(--c);display:grid;gap:8px}
+.cmin textarea{width:100%;resize:none;min-height:56px;border:1px solid var(--bd);background:var(--in);color:var(--t);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;outline:0}
+.cmin textarea:focus{border-color:var(--ac)}
+.cmf{display:flex;align-items:center;justify-content:space-between;gap:8px}.cmf .mu{font-size:12px}.cmf .over{color:#f87171;font-weight:600}
+.cmf .btn{min-height:36px;padding:0 12px}.cmf .btn:disabled{opacity:.4;cursor:default}
+.rf{display:flex;align-items:center;gap:10px;flex:none}.rf .sp{flex:1}.rdel{color:#f87171}.rdel svg{width:16px;height:16px;margin-right:6px;vertical-align:-3px}.rdel:disabled{opacity:.35;cursor:default}
+.pk2{position:fixed;z-index:70;background:var(--c);border:1px solid var(--bd);border-radius:12px;box-shadow:0 12px 34px var(--sh);padding:6px;max-width:300px;max-height:260px;overflow:auto}
+.pk2.emo{width:max-content;display:grid;grid-template-columns:repeat(8,34px);gap:2px}.pk2.emo button{height:34px;border:0;background:transparent;border-radius:8px;font-size:20px;cursor:pointer;padding:0}
+.pk2.men{display:grid;gap:2px;min-width:170px}.pk2.men button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--t);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.pk2 button.on,.pk2 button:hover{background:var(--l)}
+.mtab{min-width:0;width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px}
+.mtab col.c1{width:150px}.mtab col.cx{width:56px}
+.mtab thead th{position:sticky;top:0;z-index:3;background:var(--c);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--m);padding:10px 12px;border-bottom:1px solid var(--l)}
+.mtab td{padding:11px 12px;border-bottom:1px solid var(--l)}.mtab tr.mr{cursor:pointer;transition:background .15s}.mtab tr.mr:hover,.mtab tr.mr:focus-visible{background:var(--l);outline:0}
+.mtab .rd{color:var(--m);white-space:nowrap}.mtab .rn b{font-weight:600;color:var(--h)}.mtab td.acts{text-align:right;padding:0 6px}
+.mtab td.acts .x{min-width:36px;min-height:36px;border-radius:8px}
+.meetings-tw,body[data-tab=meetings] .tw{overflow:visible}
+@media(max-width:767px){
+  body[data-tab=meetings] #add{display:none}
+  .rm{height:100%;width:100%;border-radius:0;overflow:auto;padding:10px 12px 16px}
+  .rg{display:flex;flex-direction:column;flex:none}.rc{overflow:visible}.rt1 input{font-size:20px}
+  .red{overflow:visible;padding:14px 16px}.rt4 .cmw{height:280px;flex:none}.mtab col.c1{width:110px}
+}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -460,6 +517,8 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
 <div id="cmodal" role="dialog" aria-modal="true" aria-label="Compta"></div>
 <div id="bmodal" role="dialog" aria-modal="true" aria-label="Ligne de budget"></div>
+<div id="rmodal" role="dialog" aria-modal="true" aria-label="Compte rendu"></div>
+<div id="kmodal" role="alertdialog" aria-modal="true" aria-label="Supprimer le compte rendu"></div>
 <div id="who" role="dialog" aria-modal="true" aria-label="Qui es-tu ?"></div>
 <script>
 /* ---- À MODIFIER : l'e-mail du compte partagé créé dans Supabase, et le nombre de places ---- */
@@ -517,15 +576,16 @@ CFG.budget_lines = {order:'created_at', def:{label:'Nouvelle dépense', pole:'gl
   ['paid_by','Payé par','sel',PAYER], ['status','Statut','sel',STAT], ['spent_date','Date','date']]};
 CFG.guests.extra = [['paid_date','Date','date']];
 CFG.notifs = {order:'created_at', def:{}, cols:[]};
+CFG.meeting_comments = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
-const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[]};
+const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -548,6 +608,7 @@ async function enter(){
     if (p.table === 'activity'){ loadAct().then(() => { if (tab === 'logs') render(); }); return; }
     if (!CFG[p.table]) return;
     load(p.table).then(() => {
+      if (p.table === 'meeting_comments'){ if (typeof drawComments === 'function') drawComments(); return; }
       if (p.table === 'tasks' && tab === 'retro') return drawPlan();
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
@@ -695,7 +756,7 @@ function view(){
     ${fbtn('gfp')}
     <div id="gsortp" class="pop" hidden>${gsortp()}</div><div id="gfp" class="pop wide" hidden>${gfp()}</div></div><div class="chips" id="gchips">${gchips()}</div></div>
     <div id="gt">${gtable()}</div>`;
-  return `<h1>Comptes rendus</h1>${tbl('meetings')}`;
+  return mview();
 }
 const ic = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC = {
@@ -709,6 +770,8 @@ const IC = {
   logs: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   link: ic('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   edit: ic('<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>'),
+  up: ic('<path d="M6 15l6-6 6 6"/>'),
+  dn: ic('<path d="M6 9l6 6 6-6"/>'),
   send: ic('<path d="M21 3L3 10.5l7 3 3 7z"/><path d="M21 3L10 13.5"/>'),
   bell: ic('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21a2 2 0 0 0 4 0"/>'),
   check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
@@ -726,11 +789,12 @@ function render(){
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
     `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}
     <button class="k th" data-theme-toggle="1">${isLight() ? IC.moon : IC.sun}<span>${isLight() ? 'Mode sombre' : 'Mode clair'}</span></button><button class="k out" data-out="1">${IC.out}<span>Quitter</span></button></nav>
-    <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : ''}`;
+    <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : tab === 'meetings' ? addBtn('data-newcr="1"') : ''}`;
   const gb = document.querySelector('.gbar.st');
   if (gb){ const f = () => document.documentElement.style.setProperty('--gbh', gb.offsetHeight + 'px'); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(gb); }
   if (tab === 'retro') drawPlan();
   animEnter();
+  if (typeof RM !== 'undefined' && RM) drawComments();
 }
 function refresh(){
   [['tot', tot], ['gs', places], ['nt', notifBox], ['gsum', gsum], ['nxt', next], ['ccd', () => cardD('neg')], ['ccr', () => cardR('pos')]].forEach(([id, f]) => { const e = $(id); if (e) e.innerHTML = f(); });
@@ -821,6 +885,213 @@ function drawTable(el){
       (c.L.length ? c.L.map(row).join('') : '<tr><td colspan="6" class="mu" style="padding:10px 14px">Aucune tâche</td></tr>')).join('') + `</tbody></table>`;
   el.scrollTop = x;
 }
+
+/* ================= Comptes rendus ================= */
+let RM = null, PK = null;
+const fdl = d => d ? P(d).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'}) : '';
+const OKT = new Set(['P','DIV','BR','B','STRONG','I','EM','U','H2','H3','UL','OL','LI','SPAN']);
+function clean(html){
+  const doc = new DOMParser().parseFromString('<body>' + (html || '') + '</body>', 'text/html');
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) return;
+    if (c.nodeType !== 1){ c.remove(); return; }
+    if (!OKT.has(c.tagName)){
+      if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|NOSCRIPT|TEMPLATE)$/.test(c.tagName)){ c.remove(); return; }
+      walk(c); while (c.firstChild) n.insertBefore(c.firstChild, c); c.remove(); return;
+    }
+    const mn = c.tagName === 'SPAN' && c.className === 'mn';
+    [...c.attributes].forEach(a => c.removeAttribute(a.name));
+    if (mn){ c.className = 'mn'; c.setAttribute('contenteditable', 'false'); } else if (c.tagName === 'SPAN'){ walk(c); while (c.firstChild) n.insertBefore(c.firstChild, c); c.remove(); return; }
+    walk(c);
+  });
+  walk(doc.body); return doc.body.innerHTML;
+}
+const toHtml = c => /<[a-z][\s\S]*>/i.test(c || '') ? clean(c) : String(c || '').split(/\n/).map(l => `<p>${l ? esc(l) : '<br>'}</p>`).join('');
+const mrows = () => {
+  const L = [...S.meetings].sort((a, b) => String(b.meeting_date || '').localeCompare(String(a.meeting_date || '')) || String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  return L.length ? L.map(r => `<tr class="mr" data-mopen="${r.id}" tabindex="0"><td class="rd">${fdl(r.meeting_date)}</td><td class="rn"><b>${esc(r.title)}</b></td><td class="acts">${mob() ? '' : `<button class="x" data-mdel="${r.id}" aria-label="Supprimer le compte rendu">✕</button>`}</td></tr>`).join('')
+    : `<tr><td colspan="3" class="mu" style="padding:16px">Aucun compte rendu pour l’instant.</td></tr>`;
+};
+const mview = () => `<h1>Comptes rendus</h1><div class="tw"><table class="mtab"><colgroup><col class="c1"><col><col class="cx"></colgroup><thead><tr><th>Date</th><th>Titre</th><th></th></tr></thead><tbody id="mbody">${mrows()}</tbody></table></div>`;
+const mUpdate = () => { const b = $('mbody'); if (b) b.innerHTML = mrows(); };
+
+/* ---- emoji + mentions ---- */
+const EMO = [['😀','sourire content joie'],['😄','rire heureux'],['😂','mort de rire lol'],['🙂','sourire'],['😉','clin oeil'],['😍','amour coeur yeux'],['🥰','amour'],['😎','cool lunettes'],['🤔','reflechir hmm'],['😅','soulagement gene'],['😭','pleurer triste'],['😮','surpris wow'],['😴','dormir fatigue'],['🤯','explose mind'],['🥳','fete party'],['🙌','bravo mains'],['👏','applaudir bravo'],['👍','ok pouce oui top'],['👎','non pouce'],['🙏','merci priere svp'],['💪','force muscle'],['👀','yeux voir'],['🤝','accord deal'],['✌️','paix victoire'],['👋','salut coucou'],['❤️','coeur amour'],['🔥','feu chaud'],['✨','etincelles magie'],['⭐','etoile'],['🌟','etoile brille'],['🎉','fete confettis'],['🎶','musique notes'],['🎧','casque dj musique'],['🔊','son enceinte'],['🪩','disco boule'],['🍻','bieres sante'],['🍺','biere'],['🍹','cocktail'],['🍕','pizza'],['🍔','burger'],['☕','cafe'],['🥐','croissant'],['🌈','arc en ciel'],['🌙','lune nuit'],['☀️','soleil'],['🌲','arbre foret'],['🏕️','camping tente'],['🚗','voiture transport'],['🚐','van'],['📍','lieu adresse'],['📅','date calendrier'],['⏰','heure reveil'],['✅','fait valide ok'],['❌','non annule croix'],['⚠️','attention'],['❓','question'],['💡','idee'],['📌','epingle important'],['📝','note texte'],['📎','piece jointe'],['💶','euro argent'],['💸','depense argent'],['🧾','facture ticket'],['🎟️','billet place'],['🛒','courses'],['🔧','outil'],['🧹','menage'],['🔒','securite'],['👽','alien cosmique'],['🚀','fusee'],['🛸','ovni'],['🪐','planete saturne'],['🌌','galaxie']];
+const nrm = x => String(x).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function pkClose(){ const e = $('pk'); if (e) e.remove(); PK = null; }
+function pkItems(kind, q){
+  q = nrm(q);
+  if (kind === ':') return (q ? EMO.filter(([, k]) => nrm(k).split(' ').some(w => w.startsWith(q)) || nrm(k).includes(q)) : EMO.slice(0, 32)).map(([e]) => ({t:e}));
+  return NAMES.filter(n => nrm(n).startsWith(q)).map(n => ({t:n}));
+}
+function pkDraw(){
+  let e = $('pk'); if (!e){ e = document.createElement('div'); e.id = 'pk'; document.body.appendChild(e); }
+  e.className = 'pk2 ' + (PK.kind === ':' ? 'emo' : 'men');
+  e.innerHTML = PK.items.map((it, i) => PK.kind === ':' ? `<button type="button" data-pi="${i}" class="${i === PK.idx ? 'on' : ''}">${it.t}</button>` : `<button type="button" data-pi="${i}" class="${i === PK.idx ? 'on' : ''}">${INIT[it.t] ? `<span class="av">${INIT[it.t]}</span>` : ''}${esc(it.t)}</button>`).join('');
+  const r = PK.rect, w = e.offsetWidth, h = e.offsetHeight;
+  e.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+  e.style[r.bottom + h + 14 > innerHeight ? 'bottom' : 'top'] = r.bottom + h + 14 > innerHeight ? (innerHeight - r.top + 6) + 'px' : (r.bottom + 6) + 'px';
+  e.style[r.bottom + h + 14 > innerHeight ? 'top' : 'bottom'] = 'auto';
+}
+function pkScan(el){
+  let before, node = null, off = 0;
+  if (el.tagName === 'TEXTAREA'){ off = el.selectionStart; before = el.value.slice(0, off); }
+  else { const sel = getSelection(); if (!sel.rangeCount || !sel.anchorNode || sel.anchorNode.nodeType !== 3 || !el.contains(sel.anchorNode)) return pkClose(); node = sel.anchorNode; off = sel.anchorOffset; before = node.data.slice(0, off); }
+  const m = /(^|[\s ])([:@])([\p{L}0-9_+'-]{0,14})$/u.exec(before);
+  if (!m) return pkClose();
+  const start = off - (m[2] + m[3]).length, items = pkItems(m[2], m[3]);
+  if (!items.length) return pkClose();
+  let rect;
+  if (node){ const r = document.createRange(); r.setStart(node, start); r.setEnd(node, off); rect = r.getBoundingClientRect(); if (!rect.width && !rect.height) rect = el.getBoundingClientRect(); }
+  else { const b = el.getBoundingClientRect(); rect = {left:b.left + 10, top:b.bottom - 30, bottom:b.top + 30}; }
+  PK = {kind:m[2], items, idx:0, el, node, start, end:off, rect:{left:rect.left, top:rect.top, bottom:rect.bottom}};
+  pkDraw();
+}
+function pkPick(i){
+  if (!PK) return; const it = PK.items[i]; if (!it) return; const {el, node, start, end, kind} = PK; pkClose();
+  if (el.tagName === 'TEXTAREA'){
+    el.focus(); el.setRangeText(kind === ':' ? it.t + ' ' : '@' + it.t + ' ', start, end, 'end'); el.dispatchEvent(new Event('input', {bubbles:true})); return;
+  }
+  el.focus(); const sel = getSelection(), r = document.createRange(); r.setStart(node, start); r.setEnd(node, end); r.deleteContents();
+  if (kind === ':'){ const t = document.createTextNode(it.t); r.insertNode(t); sel.collapse(t, t.length); }
+  else { const sp = document.createElement('span'); sp.className = 'mn'; sp.contentEditable = 'false'; sp.textContent = '@' + it.t; const sp2 = document.createTextNode(' '); r.insertNode(sp2); r.insertNode(sp); sel.collapse(sp2, 1); }
+  if (RM) RM.dirty = true;
+}
+document.addEventListener('mousedown', e => { const b = e.target.closest('#pk [data-pi]'); if (b){ e.preventDefault(); pkPick(+b.dataset.pi); } else if (PK && !e.target.closest('#pk')) pkClose(); });
+
+/* ---- éditeur ---- */
+function bulletCheck(e){
+  if (e.data !== ' ' && e.inputType !== 'insertText') return;
+  const sel = getSelection(); if (!sel.rangeCount) return; const n = sel.anchorNode, ed = $('r-ed'); if (!n || !ed || !ed.contains(n)) return;
+  let blk = n.nodeType === 3 ? n.parentNode : n; while (blk && blk !== ed && !/^(P|DIV|H2|H3|LI)$/.test(blk.tagName)) blk = blk.parentNode;
+  if (!blk || blk === ed || blk.tagName === 'LI') return;
+  const r = document.createRange(); r.selectNodeContents(blk); r.setEnd(n, sel.anchorOffset);
+  if (r.toString().replace(/\u00a0/g, ' ') === '- '){ r.deleteContents(); const ul = document.createElement('ul'), li = document.createElement('li'); while (blk.firstChild) li.appendChild(blk.firstChild); if (!li.firstChild) li.appendChild(document.createElement('br')); ul.appendChild(li); blk.replaceWith(ul); sel.collapse(li, 0); }
+}
+const rcmd = (c, v) => { const ed = $('r-ed'); if (!ed) return; ed.focus(); document.execCommand(c, false, v); RM.dirty = true; rtbState(); };
+function rtbState(){
+  const ed = $('r-ed'); if (!ed) return; const sel = getSelection(); if (!sel.rangeCount || !ed.contains(sel.anchorNode)) return;
+  [['bold', 'B'], ['italic', 'I'], ['underline', 'U'], ['insertUnorderedList', 'UL']].forEach(([c, k]) => { const b = document.querySelector(`#rmodal [data-rc="${k}"]`); if (b) b.classList.toggle('on', document.queryCommandState(c)); });
+  const f = document.queryCommandValue('formatBlock').toLowerCase(), sl = $('rfmt'); if (sl) sl.value = f === 'h2' ? 'h2' : f === 'h3' ? 'h3' : 'p';
+}
+document.addEventListener('selectionchange', () => { if (RM) rtbState(); });
+
+/* ---- commentaires ---- */
+const wc = x => (String(x).trim().match(/\S+/g) || []).length;
+const cmBody = b => { let h = esc(b); NAMES.forEach(n => { h = h.split('@' + esc(n)).join(`<span class="mn">@${esc(n)}</span>`); }); return h.replace(/\n/g, '<br>'); };
+const cmWhen = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', {day:'numeric', month:'short'}) + ' · ' + d.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'}); };
+function cmUpd(){
+  const l = $('cml'); if (!l) return; const w = l.parentElement, up = l.scrollTop > 6, dn = l.scrollTop + l.clientHeight < l.scrollHeight - 6;
+  w.classList.toggle('fu', up); w.classList.toggle('fd', dn);
+}
+function drawComments(stick){
+  const l = $('cml'); if (!l || !RM || !RM.id) return;
+  const L = S.meeting_comments.filter(c => c.meeting_id === RM.id).sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  const atEnd = stick || l.scrollTop + l.clientHeight >= l.scrollHeight - 30, top = l.scrollTop;
+  l.innerHTML = L.length ? L.map(c => `<div class="cmi"><span class="av">${INIT[c.author] || '?'}</span><div class="cmb"><div class="cmm"><b>${esc(c.author)}</b><small>${cmWhen(c.created_at)}</small></div><p>${cmBody(c.body)}</p></div></div>`).join('') : '<p class="mu cme">Aucun commentaire pour l’instant.</p>';
+  const n = $('cmn'); if (n) n.textContent = L.length;
+  l.scrollTop = atEnd ? l.scrollHeight : top; cmUpd();
+}
+function cmCount(){
+  const t = $('cm-in'), n = wc(t.value), c = $('cm-n'); c.textContent = n + '/100 mots'; c.classList.toggle('over', n > 100); $('cm-send').disabled = !n || n > 100;
+}
+async function sendCm(){
+  const t = $('cm-in'); if (!t || !RM || !RM.id) return; const n = wc(t.value); if (!n || n > 100) return;
+  const {data, error} = await db.from('meeting_comments').insert({meeting_id:RM.id, author:whoGet() || 'Quelqu’un', body:t.value.trim()}).select().single();
+  if (error) return toast('Commentaire non envoyé : ' + error.message);
+  S.meeting_comments.push(data); t.value = ''; cmCount(); drawComments(true); pkClose();
+}
+
+/* ---- modale ---- */
+function openCR(m){
+  const ro = mob(); RM = {id:m ? m.id : null, dirty:false};
+  const v = m || {title:'', meeting_date:today(), content:''};
+  $('rmodal').innerHTML = `<div class="rm"><div class="rtop"><b>${m ? (ro ? 'Compte rendu' : 'Modifier le compte rendu') : 'Nouveau compte rendu'}</b><button class="x" data-rclose="1" aria-label="Fermer">✕</button></div>
+    <div class="rg">
+      <div class="rc rt1"><input id="r-title" maxlength="120" autocomplete="off" placeholder="Titre du compte rendu" value="${esc(v.title)}" ${ro ? 'readonly' : ''}></div>
+      <div class="rc rt2"><input id="r-date" type="date" value="${esc(v.meeting_date || today())}" ${ro ? 'readonly' : ''} aria-label="Date"></div>
+      <div class="rc rt3">${ro ? '' : `<div class="rtb"><button type="button" data-rc="B" aria-label="Gras"><b>B</b></button><button type="button" data-rc="I" aria-label="Italique"><i>I</i></button><button type="button" data-rc="U" aria-label="Souligné"><u>U</u></button><button type="button" data-rc="UL" aria-label="Liste à puces">•≡</button>
+        <select id="rfmt" aria-label="Style du texte"><option value="p">Texte normal</option><option value="h3">Sous-titre</option><option value="h2">Titre</option></select>
+        <span class="mu rhint">Astuce : <b>:</b> emoji · <b>@</b> mention · <b>-</b> puce</span></div>`}
+        <div id="r-ed" class="red" ${ro ? '' : 'contenteditable="true"'} role="textbox" aria-multiline="true" aria-label="Compte rendu" spellcheck="true">${toHtml(v.content) || '<p><br></p>'}</div></div>
+      <div class="rc rt4"><div class="cmh">Commentaires <span id="cmn" class="mu">${m ? S.meeting_comments.filter(c => c.meeting_id === m.id).length : 0}</span></div>
+        ${m ? `<div class="cmw"><div class="cml" id="cml"></div><button type="button" class="cmgo u" data-cmgo="-1" aria-label="Remonter">${IC.up || '▲'}</button><button type="button" class="cmgo d" data-cmgo="1" aria-label="Descendre">${IC.dn || '▼'}</button></div>
+        <div class="cmin"><textarea id="cm-in" rows="2" placeholder="Ajouter un commentaire…" aria-label="Commentaire"></textarea><div class="cmf"><span id="cm-n" class="mu">0/100 mots</span><button type="button" class="btn ib" id="cm-send" data-cmsend="1" disabled aria-label="Envoyer">${IC.send}<span class="bl">Envoyer</span></button></div></div>`
+        : `<p class="mu cme" style="padding:14px">Publie le compte rendu pour pouvoir le commenter.</p>`}</div>
+    </div>
+    <p id="r-err" class="mu" role="alert" style="margin:0;min-height:0"></p>
+    <div class="rf">${ro ? `<button class="btn" data-rclose="1">Fermer</button>` : `<button type="button" class="btn sc rdel" data-rdel="1" ${m ? '' : 'disabled'}>${IC.trash}<span>Supprimer</span></button><span class="sp"></span><button type="button" class="btn sc" data-rclose="1">Annuler</button><button type="button" class="btn" data-rpub="1">Publier</button>`}</div></div>`;
+  $('rmodal').classList.add('on');
+  if (m){ drawComments(true); const l = $('cml'); if (l) l.addEventListener('scroll', cmUpd); }
+  if (!ro){ try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) {} (m ? $('r-ed') : $('r-title')).focus(); }
+}
+function closeCR(){ $('rmodal').classList.remove('on'); $('rmodal').innerHTML = ''; RM = null; pkClose(); }
+async function tryCloseCR(){ if (RM && RM.dirty && !(await sure())) return; closeCR(); }
+async function pubCR(){
+  const err = m => $('r-err').textContent = m;
+  const title = $('r-title').value.trim(); if (!title) return err('Ajoute un titre.');
+  const date = $('r-date').value || today(), content = clean($('r-ed').innerHTML);
+  const pl = {title, meeting_date:date, content}, id = RM.id;
+  const {data, error} = await (id ? db.from('meetings').update(pl).eq('id', id).select().single() : db.from('meetings').insert(pl).select().single());
+  if (error) return err('Non enregistré : ' + error.message);
+  logAct(id ? 'a modifié' : 'a publié', 'meetings', title);
+  S.meetings = id ? S.meetings.map(x => x.id === id ? data : x) : [...S.meetings, data];
+  closeCR(); mUpdate(); toast('Compte rendu publié.');
+}
+function askDelCR(id){
+  const m = S.meetings.find(x => x.id === id); if (!m) return;
+  const k = $('kmodal');
+  k.innerHTML = `<div class="md" style="max-width:400px"><h2 style="margin:0;color:var(--h);font-size:20px">Supprimer ce compte rendu ?</h2>
+    <p class="mu" style="margin:0">« ${esc(m.title)} » sera supprimé définitivement, avec ses commentaires. Pour confirmer, tape <b style="color:var(--h)">CR</b> ci-dessous.</p>
+    <input id="k-in" autocomplete="off" autocapitalize="characters" placeholder="CR" aria-label="Tape CR pour confirmer">
+    <div class="ma"><button type="button" class="btn sc" data-kno="1">Annuler</button><button type="button" class="btn" data-kyes="${id}" disabled>Confirmer</button></div></div>`;
+  k.classList.add('on'); $('k-in').focus();
+}
+function closeK(){ const k = $('kmodal'); k.classList.remove('on'); k.innerHTML = ''; }
+$('kmodal').addEventListener('input', e => { if (e.target.id === 'k-in') $('kmodal').querySelector('[data-kyes]').disabled = e.target.value.trim().toUpperCase() !== 'CR'; });
+$('kmodal').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'k-in'){ const b = $('kmodal').querySelector('[data-kyes]'); if (!b.disabled) b.click(); } });
+$('kmodal').addEventListener('click', async e => {
+  if (e.target.id === 'kmodal' || e.target.closest('[data-kno]')) return closeK();
+  const y = e.target.closest('[data-kyes]'); if (!y || y.disabled) return;
+  const id = y.dataset.kyes, m = S.meetings.find(x => x.id === id);
+  const {error} = await db.from('meetings').delete().eq('id', id);
+  if (error) return toast('Suppression impossible : ' + error.message);
+  S.meetings = S.meetings.filter(x => x.id !== id); S.meeting_comments = S.meeting_comments.filter(c => c.meeting_id !== id);
+  logAct('a supprimé', 'meetings', m ? m.title : ''); closeK(); if (RM && RM.id === id) closeCR(); mUpdate();
+});
+$('rmodal').addEventListener('click', e => {
+  if (e.target.id === 'rmodal' || e.target.closest('[data-rclose]')) return tryCloseCR();
+  const rc = e.target.closest('[data-rc]');
+  if (rc){ const k = rc.dataset.rc; return rcmd(k === 'B' ? 'bold' : k === 'I' ? 'italic' : k === 'U' ? 'underline' : 'insertUnorderedList'); }
+  if (e.target.closest('[data-rpub]')) return pubCR();
+  if (e.target.closest('[data-rdel]') && RM && RM.id) return askDelCR(RM.id);
+  if (e.target.closest('[data-cmsend]')) return sendCm();
+  const g = e.target.closest('[data-cmgo]'); if (g){ const l = $('cml'); l.scrollBy({top:+g.dataset.cmgo * Math.max(120, l.clientHeight * .7), behavior:'smooth'}); }
+});
+$('rmodal').addEventListener('mousedown', e => { if (e.target.closest('.rtb button')) e.preventDefault(); });
+$('rmodal').addEventListener('change', e => { if (e.target.id === 'rfmt') rcmd('formatBlock', e.target.value); });
+$('rmodal').addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'r-ed'){ RM.dirty = true; bulletCheck(e); pkScan(t); }
+  else if (t.id === 'r-title' || t.id === 'r-date') RM.dirty = true;
+  else if (t.id === 'cm-in'){ cmCount(); pkScan(t); }
+});
+$('rmodal').addEventListener('keydown', e => {
+  if (PK){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); PK.idx = (PK.idx + 1) % PK.items.length; return pkDraw(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); PK.idx = (PK.idx - 1 + PK.items.length) % PK.items.length; return pkDraw(); }
+    if (e.key === 'Enter' || e.key === 'Tab'){ e.preventDefault(); return pkPick(PK.idx); }
+  }
+  if (e.target.id === 'cm-in' && e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendCm(); }
+});
+$('rmodal').addEventListener('paste', e => { if (e.target.closest && e.target.closest('#r-ed')){ e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); } });
+$('app').addEventListener('click', e => {
+  if (e.target.closest('[data-newcr]')){ if (!mob()) openCR(null); return; }
+  const dl = e.target.closest('[data-mdel]'); if (dl){ e.stopPropagation(); return askDelCR(dl.dataset.mdel); }
+  const r = e.target.closest('[data-mopen]'); if (r) openCR(S.meetings.find(x => x.id === r.dataset.mopen));
+});
+$('app').addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('tr[data-mopen]'); if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openCR(S.meetings.find(x => x.id === r.dataset.mopen)); } });
+
 let SUPPRESS = false;
 function startMove(e, tk, dw){
   const t = S.tasks.find(x => x.id === tk.dataset.task); if (!t) return;
@@ -995,7 +1266,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1070,7 +1341,7 @@ function gtable(){
     <thead><tr>${c.map(x => `<th>${x[1]}</th>`).join('')}${m ? '' : '<th></th>'}</tr></thead><tbody>` +
     (rows.length ? rows.map(r => m
       ? `<tr data-guest="${r.id}">${c.map(x => `<td class="${x[2] === 'bool' ? 'c' : ''}">${gro(r, x)}</td>`).join('')}</tr>`
-      : `<tr>${c.map(x => x[2] === 'bool' ? `<td class="c">${fld('guests', r, x)}</td>` : `<td class="ed" data-ed="${r.id}:${x[0]}" title="Cliquer pour modifier"><span>${gro(r, x) || '&nbsp;'}</span></td>`).join('')}
+      : `<tr>${c.map(x => x[2] === 'bool' ? `<td class="c">${fld('guests', r, x)}</td>` : `<td class="ed" data-ed="${r.id}:${x[0]}"><span>${gro(r, x) || '&nbsp;'}</span></td>`).join('')}
       <td><button class="x" data-del="guests:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
       : `<tr><td colspan="${c.length + 1}" class="mu" style="padding:16px">Aucun invité à afficher.</td></tr>`) + `</tbody></table></div>`;
 }
@@ -1342,7 +1613,7 @@ function ctDep(){
     <thead><tr>${cols.map(c => `<th class="${c[0] === 'actual' ? 'num' : ''}">${c[1]}</th>`).join('')}${m ? '' : '<th></th>'}</tr></thead><tbody>` +
     (rows.length ? rows.map(r => m
       ? `<tr data-crow="dep:${r.id}">${cols.map(c => `<td class="${c[0] === 'actual' ? 'num neg' : ''}">${cro(r, c[0])}</td>`).join('')}</tr>`
-      : `<tr>${cols.map(c => `<td class="ed ${c[0] === 'actual' ? 'num neg' : ''}" data-et="budget_lines" data-ed="${r.id}:${c[0]}" title="Cliquer pour modifier"><span>${cro(r, c[0]) || '&nbsp;'}</span></td>`).join('')}
+      : `<tr>${cols.map(c => `<td class="ed ${c[0] === 'actual' ? 'num neg' : ''}" data-et="budget_lines" data-ed="${r.id}:${c[0]}"><span>${cro(r, c[0]) || '&nbsp;'}</span></td>`).join('')}
       <td class="acts"><button class="x sd ${S.notifs.some(n => n.kind === 'rembourse' && n.ref === r.id && !n.done) ? 'sent' : ''}" data-nsend="${r.id}" data-tip="Envoyer une notification" aria-label="Envoyer une notification">${IC.send}</button><button class="x" data-del="budget_lines:${r.id}" aria-label="Supprimer la ligne">✕</button></td></tr>`).join('')
       : `<tr><td colspan="${cols.length + 1}" class="mu" style="padding:16px">${cs.who ? 'Aucune dépense pour ce filtre.' : 'Aucune dépense pour l’instant.'}</td></tr>`) + `</tbody></table></div>`;
 }
@@ -1354,8 +1625,8 @@ function ctRev(){
     (rows.length ? rows.map(g => m
       ? `<tr data-crow="rev:${g.id}"><td>${esc(gname(g))}</td><td class="num pos">${eur2(g.amount_paid)}</td><td>${fd(g.paid_date)}</td></tr>`
       : `<tr><td>${esc(gname(g))}</td>
-        <td class="ed num pos" data-et="guests" data-ed="${g.id}:amount_paid" title="Cliquer pour modifier"><span>${eur2(g.amount_paid)}</span></td>
-        <td class="ed" data-et="guests" data-ed="${g.id}:paid_date" title="Cliquer pour modifier"><span>${fd(g.paid_date) || '&nbsp;'}</span></td>
+        <td class="ed num pos" data-et="guests" data-ed="${g.id}:amount_paid"><span>${eur2(g.amount_paid)}</span></td>
+        <td class="ed" data-et="guests" data-ed="${g.id}:paid_date"><span>${fd(g.paid_date) || '&nbsp;'}</span></td>
         <td><button class="x" data-crdel="${g.id}" aria-label="Retirer ce paiement">✕</button></td></tr>`).join('')
       : `<tr><td colspan="${m ? 3 : 4}" class="mu" style="padding:16px">Aucun paiement pour l’instant. Les montants saisis dans Festivaliers apparaissent ici.</td></tr>`) + `</tbody></table></div>`;
 }
