@@ -517,6 +517,29 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 #tdb[hidden]{display:none}
 @media(max-width:767px){#tdb{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;bottom:22px;justify-content:center}#tdb .l{display:none}}
 @media(min-width:768px){#tdb{bottom:20px}}
+
+/* ---- v6 : onglets de pôle ---- */
+.nsep{height:1px;background:var(--l);margin:6px 8px;flex:none}
+.nsp{flex:1;min-height:0}
+.k.kp{min-height:40px}
+.pdot{width:22px;height:22px;flex:none;display:grid;place-items:center}
+.pdot::before{content:"";width:14px;height:14px;border-radius:5px;background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 28%,transparent)}
+.k.kp:hover{background:color-mix(in srgb,var(--pc) 16%,var(--c))}
+.k.kp.on{background:color-mix(in srgb,var(--pc) 30%,var(--nb));color:var(--h)}
+nav{overflow-y:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}
+.k.th{margin-top:0}.k.out{margin-top:4px}
+@media(min-width:768px){.k.th{margin-top:0}}
+body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}
+:root[data-theme=light] body[data-pole]{--ac:color-mix(in srgb,var(--pc) 72%,#000);--ach:color-mix(in srgb,var(--pc) 62%,#000)}
+:root[data-theme=light] body[data-pole] .btn,:root[data-theme=light] body[data-pole] #fab{color:#fff}
+.ph1{display:flex;align-items:center;gap:12px}
+.ph1::before{content:"";width:14px;height:34px;border-radius:6px;background:var(--pc)}
+.pcard{border-top:4px solid var(--pc)}
+.pcard h2{margin:0 0 8px}
+a.pdl{color:var(--t);text-decoration:none}
+a.pdl:hover{color:var(--h)}
+a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pc);flex:none}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -616,7 +639,8 @@ CFG.meeting_comments = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
 const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
-let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
+let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
+const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
@@ -646,6 +670,7 @@ async function enter(){
     load(p.table).then(() => {
       if (p.table === 'meeting_comments'){ if (typeof drawComments === 'function') drawComments(); return; }
       if (p.table === 'tasks' && tab === 'retro') return drawPlan();
+      if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
   }).subscribe();
@@ -777,6 +802,7 @@ function view(){
   if (tab === 'docs') return `<h1>Documentation</h1><div class="gbar st"><input id="dq" type="search" placeholder="Rechercher" aria-label="Rechercher un document" value="${esc(dq)}">
     <div id="dwrap" style="position:relative;display:flex;gap:8px">${fbtn('dfp')}<div id="dfp" class="pop" hidden>${dfp()}</div></div><div class="chips" id="dchips">${dchips()}</div></div>
     <div id="dgal">${dgal()}</div>`;
+  if (poleOf()) return pview(poleOf());
   if (tab === 'logs') return `<h1>Logs</h1><div class="card" id="hist">${hist()}</div>`;
   if (tab === 'retro') return `<h1>Rétroplanning</h1>
     <div id="fwrap" style="position:relative;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">${fbtn('fpop')}
@@ -822,8 +848,10 @@ const IC = {
 };
 function render(){
   document.body.classList.add('in'); document.body.dataset.tab = tab;
+  const pk = poleOf(); if (pk){ document.body.dataset.pole = pk; document.body.style.setProperty('--pc', POLES[pk][1]); } else { delete document.body.dataset.pole; document.body.style.removeProperty('--pc'); }
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
-    `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}
+    `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}<div class="nsep" role="separator"></div>${FORDER.map(k =>
+    `<button class="k kp ${'p-' + k === tab ? 'on' : ''}" data-tab="p-${k}" style="--pc:${POLES[k][1]}"><i class="pdot" aria-hidden="true"></i><span>${POLES[k][0]}</span></button>`).join('')}<div class="nsp"></div>
     <button class="k th" data-theme-toggle="1">${isLight() ? IC.moon : IC.sun}<span>${isLight() ? 'Mode sombre' : 'Mode clair'}</span></button><button class="k out" data-out="1">${IC.out}<span>Quitter</span></button></nav>
     <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') + tdBtn : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : tab === 'meetings' ? addBtn('data-newcr="1"') : ''}`;
   const gb = document.querySelector('.gbar.st');
@@ -1526,6 +1554,20 @@ $('dmodal').addEventListener('click', async e => {
 $('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k){ if (e.target.checked) dpole.add(k); else dpole.delete(k); dUpdate(); } });
 
 
+
+
+/* ---- Onglets de pôle ---- */
+const pNext = k => S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (x.poles || []).includes(k)).sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 10);
+const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k)).sort((a, b) => String(a.title).localeCompare(String(b.title), 'fr'));
+const pnext = k => `<h2>Prochaines échéances</h2>` + nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle');
+function pdocs(k){
+  const L = pDocs(k);
+  return `<h2>Documentation</h2>` + (L.length ? L.map(d => d.file_path
+    ? `<a class="dl pdl" href="#" data-vdoc="${d.id}"><span>${esc(d.title)}</span></a>`
+    : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`).join('')
+    : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
+}
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div></div>`;
 
 /* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
 function tdTarget(){
