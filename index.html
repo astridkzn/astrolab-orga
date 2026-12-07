@@ -511,6 +511,12 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .pvp canvas{display:block}
 .pvm{color:var(--m);margin:auto;text-align:center;padding:24px}
 @media(min-width:768px){#vmodal{inset:16px;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px var(--sh)}}
+
+#tdb{position:fixed;bottom:16px;z-index:19;box-shadow:0 4px 16px var(--sh);display:inline-flex;align-items:center;gap:8px;opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .22s,transform .25s var(--ease),background .22s}
+#tdb.on{opacity:1;transform:none;pointer-events:auto}
+#tdb[hidden]{display:none}
+@media(max-width:767px){#tdb{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;bottom:22px;justify-content:center}#tdb .l{display:none}}
+@media(min-width:768px){#tdb{bottom:20px}}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -819,7 +825,7 @@ function render(){
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
     `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}
     <button class="k th" data-theme-toggle="1">${isLight() ? IC.moon : IC.sun}<span>${isLight() ? 'Mode sombre' : 'Mode clair'}</span></button><button class="k out" data-out="1">${IC.out}<span>Quitter</span></button></nav>
-    <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : tab === 'meetings' ? addBtn('data-newcr="1"') : ''}`;
+    <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') + tdBtn : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : tab === 'meetings' ? addBtn('data-newcr="1"') : ''}`;
   const gb = document.querySelector('.gbar.st');
   if (gb){ const f = () => document.documentElement.style.setProperty('--gbh', gb.offsetHeight + 'px'); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(gb); }
   if (tab === 'retro') drawPlan();
@@ -1150,7 +1156,8 @@ function startMove(e, tk, dw){
   };
   addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', cancel);
 }
-function drawPlan(){
+function drawPlan(){ drawPlan0(); setTimeout(tdUpdate, 60); }
+function drawPlan0(){
   const rc = $('rchips'); if (rc) rc.innerHTML = rchips();
   const el = $('plan'); if (!el) return;
   if (rview === 'kanban') return drawKanban(el);
@@ -1322,6 +1329,7 @@ function toggleTheme(){
   try { localStorage.setItem('astrolab-theme', n); } catch (e) {}
   render();
 }
+const tdBtn = `<button id="tdb" class="btn sc" data-today="1" aria-label="Revenir à aujourd’hui" hidden>${ic('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.2" r="1.7" fill="currentColor" stroke="none"/>')}<span class="l">Aujourd’hui</span></button>`;
 const addBtn = a => `<button id="add" class="btn" ${a} aria-label="Ajouter"><span aria-hidden="true">+</span><span class="l"> Nouveau</span></button>`;
 const cvx = document.createElement('canvas').getContext('2d'); cvx.font = '600 11px Inter, system-ui, sans-serif';
 const tw = t => cvx.measureText(t).width + 18;
@@ -1517,6 +1525,42 @@ $('dmodal').addEventListener('click', async e => {
 });
 $('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k){ if (e.target.checked) dpole.add(k); else dpole.delete(k); dUpdate(); } });
 
+
+
+/* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
+function tdTarget(){
+  const el = $('plan'); if (!el) return null;
+  const td = iso(new Date()), r = el.getBoundingClientRect();
+  if (rview === 'kanban'){
+    const secs = [...el.querySelectorAll('.kc')]; if (!secs.length) return null;
+    let i = PH.findIndex(([, a, b]) => td >= a && td <= b); if (i < 0) i = PH.findIndex(([, a]) => td < a); if (i < 0) i = PH.length - 1;
+    const c = secs[Math.min(i, secs.length - 1)];
+    return {el, x:Math.max(0, el.scrollLeft + c.getBoundingClientRect().left - r.left - 12), y:null};
+  }
+  if (rview === 'table'){
+    const row = [...el.querySelectorAll('tr.rt')].find(tr => { const t = S.tasks.find(x => x.id === tr.dataset.task); return t && t.end_date >= td; });
+    if (!row) return null;
+    const th = el.querySelector('thead th'), ph = el.querySelector('tr.rph td');
+    const off = (th ? th.offsetHeight : 38) + (ph ? ph.offsetHeight : 0) + 6;
+    return {el, x:null, y:Math.max(0, el.scrollTop + row.getBoundingClientRect().top - r.top - off)};
+  }
+  const i = di(td); if (i < 0 || i >= N) return null;
+  return {el, x:Math.max(0, i * DW() - 40), y:null};
+}
+function tdUpdate(){
+  const b = $('tdb'); if (!b) return;
+  const a = $('add'); if (a) b.style.left = (a.offsetLeft + a.offsetWidth + 10) + 'px';
+  const t = tab === 'retro' ? tdTarget() : null;
+  const far = t && ((t.x !== null && Math.abs(t.el.scrollLeft - t.x) > t.el.clientWidth * .6) || (t.y !== null && Math.abs(t.el.scrollTop - t.y) > t.el.clientHeight * .6));
+  if (far){ b.hidden = false; requestAnimationFrame(() => b.classList.add('on')); }
+  else { b.classList.remove('on'); setTimeout(() => { if (!b.classList.contains('on')) b.hidden = true; }, 260); }
+}
+document.addEventListener('scroll', e => { if (e.target && e.target.id === 'plan') tdUpdate(); }, true);
+addEventListener('resize', () => setTimeout(tdUpdate, 300));
+$('app').addEventListener('click', e => {
+  if (!e.target.closest('[data-today]')) return;
+  const t = tdTarget(); if (t) t.el.scrollTo({left:t.x === null ? t.el.scrollLeft : t.x, top:t.y === null ? t.el.scrollTop : t.y, behavior:'smooth'});
+});
 
 /* ---- Visionneuse PDF (pdf.js chargé à la demande) ---- */
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
