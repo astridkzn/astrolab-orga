@@ -410,6 +410,20 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 [data-tip]{position:relative}
 [data-tip]:hover::after,[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 4px);right:-6px;white-space:nowrap;background:var(--in);color:var(--h);border:1px solid var(--bd);box-shadow:0 8px 22px var(--sh);font:500 12px/1 var(--sans,inherit);padding:7px 10px;border-radius:8px;z-index:30;pointer-events:none}
 .me{margin:-6px 0 14px;font-size:13px}.me b{color:var(--h);font-weight:600}.me .lk{font-size:13px}
+
+#plan .rtab{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13px}
+.rtab col.c1{width:82px}.rtab col.c3{width:22%}.rtab col.c5{width:190px}.rtab col.c6{width:170px}
+.rtab thead th{position:sticky;top:0;z-index:3;background:var(--c);text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--m);padding:10px 12px;border-bottom:1px solid var(--l)}
+.rtab td{padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--l)}
+.rtab tr.rt{cursor:pointer;transition:background .15s}.rtab tr.rt:hover,.rtab tr.rt:focus-visible{background:var(--l);outline:0}
+.rtab tr.rt.done{opacity:.5}.rtab .rd{white-space:nowrap;color:var(--m)}.rtab .rn b{font-weight:600;color:var(--h)}
+.rtab .rx{color:var(--m);display:table-cell;line-height:1.4}
+.rtab .pl{display:inline-flex;align-items:center;gap:6px;margin:0 10px 3px 0;white-space:nowrap}.rtab .pl i{width:9px;height:9px;border-radius:50%;flex:none}
+.rtab .pw1{display:inline-flex;align-items:center;gap:5px;margin:0 8px 3px 0;white-space:nowrap}
+.rtab tr.rph td{padding:22px 12px 8px;background:var(--c);border-bottom:2px solid color-mix(in srgb,var(--ac) 45%,transparent);font-size:12px;color:var(--m)}
+.rtab tr.rph b{font:600 14px var(--mono,inherit);color:var(--h);margin-right:12px;letter-spacing:.02em}.rtab tr.rph span{margin-right:12px}
+.rtab tbody tr.rph:first-child td{padding-top:12px}
+@media(max-width:767px){.rtab .hm{display:none}.rtab col.c1{width:56px}.rtab col.c3{width:auto}.rtab col.c6{width:96px}.rtab td,.rtab thead th{padding:8px 6px;font-size:12px}.rtab .pw1 .av{display:none}}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -668,7 +682,7 @@ function view(){
   if (tab === 'logs') return `<h1>Logs</h1><div class="card" id="hist">${hist()}</div>`;
   if (tab === 'retro') return `<h1>Rétroplanning</h1>
     <div id="fwrap" style="position:relative;margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">${fbtn('fpop')}
-    <div class="seg" role="group" aria-label="Type de vue"><button class="${rview === 'gantt' ? 'on' : ''}" data-rview="gantt">Planning</button><button class="${rview === 'kanban' ? 'on' : ''}" data-rview="kanban">Phases</button><button class="${rview === 'person' ? 'on' : ''}" data-rview="person">Par personne</button></div><div class="chips" id="rchips">${rchips()}</div>
+    <div class="seg" role="group" aria-label="Type de vue"><button class="${rview === 'gantt' ? 'on' : ''}" data-rview="gantt">Planning</button><button class="${rview === 'kanban' ? 'on' : ''}" data-rview="kanban">Phases</button><button class="${rview === 'person' ? 'on' : ''}" data-rview="person">Par personne</button><button class="${rview === 'table' ? 'on' : ''}" data-rview="table">Tableau</button></div><div class="chips" id="rchips">${rchips()}</div>
     <div id="fpop" class="pop wide" hidden>${fpop()}</div></div>
     <div id="plan"></div>`;
   if (tab === 'compta') return cview();
@@ -741,7 +755,7 @@ const fbtn = id => `<button class="btn sc ib" data-pop="${id}" aria-label="Filtr
 const chip = (rm, label, col) => `<button class="chip" data-rm="${esc(rm)}" aria-label="Retirer le filtre ${esc(label)}">${col ? `<i style="background:${col}"></i>` : ''}${esc(label)}<span class="cx" aria-hidden="true">✕</span></button>`;
 
 let fpe = new Set(), rview = 'gantt';
-try { const v = localStorage.getItem('astrolab-rview'); rview = ['kanban', 'person'].includes(v) ? v : 'gantt'; } catch (e) {}
+try { const v = localStorage.getItem('astrolab-rview'); rview = ['kanban', 'person', 'table'].includes(v) ? v : 'gantt'; } catch (e) {}
 const okWho = t => !fpe.size || who(t.assignee).some(n => fpe.has(n));
 function fpop(){
   const c = (a, k, l, on) => `<label><input type="checkbox" ${a}="${k}" ${on ? 'checked' : ''}>${l}</label>`;
@@ -783,6 +797,29 @@ function drawKanban(el){
     ${c.L.length ? c.L.map(kcard).join('') : '<p class="mu kn">Aucune tâche</p>'}</section>`).join('')}</div>`;
   el.scrollLeft = kx; el.scrollTop = ky;
 }
+function drawTable(el){
+  el.onscroll = null; el.onpointerdown = null;
+  const vis = S.tasks.filter(t => t.start_date && t.end_date && okWho(t) && ((t.poles || []).includes('global') || (t.poles || []).some(p => flt.has(p))));
+  const g = PH.map(() => []), out = [];
+  vis.forEach(t => { const i = phaseOf(t); (i < 0 ? out : g[i]).push(t); });
+  const grp = [...PH.map(([, a, b], i) => ({n:PHN[i], sub:`${fd(a)} – ${fd(b)}`, L:g[i]})), ...(out.length ? [{n:'Hors phase', sub:'', L:out}] : [])];
+  grp.forEach(c => c.L.sort((x, y) => x.start_date.localeCompare(y.start_date) || x.end_date.localeCompare(y.end_date)));
+  const row = t => {
+    const ps = t.poles && t.poles.length ? t.poles : ['global'], w = who(t.assignee);
+    return `<tr class="rt${t.done ? ' done' : ''}" data-task="${t.id}" tabindex="0">
+      <td class="rd">${fd(t.start_date)}</td><td class="rd">${fd(t.end_date)}</td>
+      <td class="rn"><b>${esc(t.title)}</b></td>
+      <td class="rx hm">${esc(t.description || '')}</td>
+      <td class="hm">${ps.map(p => { const o = POLES[p] || POLES.global; return `<span class="pl"><i style="background:${o[1]}"></i>${o[0]}</span>`; }).join('')}</td>
+      <td class="rw">${w.map(n => `<span class="pw1">${INIT[n] ? `<span class="av">${INIT[n]}</span>` : ''}${esc(n)}</span>`).join('')}</td></tr>`;
+  };
+  const x = el.scrollTop;
+  el.innerHTML = `<table class="rtab"><colgroup><col class="c1"><col class="c1"><col class="c3"><col class="c4 hm"><col class="c5 hm"><col class="c6"></colgroup>
+    <thead><tr><th>Début</th><th>Fin</th><th>Tâche</th><th class="hm">Description</th><th class="hm">Pôles</th><th>Responsables</th></tr></thead><tbody>` +
+    grp.map(c => `<tr class="rph"><td colspan="6"><b>${c.n}</b>${c.sub ? `<span>${c.sub}</span>` : ''}<span>${c.L.length} tâche${c.L.length > 1 ? 's' : ''}</span></td></tr>` +
+      (c.L.length ? c.L.map(row).join('') : '<tr><td colspan="6" class="mu" style="padding:10px 14px">Aucune tâche</td></tr>')).join('') + `</tbody></table>`;
+  el.scrollTop = x;
+}
 let SUPPRESS = false;
 function startMove(e, tk, dw){
   const t = S.tasks.find(x => x.id === tk.dataset.task); if (!t) return;
@@ -814,6 +851,7 @@ function drawPlan(){
   const rc = $('rchips'); if (rc) rc.innerHTML = rchips();
   const el = $('plan'); if (!el) return;
   if (rview === 'kanban') return drawKanban(el);
+  if (rview === 'table') return drawTable(el);
   const dw = DW(), lw = LW(), m = mob(), lh = m ? 30 : 42, td = iso(new Date());
   const person = rview === 'person';
   const T = S.tasks.filter(t => t.start_date && t.end_date && okWho(t) && (!person || (t.poles || []).includes('global') || (t.poles || []).some(p => flt.has(p))));
@@ -1586,7 +1624,7 @@ $('app').addEventListener('change', async e => {
 });
 $('app').addEventListener('click', async e => {
   document.querySelectorAll('.pop').forEach(p => { if (!p.parentElement.contains(e.target)) p.hidden = true; });
-  const tk = e.target.closest('.tk, .kcard');
+  const tk = e.target.closest('.tk, .kcard, tr.rt');
   if (tk){ if (SUPPRESS) return; return openTask(S.tasks.find(t => t.id === tk.dataset.task)); }
   const go = e.target.closest('[data-go]');
   if (go && !e.target.closest('button,select,input,textarea,a,label,.pop,.chip')){ tab = go.dataset.go; try { history.replaceState(null, '', '#' + tab); } catch (x) {} return render(); }
