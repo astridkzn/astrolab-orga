@@ -134,7 +134,7 @@ fieldset.pk{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1
 .pop.wide{width:300px;max-height:60vh;overflow-y:auto}
 .pop label.f{flex-direction:column;align-items:stretch;min-height:0;gap:4px;padding:6px 0;cursor:default}
 @media(max-width:767px){.bl{display:none}.btn.ib{padding:0 12px}}
-@media(min-width:768px){.k.th{display:flex;margin-top:auto}#thm{display:none}}
+@media(min-width:768px){.k.th{display:none}#thm{display:flex;top:14px;right:20px}}
 .gtab{table-layout:fixed;width:100%;min-width:1210px}
 .gtab th{white-space:nowrap;padding:8px 8px}
 .gtab td.c{text-align:center}
@@ -528,8 +528,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .k.kp.on{background:color-mix(in srgb,var(--pc) 30%,var(--nb));color:var(--h)}
 nav{overflow-y:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}
-.k.th{margin-top:0}.k.out{margin-top:4px}
-@media(min-width:768px){.k.th{margin-top:0}}
+.k.out{margin-top:4px}
 body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}
 :root[data-theme=light] body[data-pole]{--ac:color-mix(in srgb,var(--pc) 72%,#000);--ach:color-mix(in srgb,var(--pc) 62%,#000)}
 :root[data-theme=light] body[data-pole] .btn,:root[data-theme=light] body[data-pole] #fab{color:#fff}
@@ -540,6 +539,9 @@ body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);backg
 a.pdl{color:var(--t);text-decoration:none}
 a.pdl:hover{color:var(--h)}
 a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--pc);flex:none}
+
+.lg h1{font-size:52px;line-height:1.05;text-align:center;letter-spacing:.06em;margin:0 0 18px;white-space:nowrap}
+@media(max-width:380px){.lg h1{font-size:44px}}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -653,7 +655,7 @@ const loadAll = () => Promise.all(Object.keys(CFG).map(load));
 /* ---- Connexion par mot de passe d'équipe ---- */
 function login(){
   document.body.classList.remove('in');
-  $('app').innerHTML = `<form id="lf" class="lg"><h1>Astrolab</h1>
+  $('app').innerHTML = `<form id="lf" class="lg"><h1>ASTROLAB</h1>
     <input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" aria-label="Mot de passe" required>
     <button class="btn">Entrer</button><p id="er" class="mu"></p></form>`;
   $('lf').onsubmit = async e => {
@@ -1557,7 +1559,7 @@ $('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k
 
 
 /* ---- Onglets de pôle ---- */
-const pNext = k => S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (x.poles || []).includes(k)).sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 10);
+const pNext = k => S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (x.poles || []).includes(k)).sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 5);
 const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k)).sort((a, b) => String(a.title).localeCompare(String(b.title), 'fr'));
 const pnext = k => `<h2>Prochaines échéances</h2>` + nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle');
 function pdocs(k){
