@@ -1560,7 +1560,7 @@ $('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k
 
 /* ---- Onglets de pôle ---- */
 const pNext = k => S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (x.poles || []).includes(k)).sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 5);
-const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k)).sort((a, b) => String(a.title).localeCompare(String(b.title), 'fr'));
+const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k) || !(d.poles || []).some(p => p !== 'global' && POLES[p])).sort((a, b) => String(a.title).localeCompare(String(b.title), 'fr'));
 const pnext = k => `<h2>Prochaines échéances</h2>` + nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle');
 function pdocs(k){
   const L = pDocs(k);
