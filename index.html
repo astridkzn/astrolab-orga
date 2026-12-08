@@ -203,6 +203,7 @@ input[type=checkbox]{width:22px;min-height:22px}
 .dg{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:700px){.dg{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1280px){.dg{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){body.sp-on .dg{grid-template-columns:repeat(2,1fr)}}
 .dc{position:relative;aspect-ratio:16/5;border-radius:16px;overflow:hidden;color:#0f0b19}
 @media(min-width:700px){.dc{aspect-ratio:8/3}}
 .dc.kg{color:var(--gt)}
@@ -399,6 +400,7 @@ body.themeswap,body.themeswap *{transition:background-color .35s ease,color .35s
 .nlst{display:grid;gap:8px;max-height:320px;overflow:auto}
 .nt{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}
 .nt .ni{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--ac)}.nt .ni svg{width:18px;height:18px}
+.nt[data-nopen]{cursor:pointer}.nt[data-nopen]:hover{background:color-mix(in srgb,var(--ac) 18%,transparent)}.nt.mention .ni{background:#a78bfa2e;color:#a78bfa}
 .nt.rembourse .ni{background:#4ade802e;color:var(--grn)}.nt.task .ni{background:#f59e0b2e;color:#f59e0b}
 .nt .nb{flex:1;min-width:0;display:grid;gap:2px}.nt .nb b{font-weight:600;color:var(--h);font-size:14px;line-height:1.35}.nt .nb small{color:var(--m);font-size:12px}
 .nt .nx{min-width:32px;min-height:32px;flex:none;border-radius:8px;font-size:14px}.nt .nx:hover{background:var(--l)}
@@ -499,6 +501,24 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .fbtn span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fbtn .fx{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--m)}
 .fbtn .fx:hover{background:var(--l);color:var(--h)}
+#sidep{display:none}
+@media(min-width:1100px){
+  :root{--spw:min(46vw,740px)}
+  #sidep.on{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:var(--spw);z-index:30;background:var(--bg);border-left:1px solid var(--l);box-shadow:-10px 0 30px var(--sh);animation:sidein .3s var(--ease) both}
+  body.in.sp-on{padding-right:var(--spw)}
+  body.sp-on #thm{right:calc(var(--spw) + 20px)}
+}
+@keyframes sidein{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.sfr{flex:1;width:100%;border:0;background:#fff}
+.sfb{margin:auto;text-align:center;padding:28px;max-width:360px;display:grid;gap:12px;justify-items:center;color:var(--m)}
+.sfb b{color:var(--h);font-size:16px}.sfb .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.dlw{display:flex;align-items:center;gap:4px}.dlw>a.dl{flex:1;min-width:0}
+.veye{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:0;background:transparent;color:var(--m);display:grid;place-items:center;cursor:pointer;flex:none}
+.veye:hover,.veye:focus-visible{background:var(--l);color:var(--h)}
+.veye svg{width:18px;height:18px}
+.dedit.dview{right:48px}
+@media(max-width:1099px){.veye,.dview{display:none}}
+@media(hover:hover){.dedit.dview{opacity:0}.dc:hover .dedit.dview,.dedit.dview:focus-visible{opacity:1}}
 #vmodal{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column}
 #vmodal.on{display:flex;animation:fade .22s ease both}
 .pvh{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--c);border-bottom:1px solid var(--l);flex:none}
@@ -530,8 +550,9 @@ nav{overflow-y:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}
 .k.out{margin-top:4px}
 body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}
-:root[data-theme=light] body[data-pole]{--ac:color-mix(in srgb,var(--pc) 72%,#000);--ach:color-mix(in srgb,var(--pc) 62%,#000)}
-:root[data-theme=light] body[data-pole] .btn,:root[data-theme=light] body[data-pole] #fab{color:#fff}
+:root[data-theme=light] body[data-pole]{--ac:color-mix(in srgb,var(--pc) 60%,#000);--ach:color-mix(in srgb,var(--pc) 50%,#000)}
+:root[data-theme=light] body[data-pole] .btn:not(.sc),:root[data-theme=light] body[data-pole] #fab{color:#fff}
+:root[data-theme=light] body[data-pole] .btn.sc{color:var(--h)}
 .ph1{display:flex;align-items:center;gap:12px}
 .ph1::before{content:"";width:14px;height:34px;border-radius:6px;background:var(--pc)}
 .pcard{border-top:4px solid var(--pc)}
@@ -609,6 +630,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
 <div id="mmodal" role="dialog" aria-modal="true" aria-label="Prestataire merch"></div>
 <div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
+<aside id="sidep" aria-label="Aperçu du document"></aside>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Lecteur PDF"></div>
 <div id="cmodal" role="dialog" aria-modal="true" aria-label="Compta"></div>
 <div id="bmodal" role="dialog" aria-modal="true" aria-label="Ligne de budget"></div>
@@ -766,13 +788,13 @@ function notifList(){
     out.push({key, kind:'task', text:`Rappel : « ${t.title} » ${d === 0 ? 'est à rendre aujourd’hui' : d === 1 ? 'est à rendre demain' : 'est à rendre dans 2 jours'}`, detail:'Échéance le ' + fd(t.end_date), ts:''});
   });
   (S.notifs || []).filter(n => n.to_user === me && !n.done).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
-    .forEach(n => out.push({key:'n:' + n.id, id:n.id, kind:n.kind, text:n.text, detail:n.detail || '', ts:n.created_at}));
+    .forEach(n => out.push({key:'n:' + n.id, id:n.id, ref:n.ref, kind:n.kind, text:n.text, detail:n.detail || '', ts:n.created_at}));
   return out;
 }
 function notifBox(){
-  const L = notifList(), ik = {task:IC.logs, rembourse:IC.check, place:IC.guests};
+  const L = notifList(), ik = {task:IC.logs, rembourse:IC.check, place:IC.guests, mention:IC.meetings};
   return `<div class="nh"><h2>Notifications${L.length ? ` <span class="nbd">${L.length}</span>` : ''}</h2></div>` + (L.length
-    ? `<div class="nlst">${L.map(n => `<div class="nt ${n.kind}"><span class="ni">${ik[n.kind] || IC.bell}</span><div class="nb"><b>${esc(n.text)}</b>${n.detail || n.ts ? `<small>${esc(n.detail)}${n.detail && n.ts ? ' · ' : ''}${n.ts ? ago(n.ts) : ''}</small>` : ''}</div><button class="x nx" data-ndone="${esc(n.key)}" aria-label="Supprimer la notification">✕</button></div>`).join('')}</div>`
+    ? `<div class="nlst">${L.map(n => `<div class="nt ${n.kind}"${n.kind === 'mention' ? ` data-nopen="${esc(n.ref)}" data-nid="${esc(n.key)}" role="link" tabindex="0" aria-label="Ouvrir le compte rendu"` : ''}><span class="ni">${ik[n.kind] || IC.bell}</span><div class="nb"><b>${esc(n.text)}</b>${n.detail || n.ts ? `<small>${esc(n.detail)}${n.detail && n.ts ? ' · ' : ''}${n.ts ? ago(n.ts) : ''}</small>` : ''}</div><button class="x nx" data-ndone="${esc(n.key)}" aria-label="Supprimer la notification">✕</button></div>`).join('')}</div>`
     : `<p class="mu">Aucune notification pour le moment.</p>`);
 }
 async function ndDone(key){
@@ -1107,6 +1129,15 @@ async function sendCm(){
   const {data, error} = await db.from('meeting_comments').insert({meeting_id:RM.id, author:whoGet() || 'Quelqu’un', body:t.value.trim()}).select().single();
   if (error) return toast('Commentaire non envoyé : ' + error.message);
   S.meeting_comments.push(data); t.value = ''; cmCount(); drawComments(true); pkClose();
+  notifyMentions(data);
+}
+async function notifyMentions(c){
+  const me = c.author, mt = S.meetings.find(x => x.id === c.meeting_id); if (!mt) return;
+  const hit = n => new RegExp('@' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}0-9_])', 'u').test(c.body);
+  const to = NAMES.filter(n => n !== me && hit(n)); if (!to.length) return;
+  const res = await Promise.all(to.map(n => db.from('notifs').insert({to_user:n, kind:'mention', ref:mt.id, text:`${me} t’a mentionné(e) dans un commentaire`, detail:mt.title || 'Compte rendu'}).select().single()));
+  res.forEach(r => { if (r.data) S.notifs.push(r.data); });
+  const sent = res.filter(r => r.data).length; if (sent) toast(`Notification envoyée à ${to.join(', ')}.`);
 }
 
 /* ---- modale ---- */
@@ -1127,7 +1158,7 @@ function openCR(m){
         : `<p class="mu cme" style="padding:14px">Publie le compte rendu pour pouvoir le commenter.</p>`}</div>
     </div>
     <p id="r-err" class="mu" role="alert" style="margin:0;min-height:0"></p>
-    <div class="rf">${ro ? `<button class="btn" data-rclose="1">Fermer</button>` : `<button type="button" class="btn sc rdel" data-rdel="1" ${m ? '' : 'disabled'}>${IC.trash}<span>Supprimer</span></button><span class="sp"></span><button type="button" class="btn sc" data-rclose="1">Annuler</button><button type="button" class="btn" data-rpub="1">Publier</button>`}</div></div>`;
+    <div class="rf">${ro ? `<button class="btn" data-rclose="1">Fermer</button>` : `<button type="button" class="btn sc rdel" data-rdel="1" ${m ? '' : 'disabled'}>${IC.trash}<span>Supprimer</span></button><span class="sp"></span><button type="button" class="btn sc" data-rclose="1">Annuler</button><button type="button" class="btn" data-rpub="1">${m ? 'Mettre à jour' : 'Publier'}</button>`}</div></div>`;
   $('rmodal').classList.add('on');
   if (m){ drawComments(true); const l = $('cml'); if (l) l.addEventListener('scroll', cmUpd); }
   if (!ro){ try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (x) {} (m ? $('r-ed') : $('r-title')).focus(); }
@@ -1143,7 +1174,7 @@ async function pubCR(){
   if (error) return err('Non enregistré : ' + error.message);
   logAct(id ? 'a modifié' : 'a publié', 'meetings', title);
   S.meetings = id ? S.meetings.map(x => x.id === id ? data : x) : [...S.meetings, data];
-  closeCR(); mUpdate(); toast('Compte rendu publié.');
+  closeCR(); mUpdate(); toast(id ? 'Compte rendu mis à jour.' : 'Compte rendu publié.');
 }
 function askDelCR(id){
   const m = S.meetings.find(x => x.id === id); if (!m) return;
@@ -1374,7 +1405,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1510,7 +1541,7 @@ function dcard(d){
   return `<div class="dc${glob ? ' kg' : ''}" style="background:${bg}">${pdf ? `<a href="#" data-vdoc="${d.id}" aria-label="${esc(d.title)} · PDF"></a>` : `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(d.title)} · ${ty[0]}"></a>`}
     <b class="dt">${esc(d.title)}</b><span class="dty" title="${ty[0]}">${ty[1]}</span>
     <span class="dpo">${glob ? 'Global' : ps.map(p => POLES[p][0]).join(' · ')}</span>
-    <button class="dedit" data-editdoc="${d.id}" aria-label="Modifier ${esc(d.title)}">${IC.edit}</button></div>`;
+    <button class="dedit dview" data-vsee="${d.id}" aria-label="Aperçu de ${esc(d.title)}" title="Aperçu">${EYE}</button><button class="dedit" data-editdoc="${d.id}" aria-label="Modifier ${esc(d.title)}">${IC.edit}</button></div>`;
 }
 const dfp = () => ['global', ...FORDER].map(k => `<label><input type="checkbox" data-dfp="${k}" ${dpole.has(k) ? 'checked' : ''}>${POLES[k][0]}</label>`).join('');
 const dchips = () => ['global', ...FORDER].filter(k => dpole.has(k)).map(k => chip('d:' + k, POLES[k][0], POLES[k][1])).join('');
@@ -1604,9 +1635,9 @@ const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k) || !(d.poles |
 const pnext = k => `<h2>Prochaines échéances</h2>` + nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle');
 function pdocs(k){
   const L = pDocs(k);
-  return `<h2>Documentation</h2>` + (L.length ? L.map(d => d.file_path
+  return `<h2>Documentation</h2>` + (L.length ? L.map(d => `<div class="dlw">` + (d.file_path
     ? `<a class="dl pdl" href="#" data-vdoc="${d.id}"><span>${esc(d.title)}</span></a>`
-    : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`).join('')
+    : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`) + `<button type="button" class="veye" data-vsee="${d.id}" aria-label="Aperçu de ${esc(d.title)}" title="Aperçu">${EYE}</button></div>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
 const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>${k === 'prestas' ? '<div class="card pcard" id="pmerch"></div>' : ''}`;
@@ -1815,8 +1846,10 @@ async function pdfLib(){
   m.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([w], {type:'text/javascript'}));
   return pdfMod = m;
 }
+let PVH = 'vmodal';
 function closePdf(){
-  const v = $('vmodal'); if (!v.classList.contains('on')) return;
+  const v = $(PVH); if (!v.classList.contains('on')) return;
+  document.body.classList.remove('sp-on');
   if (PV){ PV.tok = -1; if (PV.io) PV.io.disconnect(); if (PV.doc && PV.doc.destroy) PV.doc.destroy(); if (PV.url) URL.revokeObjectURL(PV.url); }
   PV = null; v.classList.remove('on'); v.innerHTML = '';
 }
@@ -1825,10 +1858,10 @@ const pvHead = d => `<div class="pvh"><b>${esc(d.title)}</b><span class="pz" id=
   ${/^https?:\/\//i.test(d.url || '') ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le lien">${DT.link[1]}</a>` : ''}
   <a id="pv-dl" href="#" aria-label="Télécharger" hidden>${ic('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}</a>
   <button type="button" data-pvx="1" aria-label="Fermer">${IC.close}</button></div><div class="pvb" id="pv-b"><p class="pvm">Chargement du PDF…</p></div>`;
-async function openPdf(d){
+async function openPdf(d, host){
   if (!d || !d.file_path) return;
-  closePdf();
-  const v = $('vmodal'); v.innerHTML = pvHead(d); v.classList.add('on');
+  closePdf(); PVH = host || 'vmodal';
+  const v = $(PVH); v.innerHTML = pvHead(d); v.classList.add('on'); if (PVH === 'sidep') document.body.classList.add('sp-on');
   PV = {d, zoom:1, tok:0};
   const me = PV, fail = m => { if (PV === me) $('pv-b').innerHTML = `<p class="pvm">${m}</p>`; };
   try {
@@ -1868,11 +1901,38 @@ async function pvDraw(){
   }), {root:b, rootMargin:'800px 0px'});
   holders.forEach(h => me.io.observe(h));
 }
-$('vmodal').addEventListener('click', e => {
+const pvClick = e => {
   if (e.target.closest('[data-pvx]')) return closePdf();
   const z = e.target.closest('[data-pvz]');
   if (z && PV){ const steps = [.5, .75, 1, 1.25, 1.5, 2, 3], i = steps.findIndex(x => x >= PV.zoom - 1e-6); PV.zoom = steps[Math.max(0, Math.min(steps.length - 1, i + +z.dataset.pvz))]; pvDraw(); }
-});
+};
+$('vmodal').addEventListener('click', pvClick); $('sidep').addEventListener('click', pvClick);
+const EYE = ic('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+const sideOk = () => matchMedia('(min-width:1100px)').matches;
+function embedUrl(u){
+  let m;
+  if ((m = /^https:\/\/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/.exec(u))) return `https://docs.google.com/${m[1]}/d/${m[2]}/preview`;
+  if ((m = /^https:\/\/docs\.google\.com\/forms\/d\/e\/([\w-]+)/.exec(u))) return `https://docs.google.com/forms/d/e/${m[1]}/viewform?embedded=true`;
+  if ((m = /^https:\/\/docs\.google\.com\/forms\/d\/([\w-]+)/.exec(u))) return `https://docs.google.com/forms/d/${m[1]}/viewform?embedded=true`;
+  if ((m = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u))) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  if ((m = /^https:\/\/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([\w-]+)/.exec(u))) return `https://drive.google.com/embeddedfolderview?id=${m[1]}#list`;
+  if ((m = /^https:\/\/www\.canva\.com\/design\/([\w-]+\/[\w-]+)/.exec(u))) return `https://www.canva.com/design/${m[1]}/view?embed`;
+  if ((m = /^https:\/\/(?:www\.youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{6,15})/.exec(u))) return `https://www.youtube.com/embed/${m[1]}`;
+  return '';
+}
+function openSide(d){
+  if (!d || !sideOk()) return;
+  if (d.file_path) return openPdf(d, 'sidep');
+  closePdf(); PVH = 'sidep';
+  const u = /^https?:\/\//i.test(d.url || '') ? d.url : '', em = u ? embedUrl(u) : '', sp = $('sidep');
+  let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (x) {}
+  sp.innerHTML = `<div class="pvh"><b>${esc(d.title)}</b>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">${DT.link[1]}</a>` : ''}<button type="button" data-pvx="1" aria-label="Fermer l’aperçu">${IC.close}</button></div>`
+    + (em ? `<iframe class="sfr" src="${esc(em)}" title="${esc(d.title)}" referrerpolicy="no-referrer" allow="fullscreen"></iframe>`
+      : `<div class="sfb"><b>Aperçu indisponible</b><span>${host ? esc(host) + ' n’autorise pas l’affichage dans une autre page.' : 'Ce document n’a pas de lien.'}</span>${u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>` : ''}</div>`);
+  sp.classList.add('on'); document.body.classList.add('sp-on');
+}
+$('app').addEventListener('click', e => { const b = e.target.closest('[data-vsee]'); if (b){ e.preventDefault(); e.stopPropagation(); openSide(S.docs.find(x => x.id === b.dataset.vsee)); } }, true);
+addEventListener('resize', () => { if (!sideOk() && $('sidep').classList.contains('on')) closePdf(); });
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
@@ -2314,8 +2374,15 @@ $('app').addEventListener('change', async e => {
   const {error} = await db.from(d.t).update(up).eq('id', d.id);
   if (error) toast('Modification non enregistrée : ' + error.message); else { logAct('a modifié', d.t, lbl(r)); if (d.t === 'guests' && d.k === 'ticket_taken' && v && !was) notifyPlace(r).then(refresh); }
 });
+$('app').addEventListener('keydown', e => { const n = e.target.closest && e.target.closest('[data-nopen]'); if (n && e.target === n && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); n.click(); } });
 $('app').addEventListener('click', async e => {
   document.querySelectorAll('.pop').forEach(p => { if (!p.parentElement.contains(e.target)) p.hidden = true; });
+  const no = e.target.closest('[data-nopen]');
+  if (no && !e.target.closest('.nx')){
+    const m = S.meetings.find(x => x.id === no.dataset.nopen); ndDone(no.dataset.nid);
+    if (!m) return toast('Ce compte rendu n’existe plus.');
+    tab = 'meetings'; try { history.replaceState(null, '', '#meetings'); } catch (x) {} render(); return openCR(m);
+  }
   const vm = e.target.closest('[data-vmerch]');
   if (vm){ e.preventDefault(); const m = S.merch.find(x => x.id === vm.dataset.vmerch); return m && openPdf({title:'Devis · ' + m.name, file_path:m.quote_path, file_name:m.quote_name}); }
   const va = e.target.closest('a[data-vdoc]');
