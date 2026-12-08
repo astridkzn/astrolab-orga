@@ -57,8 +57,8 @@ main.rt{max-width:none;margin:0;height:100dvh;display:flex;flex-direction:column
 #add{position:fixed;left:16px;bottom:16px;z-index:19;box-shadow:0 4px 16px var(--sh)}
 @media(max-width:767px){.tk{height:22px;padding:0 6px;font-size:10px;border-radius:7px}.pn{font-size:11px;padding:8px 4px 8px 12px}#add{width:56px;height:56px;border-radius:50%;padding:0;font-size:28px}#add .l{display:none}}
 @media(min-width:768px){#add{left:84px;bottom:20px}}
-#modal,#gmodal,#dmodal,#cmodal,#bmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#confirm.on,#who.on{display:flex}
+#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#confirm.on,#who.on{display:flex}
 #confirm{z-index:60}
 #who{z-index:70}
 .lk{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;text-decoration:underline;padding:4px;min-height:32px}
@@ -367,8 +367,8 @@ main.enter .chips .chip{animation:dotin .3s var(--ease) both}
 .tk:hover:not(.dragging){transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 16px var(--sh);z-index:3}
 input[type=checkbox]{transition:transform .15s var(--ease)}input[type=checkbox]:active{transform:scale(.85)}
 /* fenêtres et menus */
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
-#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
+#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
 .pop:not([hidden]){animation:pop .22s var(--ease) both}
 input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #a78bfa44}
@@ -555,6 +555,25 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 #pmb{min-height:120px;display:flex;justify-content:center}
 #pmb>a{max-width:100%}
 .pmn{font-size:13px;color:var(--m);margin-top:8px}
+.pmh .mf{min-height:36px;font-size:13px;width:auto;max-width:170px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mc{position:relative;background:var(--l);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--bd)}
+.mc.s-retenu,.mc.s-commande{border-left-color:var(--pc)}
+.mc.s-ecarte{opacity:.55}
+.mch{display:flex;align-items:flex-start;gap:8px}.mt{flex:1;font-size:15px;color:var(--h);overflow-wrap:anywhere}
+.mst{flex:none;font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;background:var(--bd);color:var(--h);white-space:nowrap}
+.s-retenu .mst,.s-commande .mst{background:var(--pc);color:#0f0b19}
+.mp{font-size:13px;color:var(--m);margin-top:-4px}
+.mkv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
+.mkv dt{color:var(--m)}.mkv dd{margin:0;color:var(--h);overflow-wrap:anywhere}
+.mtag{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px;background:var(--pc);color:#0f0b19;vertical-align:1px}
+.mnote{margin:0;font-size:13px;color:var(--t);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.mca{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
+.mca .btn{min-height:34px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.mca .mx{margin-left:auto;width:34px;padding:0;justify-content:center}
+#mmodal textarea{min-height:80px;resize:vertical}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -588,6 +607,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="confirm" role="alertdialog" aria-modal="true" aria-label="Confirmation"></div>
 <div id="gmodal" role="dialog" aria-modal="true" aria-label="Festivalier"></div>
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
+<div id="mmodal" role="dialog" aria-modal="true" aria-label="Prestataire merch"></div>
 <div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Lecteur PDF"></div>
 <div id="cmodal" role="dialog" aria-modal="true" aria-label="Compta"></div>
@@ -655,14 +675,15 @@ CFG.notifs = {order:'created_at', def:{}, cols:[]};
 CFG.meeting_comments = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
-const S = {settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+CFG.merch = {order:'created_at', def:{}, cols:[]};
+const S = {merch:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -688,6 +709,7 @@ async function enter(){
       if (p.table === 'meeting_comments'){ if (typeof drawComments === 'function') drawComments(); return; }
       if (p.table === 'tasks' && tab === 'retro') return drawPlan();
       if (p.table === 'settings'){ pmoodDraw(); return; }
+      if (p.table === 'merch'){ if (typeof merchDraw === 'function') merchDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
@@ -876,6 +898,7 @@ function render(){
   if (gb){ const f = () => document.documentElement.style.setProperty('--gbh', gb.offsetHeight + 'px'); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(gb); }
   if (tab === 'retro') drawPlan();
   if (typeof pmoodDraw === 'function') pmoodDraw();
+  if (typeof merchDraw === 'function') merchDraw();
   animEnter();
   if (typeof RM !== 'undefined' && RM) drawComments();
 }
@@ -1351,7 +1374,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1586,7 +1609,120 @@ function pdocs(k){
     : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>${k === 'prestas' ? '<div class="card pcard" id="pmerch"></div>' : ''}`;
+
+
+/* ---- Merch (onglet Prestas) ---- */
+const MST = {a_contacter:'À contacter', devis_demande:'Devis demandé', devis_recu:'Devis reçu', retenu:'Retenu', ecarte:'Écarté', commande:'Commandé'};
+const MORD = ['commande', 'retenu', 'devis_recu', 'devis_demande', 'a_contacter', 'ecarte'];
+let mf = '', MID = null, MFILE = null, MDROP = false;
+const mlink = u => /^https?:\/\//i.test(u || '') ? u : '';
+const mnum = v => v === null || v === undefined || v === '' ? null : +v;
+function mcard(m, lo){
+  const st = m.status in MST ? m.status : 'a_contacter', u = mlink(m.url);
+  const rows = [];
+  if (mnum(m.unit_price) !== null) rows.push(['Prix unitaire', eur2(m.unit_price) + (lo.u === m.id ? '<span class="mtag">Le + bas</span>' : '')]);
+  if (mnum(m.min_qty) !== null) rows.push(['Quantité min.', esc(m.min_qty)]);
+  if (m.lead_time) rows.push(['Délai', esc(m.lead_time)]);
+  if (mnum(m.quote_total) !== null) rows.push(['Devis', eur2(m.quote_total) + (lo.q === m.id ? '<span class="mtag">Le + bas</span>' : '')]);
+  if (m.contact) rows.push(['Contact', esc(m.contact)]);
+  if (m.assignee) rows.push(['Responsable', esc(m.assignee)]);
+  return `<div class="mc s-${st}"><div class="mch"><b class="mt">${esc(m.name || 'Sans nom')}</b><span class="mst">${MST[st]}</span></div>`
+    + (m.product ? `<div class="mp">${esc(m.product)}</div>` : '')
+    + (rows.length ? `<dl class="mkv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '')
+    + (m.note ? `<p class="mnote">${esc(m.note)}</p>` : '')
+    + `<div class="mca">${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${IC.link} Site</a>` : ''}${m.quote_path ? `<button type="button" class="btn sc" data-vmerch="${m.id}">Devis PDF</button>` : ''}<button type="button" class="btn sc mx" data-medit="${m.id}" aria-label="Modifier ${esc(m.name)}">${IC.edit}</button></div></div>`;
+}
+function merchHtml(){
+  const live = S.merch.filter(m => m.status !== 'ecarte');
+  const low = k => { const L = live.filter(m => mnum(m[k]) !== null && +m[k] > 0); if (L.length < 2) return null; const mn = Math.min(...L.map(m => +m[k])); const w = L.filter(m => +m[k] === mn); return w.length === 1 ? w[0].id : null; };
+  const lo = {u:low('unit_price'), q:low('quote_total')};
+  const L = S.merch.filter(m => !mf || (m.status || 'a_contacter') === mf).sort((a, b) => MORD.indexOf(a.status || 'a_contacter') - MORD.indexOf(b.status || 'a_contacter') || String(a.name).localeCompare(String(b.name), 'fr'));
+  const cnt = k => S.merch.filter(m => (m.status || 'a_contacter') === k).length;
+  return `<div class="pmh"><h2>Merch</h2>${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn sc" data-mnew="1">+ Ajouter</button></div>`
+    + (L.length ? `<div class="mgrid">${L.map(m => mcard(m, lo)).join('')}</div>` : `<p class="mu">${S.merch.length ? 'Aucun prestataire avec ce statut.' : 'Aucun prestataire merch pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`);
+}
+function merchDraw(){ const c = $('pmerch'); if (c) c.innerHTML = merchHtml(); }
+const mfileBtn = v => {
+  const nm = MFILE ? MFILE.name : (!MDROP && v && v.quote_path ? (v.quote_name || 'devis.pdf') : '');
+  return nm ? `<span>${esc(nm)}</span><b class="fx" role="button" data-mfx="1" aria-label="Retirer le PDF">✕</b>` : `<span style="color:var(--m)">Importer un devis (.pdf)</span>`;
+};
+function closeMerch(){ const m = $('mmodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; MID = null; }
+function openMerch(m){
+  MID = m ? m.id : null; MFILE = null; MDROP = false;
+  const v = m || {status:'a_contacter'}, V = x => esc(v[x] == null ? '' : v[x]);
+  $('mmodal').innerHTML = `<form class="md" id="mf" novalidate>
+    <label class="f">Prestataire<input id="m-name" value="${V('name')}" maxlength="120" autocomplete="off"></label>
+    <label class="f">Type de produit<input id="m-product" value="${V('product')}" maxlength="120" autocomplete="off" placeholder="T-shirts, tote bags, stickers…"></label>
+    <div class="mrow2"><label class="f">Statut<select id="m-status">${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${v.status === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f">Responsable<select id="m-assignee">${Object.entries(INV).map(([k, l]) => `<option value="${esc(k)}" ${(v.assignee || '') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label></div>
+    <label class="f">Lien (optionnel)<input id="m-url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://…" value="${V('url')}"></label>
+    <label class="f">Contact (optionnel)<input id="m-contact" value="${V('contact')}" maxlength="160" autocomplete="off" placeholder="Nom, mail, téléphone"></label>
+    <div class="mrow2"><label class="f">Prix unitaire (€)<input id="m-price" type="number" inputmode="decimal" step="any" min="0" value="${V('unit_price')}"></label>
+    <label class="f">Quantité min.<input id="m-qty" type="number" inputmode="numeric" step="1" min="0" value="${V('min_qty')}"></label></div>
+    <div class="mrow2"><label class="f">Délai<input id="m-lead" value="${V('lead_time')}" maxlength="80" autocomplete="off" placeholder="3 semaines"></label>
+    <label class="f">Montant du devis (€)<input id="m-quote" type="number" inputmode="decimal" step="any" min="0" value="${V('quote_total')}"></label></div>
+    <div class="f">Devis PDF (optionnel)<button type="button" class="fbtn" id="m-fbtn" data-mfile="1">${mfileBtn(v)}</button><input type="file" id="m-file" accept="application/pdf,.pdf" hidden></div>
+    <label class="f">Note<textarea id="m-note" maxlength="800" placeholder="Infos utiles, échantillon, conditions…">${V('note')}</textarea></label>
+    <p id="m-err" class="mu" role="alert"></p>
+    <div class="ma">${m ? `<button type="button" class="btn sc ib" data-mdel="1" aria-label="Supprimer le prestataire">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-mcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('mmodal').classList.add('on'); if (!mob()) $('m-name').focus();
+}
+async function saveMerch(){
+  const name = $('m-name').value.trim(); if (!name) return $('m-err').textContent = 'Ajoute le nom du prestataire.';
+  let url = $('m-url').value.trim();
+  if (url){
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) url = 'https://' + url;
+    try { if (!/^https?:$/.test(new URL(url).protocol)) throw 0; } catch (x) { return $('m-err').textContent = 'Ce lien n’a pas l’air valide.'; }
+  }
+  const nv = id => { const x = $(id).value.trim(); return x === '' ? null : Math.max(0, +x); };
+  const old = MID ? S.merch.find(x => x.id === MID) : null, oldPath = old && old.quote_path, keep = oldPath && !MDROP && !MFILE;
+  const row = {name, product:$('m-product').value.trim() || null, status:$('m-status').value, assignee:$('m-assignee').value || null, url:url || null, contact:$('m-contact').value.trim() || null,
+    unit_price:nv('m-price'), min_qty:nv('m-qty') === null ? null : Math.round(nv('m-qty')), lead_time:$('m-lead').value.trim() || null, quote_total:nv('m-quote'), note:$('m-note').value.trim() || null};
+  const btn = document.querySelector('#mf button:not([type])'); if (btn) btn.disabled = true;
+  let newPath = null;
+  if (MFILE){
+    $('m-err').textContent = 'Envoi du PDF…';
+    newPath = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.pdf';
+    const up = await db.storage.from('docs').upload(newPath, MFILE, {contentType:'application/pdf'});
+    if (up.error){ if (btn) btn.disabled = false; return $('m-err').textContent = 'PDF non envoyé : ' + up.error.message; }
+    row.quote_path = newPath; row.quote_name = MFILE.name;
+  } else if (!keep){ row.quote_path = null; row.quote_name = null; }
+  const q = MID ? db.from('merch').update(row).eq('id', MID).select().single() : db.from('merch').insert(row).select().single();
+  const {data, error} = await q;
+  if (error){ if (btn) btn.disabled = false; if (newPath) db.storage.from('docs').remove([newPath]); return $('m-err').textContent = 'Non enregistré : ' + error.message; }
+  if (oldPath && !keep) db.storage.from('docs').remove([oldPath]);
+  logAct(MID ? 'a modifié' : 'a ajouté', 'merch', name);
+  S.merch = MID ? S.merch.map(x => x.id === MID ? data : x) : [...S.merch, data];
+  closeMerch(); merchDraw();
+}
+$('mmodal').addEventListener('submit', e => { e.preventDefault(); saveMerch(); });
+$('mmodal').addEventListener('change', e => {
+  if (e.target.id !== 'm-file') return;
+  const f = e.target.files[0]; if (!f) return;
+  if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf'){ e.target.value = ''; return $('m-err').textContent = 'Ce fichier n’est pas un PDF.'; }
+  if (f.size > 25 * 1048576){ e.target.value = ''; return $('m-err').textContent = 'PDF trop lourd (25 Mo max).'; }
+  MFILE = f; MDROP = false; $('m-err').textContent = ''; $('m-fbtn').innerHTML = mfileBtn(null);
+});
+$('mmodal').addEventListener('click', async e => {
+  if (e.target.closest('[data-mfx]')){ e.preventDefault(); MFILE = null; MDROP = true; $('m-file').value = ''; $('m-fbtn').innerHTML = mfileBtn(null); return; }
+  if (e.target.closest('[data-mfile]')) return $('m-file').click();
+  if (e.target.id === 'mmodal' || e.target.closest('[data-mcancel]')) return closeMerch();
+  if (e.target.closest('[data-mdel]')){
+    if (!await sure()) return;
+    const {error} = await db.from('merch').delete().eq('id', MID);
+    if (error) return $('m-err').textContent = error.message;
+    const gone = S.merch.find(x => x.id === MID) || {};
+    if (gone.quote_path) db.storage.from('docs').remove([gone.quote_path]);
+    logAct('a supprimé', 'merch', gone.name);
+    S.merch = S.merch.filter(x => x.id !== MID); closeMerch(); merchDraw();
+  }
+});
+$('app').addEventListener('click', e => {
+  const n = e.target.closest('[data-mnew]'), d = e.target.closest('[data-medit]');
+  if (n) openMerch(null); else if (d) openMerch(S.merch.find(x => x.id === d.dataset.medit));
+});
+$('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined){ mf = e.target.value; merchDraw(); } });
 
 /* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
 function tdTarget(){
@@ -1740,7 +1876,7 @@ $('vmodal').addEventListener('click', e => {
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
-const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation'};
+const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch'};
 function whoGet(){ try { return localStorage.getItem('astrolab-who'); } catch (e) { return null; } }
 async function loadAct(){
   const {data} = await db.from('activity').select('*').order('created_at', {ascending:false}).limit(300);
@@ -2180,6 +2316,8 @@ $('app').addEventListener('change', async e => {
 });
 $('app').addEventListener('click', async e => {
   document.querySelectorAll('.pop').forEach(p => { if (!p.parentElement.contains(e.target)) p.hidden = true; });
+  const vm = e.target.closest('[data-vmerch]');
+  if (vm){ e.preventDefault(); const m = S.merch.find(x => x.id === vm.dataset.vmerch); return m && openPdf({title:'Devis · ' + m.name, file_path:m.quote_path, file_name:m.quote_name}); }
   const va = e.target.closest('a[data-vdoc]');
   if (va){ e.preventDefault(); return openPdf(S.docs.find(x => x.id === va.dataset.vdoc)); }
   const tk = e.target.closest('.tk, .kcard, tr.rt');
