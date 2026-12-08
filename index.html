@@ -542,6 +542,18 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 
 .lg h1{font-size:52px;line-height:1.05;text-align:center;letter-spacing:.06em;margin:0 0 18px;white-space:nowrap}
 @media(max-width:380px){.lg h1{font-size:44px}}
+
+/* ---- v7 : moodboard Pinterest ---- */
+#pmodal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#pmodal.on{display:flex;animation:fade .22s ease both}#pmodal.on>*{animation:pop .32s var(--ease) both}
+.pcard.wide{grid-column:1/-1}
+.pmh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pmh h2{margin:0;flex:1}
+.pmh .btn{min-height:36px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.pmh a.btn{text-decoration:none}
+#pmb{min-height:120px;display:flex;justify-content:center}
+#pmb>a{max-width:100%}
+.pmn{font-size:13px;color:var(--m);margin-top:8px}
 </style>
 <script>
 let animLast = null, animFirst = true;
@@ -575,6 +587,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="confirm" role="alertdialog" aria-modal="true" aria-label="Confirmation"></div>
 <div id="gmodal" role="dialog" aria-modal="true" aria-label="Festivalier"></div>
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
+<div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Lecteur PDF"></div>
 <div id="cmodal" role="dialog" aria-modal="true" aria-label="Compta"></div>
 <div id="bmodal" role="dialog" aria-modal="true" aria-label="Ligne de budget"></div>
@@ -616,6 +629,7 @@ const avw = a => { const n = avl(a).length; return n ? 26 + (n - 1) * 23 : 0; };
 const INV = Object.fromEntries([['', '—'], ...NAMES.map(n => [n, n])]);
 /* Une table = une liste de colonnes [clé, libellé, type, options] */
 const CFG = {
+  settings:{order:'key', def:{}, cols:[]},
   tasks:{order:'end_date', def:{title:'Nouvelle tâche', pole:'global'}, cols:[
     ['title','Tâche','text'], ['pole','Pôle','sel',POLE_OPT], ['start_date','Début','date'],
     ['end_date','Fin','date'], ['assignee','Responsable','text'], ['done','Fait','bool']]},
@@ -640,14 +654,14 @@ CFG.notifs = {order:'created_at', def:{}, cols:[]};
 CFG.meeting_comments = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
-const S = {tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+const S = {settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -672,6 +686,7 @@ async function enter(){
     load(p.table).then(() => {
       if (p.table === 'meeting_comments'){ if (typeof drawComments === 'function') drawComments(); return; }
       if (p.table === 'tasks' && tab === 'retro') return drawPlan();
+      if (p.table === 'settings'){ pmoodDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
@@ -859,6 +874,7 @@ function render(){
   const gb = document.querySelector('.gbar.st');
   if (gb){ const f = () => document.documentElement.style.setProperty('--gbh', gb.offsetHeight + 'px'); f(); if (window.ResizeObserver) new ResizeObserver(f).observe(gb); }
   if (tab === 'retro') drawPlan();
+  if (typeof pmoodDraw === 'function') pmoodDraw();
   animEnter();
   if (typeof RM !== 'undefined' && RM) drawComments();
 }
@@ -1334,7 +1350,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1569,7 +1585,7 @@ function pdocs(k){
     : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div></div>`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard wide" id="pdm"></div>' : ''}</div>`;
 
 /* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
 function tdTarget(){
@@ -1605,6 +1621,52 @@ $('app').addEventListener('click', e => {
   if (!e.target.closest('[data-today]')) return;
   const t = tdTarget(); if (t) t.el.scrollTo({left:t.x === null ? t.el.scrollLeft : t.x, top:t.y === null ? t.el.scrollTop : t.y, behavior:'smooth'});
 });
+
+
+/* ---- Moodboard Pinterest (page Scénographie) ---- */
+const PIN_KEY = 'pinterest_scenographie';
+const pinUrl = () => { const r = S.settings.find(x => x.key === PIN_KEY); return r && r.value ? r.value : ''; };
+const pinBoard = u => { try { const x = new URL(u); if (/(^|\.)pinterest\.[a-z.]+$/i.test(x.hostname) && x.pathname.split('/').filter(Boolean).length >= 2) return 'https://www.pinterest.com' + x.pathname.replace(/\/?$/, '/'); } catch (e) {} return ''; };
+function pmoodHtml(){
+  const u = pinUrl(), b = pinBoard(u);
+  return `<div class="pmh"><h2>Moodboard</h2>${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir sur Pinterest</a>` : ''}<button type="button" class="btn sc ib" data-pinedit="1" aria-label="Modifier le tableau Pinterest">${IC.edit}</button></div>`
+    + (b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="340" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
+      : u ? `<p class="pmn">Pour afficher l’aperçu ici, remplace ce lien court par l’adresse complète du tableau (de la forme pinterest.com/…/nom-du-tableau/) avec le crayon.</p>`
+      : `<p class="mu">Aucun tableau Pinterest pour l’instant. Ajoute le lien avec le crayon.</p>`);
+}
+let pinLoading = false;
+function pinBuild(){
+  if (!$('pmb')) return;
+  if (window.PinUtils && window.PinUtils.build) return window.PinUtils.build();
+  if (pinLoading) return; pinLoading = true;
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://assets.pinterest.com/js/pinit.js'; sc.onload = () => { pinLoading = false; if (window.PinUtils && window.PinUtils.build) window.PinUtils.build(); }; sc.onerror = () => { pinLoading = false; };
+  document.body.appendChild(sc);
+}
+function pmoodDraw(){ const c = $('pdm'); if (!c) return; c.innerHTML = pmoodHtml(); pinBuild(); }
+function closePin(){ $('pmodal').classList.remove('on'); $('pmodal').innerHTML = ''; }
+function openPin(){
+  $('pmodal').innerHTML = `<form class="md" id="pf" novalidate><label class="f">Lien du tableau Pinterest<input id="p-url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://www.pinterest.com/compte/tableau/" value="${esc(pinUrl())}"></label>
+    <p class="mu" style="font-size:13px">Le tableau doit être public. Colle l’adresse complète (pinterest.com/…/nom-du-tableau/) pour avoir l’aperçu ; laisse vide pour retirer le moodboard.</p>
+    <p id="p-err" class="mu" role="alert"></p><div class="ma"><button type="button" class="btn sc" data-pcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('pmodal').classList.add('on'); if (!mob()) $('p-url').focus();
+}
+async function savePin(){
+  let u = $('p-url').value.trim();
+  if (u){
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u;
+    try { const x = new URL(u); if (!/^https?:$/.test(x.protocol) || !/(^|\.)(pinterest\.[a-z.]+|pin\.it)$/i.test(x.hostname)) throw 0; } catch (e) { return $('p-err').textContent = 'Ce lien n’a pas l’air d’un lien Pinterest.'; }
+  }
+  const cur = S.settings.find(x => x.key === PIN_KEY);
+  const q = cur ? db.from('settings').update({value:u || null}).eq('key', PIN_KEY).select().single() : db.from('settings').insert({key:PIN_KEY, value:u || null}).select().single();
+  const {data, error} = await q;
+  if (error) return $('p-err').textContent = 'Non enregistré : ' + error.message;
+  logAct('a modifié', 'settings', 'le moodboard');
+  S.settings = cur ? S.settings.map(x => x.key === PIN_KEY ? data : x) : [...S.settings, data];
+  closePin(); pmoodDraw();
+}
+$('pmodal').addEventListener('submit', e => { e.preventDefault(); savePin(); });
+$('pmodal').addEventListener('click', e => { if (e.target.id === 'pmodal' || e.target.closest('[data-pcancel]')) closePin(); });
+$('app').addEventListener('click', e => { if (e.target.closest('[data-pinedit]')) openPin(); });
 
 /* ---- Visionneuse PDF (pdf.js chargé à la demande) ---- */
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
@@ -1677,7 +1739,7 @@ $('vmodal').addEventListener('click', e => {
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
-const SECT = {tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation'};
+const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation'};
 function whoGet(){ try { return localStorage.getItem('astrolab-who'); } catch (e) { return null; } }
 async function loadAct(){
   const {data} = await db.from('activity').select('*').order('created_at', {ascending:false}).limit(300);
