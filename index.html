@@ -28,6 +28,7 @@ nav:hover,nav:focus-within{width:220px}
 .k span{opacity:0;transition:opacity .12s}
 nav:hover .k span,nav:focus-within .k span{opacity:1;transition:opacity .15s .08s}
 main{padding:24px 28px 60px}
+.k,.k.kp{min-height:38px}nav{gap:2px}.k.out{margin-top:2px}
 .k.th{display:flex;margin-top:auto}
 #thm{display:none}
 }
@@ -541,9 +542,8 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 /* ---- v6 : onglets de pôle ---- */
 .nsep{height:1px;background:var(--l);margin:6px 8px;flex:none}
 .nsp{flex:1;min-height:0}
-.k.kp{min-height:40px}
-.pdot{width:22px;height:22px;flex:none;display:grid;place-items:center}
-.pdot::before{content:"";width:14px;height:14px;border-radius:5px;background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 28%,transparent)}
+.k.kp svg{color:var(--pc)}
+:root[data-theme=light] .k.kp svg{color:color-mix(in srgb,var(--pc) 72%,#000)}
 .k.kp:hover{background:color-mix(in srgb,var(--pc) 16%,var(--c))}
 .k.kp.on{background:color-mix(in srgb,var(--pc) 30%,var(--nb));color:var(--h)}
 nav{overflow-y:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
@@ -1018,6 +1018,14 @@ function view(){
   return mview();
 }
 const ic = p => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const PIC = {
+  catering: ic('<circle cx="12" cy="12" r="4.2"/><path d="M3.5 3v5a1.5 1.5 0 0 0 3 0V3M5 9.5V21M20.5 21V3c-2 1.2-3 3.7-3 7h3"/>'),
+  communication: ic('<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/>'),
+  prestas: ic('<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>'),
+  programmation: ic('<path d="M10 11h.01M14 6h.01M18 6h.01M6.5 13.1h.01"/><path d="M22 5c0 9-4 12-6 12s-6-3-6-12c0-2 2-3 6-3s6 1 6 3"/><path d="M17.4 9.9c-.8.8-2 .8-2.8 0"/><path d="M10.1 7.1C9 7.2 7.7 7.7 6 8.6c-3.5 2-4.7 3.9-3.7 5.6 4.5 7.8 9.5 8.4 11.2 7.4.9-.5 1.9-2.1 1.9-4.7"/><path d="M9.1 16.5c.3-1.1 1.4-1.7 2.4-1.4"/>'),
+  logistique: ic('<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'),
+  scenographie: ic('<path d="M22 20v-9H2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2Z"/><path d="M18 11V4H6v7"/><path d="M15 22v-4a3 3 0 0 0-3-3 3 3 0 0 0-3 3v4"/><path d="M22 11V9M2 11V9M6 4V2M18 4V2M10 4V2M14 4V2"/>')
+};
 const IC = {
   dash: ic('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
   retro: ic('<rect x="3" y="4" width="10" height="4" rx="1.5"/><rect x="8" y="10" width="13" height="4" rx="1.5"/><rect x="5" y="16" width="9" height="4" rx="1.5"/>'),
@@ -1049,7 +1057,7 @@ function render(){
   const pk = poleOf(); if (pk){ document.body.dataset.pole = pk; document.body.style.setProperty('--pc', POLES[pk][1]); } else { delete document.body.dataset.pole; document.body.style.removeProperty('--pc'); }
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
     `<button class="k ${k === tab ? 'on' : ''}" data-tab="${k}">${IC[k]}<span>${n}</span></button>`).join('')}<div class="nsep" role="separator"></div>${FORDER.map(k =>
-    `<button class="k kp ${'p-' + k === tab ? 'on' : ''}" data-tab="p-${k}" style="--pc:${POLES[k][1]}"><i class="pdot" aria-hidden="true"></i><span>${POLES[k][0]}</span></button>`).join('')}<div class="nsp"></div>
+    `<button class="k kp ${'p-' + k === tab ? 'on' : ''}" data-tab="p-${k}" style="--pc:${POLES[k][1]}">${PIC[k]}<span>${POLES[k][0]}</span></button>`).join('')}<div class="nsp"></div>
     <button class="k th" data-theme-toggle="1">${isLight() ? IC.moon : IC.sun}<span>${isLight() ? 'Mode sombre' : 'Mode clair'}</span></button><button class="k out" data-out="1">${IC.out}<span>Quitter</span></button></nav>
     <button id="thm" data-theme-toggle="1" aria-label="${isLight() ? 'Mode sombre' : 'Mode clair'}">${isLight() ? IC.moon : IC.sun}</button><button id="fab" data-menu="1" aria-label="Menu" aria-expanded="false">${IC.menu}</button><main class="${tab === 'retro' ? 'rt' : ''}">${view()}</main>${tab === 'retro' ? addBtn('data-new="1"') + tdBtn : tab === 'guests' ? addBtn('data-newguest="1"') : tab === 'docs' ? addBtn('data-newdoc="1"') : tab === 'compta' ? addBtn('data-newc="1"') : tab === 'meetings' ? addBtn('data-newcr="1"') : ''}`;
   const gb = document.querySelector('.gbar.st');
