@@ -640,10 +640,10 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .itbr{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .itbr>*{flex:none}.itbr .seg{width:auto!important;display:inline-flex}
 .itbr .seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.itbr .seg svg{width:17px;height:17px}
+.itbr .seg svg{width:17px;height:17px}.vt{display:none}.itbr .seg button{padding:0 14px;min-width:42px}
 .iwb{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;font-size:14px}
 .iwb svg{width:17px;height:17px}.iwb.on{background:var(--ac);color:#0f0b19}.iwb.on svg{fill:currentColor}
-@media(max-width:600px){.iwt,.vt{display:none}.itb input[type=search]{max-width:none;flex-basis:100%}.itbr{flex-wrap:wrap;gap:6px;justify-content:flex-end}.itbr .seg button{padding:0 9px;min-width:34px}.itb{gap:8px}.fchips{order:5;flex-basis:100%}.fchips:empty{display:none}}
+@media(max-width:600px){.iwt{display:none}.itb input[type=search]{max-width:none;flex-basis:100%}.itbr{flex-wrap:wrap;gap:6px;justify-content:flex-end}.itbr .seg button{padding:0 9px;min-width:34px}.itb{gap:8px}.fchips{order:5;flex-basis:100%}.fchips:empty{display:none}}
 .ist.wishlist{background:#f0abfc}
 .itr{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:10px;-webkit-overflow-scrolling:touch}
 .itc{flex:1 0 230px;min-width:230px;background:var(--l);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:130px;border:2px dashed transparent;transition:border-color .12s}
@@ -1885,13 +1885,14 @@ const BOX = ic('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13
 const imob = () => matchMedia('(max-width:600px)').matches;
 const icn = () => { const m = imob(), lo = m ? 2 : 6, hi = m ? 3 : 8; let v = NaN; try { v = parseInt(localStorage.getItem(m ? 'astrolab-icols-m' : 'astrolab-icols-d')); } catch (e) {} return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
 let iq = '', it = '', ifs = '', iw = false, ifo = false, IVW = (() => { try { const v = localStorage.getItem('astrolab-iview'); return ['grid', 'trello', 'list'].includes(v) ? v : 'grid'; } catch (e) { return 'grid'; } })(), IV = {id:null, file:null, prev:'', drop:false};
-const INVU = {}, INVP = new Set();
+const INVU = {}, INVP = new Set(), ITP = p => 't_' + p;
 const itot = i => Math.round((+i.price || 0) * (+i.qty || 1) * 100) / 100;
 const ilive = i => i.budget_line_id && S.budget_lines.some(b => b.id === i.budget_line_id);
 function invSign(){
-  const need = [...new Set(S.inventory.map(i => i.image_path).filter(p => p && !INVP.has(p) && !(INVU[p] && INVU[p].t > Date.now())))];
+  const need = [...new Set(S.inventory.flatMap(i => i.image_path ? [i.image_path, ITP(i.image_path)] : []).filter(p => p && !INVP.has(p) && !(INVU[p] && INVU[p].t > Date.now())))];
   if (!need.length) return; need.forEach(p => INVP.add(p));
   db.storage.from('inventaire').createSignedUrls(need, 7200).then(({data}) => {
+    need.forEach(p => { INVU[p] = {u:'', t:Date.now() + 600000}; });
     (data || []).forEach(x => { if (x.signedUrl) INVU[x.path] = {u:x.signedUrl, t:Date.now() + 6600000}; });
     need.forEach(p => INVP.delete(p)); invDraw(false);
   }).catch(() => need.forEach(p => INVP.delete(p)));
@@ -1907,7 +1908,7 @@ function ifiltered(all){
   return S.inventory.filter(i => (!it || i.kind === it) && (!q || [i.name, i.description, i.specs].some(x => String(x || '').toLowerCase().includes(q))) && (all || istOk(i)))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'fr'));
 }
-const ithumb = i => { const u = iimg(i.image_path); return u ? `<img src="${esc(u)}" alt="" decoding="async">` : BOX; };
+const ithumb = i => { const u = iimg(ITP(i.image_path || '')) || iimg(i.image_path); return u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">` : BOX; };
 function icard(i){
   const pr = +i.price > 0;
   return `<div class="ic" role="button" tabindex="0" data-iedit="${i.id}" aria-label="Ouvrir ${esc(i.name)}"><div class="iph">${ithumb(i)}</div><div class="ib2">
@@ -2015,14 +2016,14 @@ document.addEventListener('pointerup', e => { if (DRG) drEnd(true, e.clientX, e.
 document.addEventListener('pointercancel', () => { if (DRG) drEnd(false); });
 document.addEventListener('touchmove', e => { if (DRG && DRG.on) e.preventDefault(); }, {passive:false});
 document.addEventListener('contextmenu', e => { if (DRG && DRG.touch) e.preventDefault(); });
-async function invShrink(f){
+async function invShrink(f, max = 1280, q = 0.82){
   try {
-    const b = await createImageBitmap(f, {imageOrientation:'from-image'}), k = Math.min(1, 1280 / Math.max(b.width, b.height));
+    const b = await createImageBitmap(f, {imageOrientation:'from-image'}), k = Math.min(1, max / Math.max(b.width, b.height));
     const c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
-    const bl = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82)); if (bl) return bl;
+    const bl = await new Promise(r => c.toBlob(r, 'image/jpeg', q)); if (bl) return bl;
   } catch (e) {}
-  return f.size <= 8 * 1048576 ? f : null;
+  return max < 1280 ? null : (f.size <= 8 * 1048576 ? f : null);
 }
 function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false, dirty:false}; }
 const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : BOX; };
@@ -2105,19 +2106,21 @@ async function saveInv(){
     newPath = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
     const up = await db.storage.from('inventaire').upload(newPath, bl, {contentType:bl.type || 'image/jpeg'});
     if (up.error) return err('Photo non envoyée : ' + up.error.message);
+    const tb = await invShrink(IV.file, 480, 0.75);
+    if (tb) await db.storage.from('inventaire').upload(ITP(newPath), tb, {contentType:'image/jpeg'});
     row.image_path = newPath;
   } else if (!keep) row.image_path = null;
   const lbl2 = `Inventaire · ${name}${qty > 1 ? ' ×' + qty : ''}`, total = Math.round((price || 0) * qty * 100) / 100;
   let newLine = null;
   if (st === 'commande' && !linked && total > 0){
     const r = await db.from('budget_lines').insert({label:lbl2, pole:'scenographie', kind:'depense', actual:total, paid_by:$('i-by').value, status:'a_rembourser', spent_date:today()}).select().single();
-    if (r.error){ if (newPath) db.storage.from('inventaire').remove([newPath]); return err('Compta non mise à jour : ' + r.error.message); }
+    if (r.error){ if (newPath) db.storage.from('inventaire').remove([newPath, ITP(newPath)]); return err('Compta non mise à jour : ' + r.error.message); }
     newLine = r.data; row.budget_line_id = newLine.id;
   }
   const q = IV.id ? db.from('inventory').update(row).eq('id', IV.id).select().single() : db.from('inventory').insert(row).select().single();
   const {data, error} = await q;
-  if (error){ if (newPath) db.storage.from('inventaire').remove([newPath]); if (newLine) db.from('budget_lines').delete().eq('id', newLine.id); return err('Non enregistré : ' + error.message); }
-  if (oldPath && !keep) db.storage.from('inventaire').remove([oldPath]);
+  if (error){ if (newPath) db.storage.from('inventaire').remove([newPath, ITP(newPath)]); if (newLine) db.from('budget_lines').delete().eq('id', newLine.id); return err('Non enregistré : ' + error.message); }
+  if (oldPath && !keep) db.storage.from('inventaire').remove([oldPath, ITP(oldPath)]);
   if (newLine) S.budget_lines = [...S.budget_lines, newLine];
   else if (linked && (old.name !== name || +old.qty !== qty || (+old.price || 0) !== (price || 0)) && total > 0){
     const r = await db.from('budget_lines').update({label:lbl2, actual:total}).eq('id', old.budget_line_id).select().single();
@@ -2152,7 +2155,7 @@ $('imodal').addEventListener('click', async e => {
     if (!await sure()) return;
     const g = S.inventory.find(x => x.id === IV.id) || {}, {error} = await db.from('inventory').delete().eq('id', IV.id);
     if (error) return $('i-err').textContent = error.message;
-    if (g.image_path) db.storage.from('inventaire').remove([g.image_path]);
+    if (g.image_path) db.storage.from('inventaire').remove([g.image_path, ITP(g.image_path)]);
     logAct('a supprimé', 'inventory', g.name); S.inventory = S.inventory.filter(x => x.id !== IV.id); closeInv(); invDraw(false);
     if (ilive(g)) toast('L’objet est supprimé ; sa dépense reste dans la Compta.');
   }
