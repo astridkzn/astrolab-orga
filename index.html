@@ -622,6 +622,83 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 @media(max-width:600px){.igrid{gap:10px}.ib2{padding:9px 10px 11px}.ib2 b{font-size:14px}}
 .igrid.cmp{gap:10px}.igrid.cmp .isp,.igrid.cmp .ids,.igrid.cmp .icp{display:none}.igrid.cmp .ib2{padding:8px 9px 10px;gap:4px}.igrid.cmp .ib2 b{font-size:13px}.igrid.cmp .iq{font-size:12px}.igrid.cmp .ist,.igrid.cmp .itag{font-size:10px;padding:1px 7px}.igrid.cmp .ipr{font-size:12px}.igrid.cmp .ipr small{display:none}
 @media(max-width:600px){.igrid.cmp .t1{flex-direction:column;gap:1px}.igrid.cmp .ib2 b{overflow-wrap:break-word;hyphens:auto;font-size:12.5px;line-height:1.25}.igrid.cmp .itag{display:none}.igrid.cmp .ipr{font-size:11.5px}}
+.itb{position:relative}
+.fwrap{position:relative}
+.fbtn2{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;font-size:14px}
+.fbtn2 svg{width:17px;height:17px}.fcnt{background:var(--ac);color:#0f0b19;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px}
+.fpop{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:20;width:min(380px,86vw);background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 16px 40px var(--sh);gap:14px;flex-direction:column}
+.fpop.on{display:flex}
+.fpop .frs{align-self:flex-end;min-height:36px;padding:0 14px;font-size:13px}.fpop .frs:disabled{opacity:.4;cursor:default}
+.fpop .fs>b{display:block;font-size:12px;color:var(--m);margin-bottom:7px;font-weight:600}
+.fpop .fo{display:flex;flex-wrap:wrap;gap:6px}
+.fch{border:1px solid var(--bd);background:transparent;color:var(--t);border-radius:99px;min-height:32px;padding:0 12px;font-size:13px;cursor:pointer}
+.fch:hover{border-color:var(--ac)}.fch.on{background:var(--ac);border-color:var(--ac);color:#0f0b19;font-weight:600}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.fchip{display:inline-flex;align-items:center;gap:6px;background:var(--l);color:var(--h);border-radius:99px;padding:4px 6px 4px 12px;font-size:13px}
+.fchip button{width:20px;height:20px;border-radius:50%;border:0;background:transparent;color:var(--m);cursor:pointer;display:grid;place-items:center;padding:0;font-size:12px}
+.fchip button:hover{background:var(--bd);color:var(--h)}
+.itbr{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.itbr>*{flex:none}.itbr .seg{width:auto!important;display:inline-flex}
+.itbr .seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.itbr .seg svg{width:17px;height:17px}
+.iwb{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 13px;font-size:14px}
+.iwb svg{width:17px;height:17px}.iwb.on{background:var(--ac);color:#0f0b19}.iwb.on svg{fill:currentColor}
+@media(max-width:600px){.iwt,.vt{display:none}.itb input[type=search]{max-width:none;flex-basis:100%}.itbr{flex-wrap:wrap;gap:6px;justify-content:flex-end}.itbr .seg button{padding:0 9px;min-width:34px}.itb{gap:8px}.fchips{order:5;flex-basis:100%}.fchips:empty{display:none}}
+.ist.wishlist{background:#f0abfc}
+.itr{display:flex;gap:12px;overflow-x:auto;align-items:flex-start;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.itc{flex:1 0 230px;min-width:230px;background:var(--l);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:130px;border:2px dashed transparent;transition:border-color .12s}
+.itc.over{border-color:var(--ac)}
+.itch{display:flex;align-items:center;gap:8px;padding:2px 2px 4px}.itch .n{margin-left:auto;font-size:12px;color:var(--m)}
+.itk{display:flex;gap:10px;background:var(--c);border-radius:10px;padding:7px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border:1px solid transparent}
+.itk:hover,.itk:focus-visible{border-color:var(--ac);outline:none}
+.itk.dragging{opacity:.3}
+.itk .itm{flex:none;width:54px;height:54px;border-radius:8px;background:var(--in);display:grid;place-items:center;overflow:hidden;color:var(--m);position:relative}
+.itk .itm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.itk .itm svg{width:22px;height:22px;opacity:.6}
+.itk .itx{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}.itk .itx b{font-size:13.5px;color:var(--h);overflow-wrap:anywhere;line-height:1.25}
+.itk .im2{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--m);flex-wrap:wrap}.itk .im2 .q{color:var(--h);font-weight:700}
+.itk .ipr{font-size:12.5px}
+.itk.ghost{position:fixed;z-index:200;pointer-events:none;box-shadow:0 14px 34px #0008;transform:rotate(2deg);cursor:grabbing;opacity:.95}
+.itc .empty{font-size:12.5px;color:var(--m);text-align:center;padding:14px 6px}
+.itab{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.itab th{text-align:left;font-size:12px;font-weight:600;color:var(--m);padding:0 10px 4px}
+.itab td{background:var(--l);padding:10px;vertical-align:top;color:var(--t)}
+.itab td:first-child{border-radius:12px 0 0 12px;width:64px}.itab td:last-child{border-radius:0 12px 12px 0}
+.itab tr.ir{cursor:pointer}.itab tr.ir:hover td{background:color-mix(in srgb,var(--ac) 14%,var(--l))}
+.itab .ph2{width:48px;height:48px;border-radius:8px;background:var(--in);display:grid;place-items:center;overflow:hidden;position:relative;color:var(--m)}
+.itab .ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.itab .ph2 svg{width:20px;height:20px;opacity:.6}
+.itab .nm{font-weight:700;color:var(--h);overflow-wrap:anywhere}
+.itab .md2{font-size:13.5px}.itab .md2 p{margin:0 0 4px}
+.itab .sm{font-size:12px;color:var(--m)}
+@media(max-width:700px){.itab .dash{display:none}.itab td .sm{display:inline;margin-left:6px}}
+@media(max-width:700px){
+  .itab,.itab tbody{display:block}.itab thead{display:none}
+  .itab tr.ir{display:block;overflow:hidden;background:var(--l);border-radius:12px;padding:10px;margin-bottom:8px}
+  .itab td{display:inline-block;vertical-align:middle;background:transparent!important;padding:0;border-radius:0!important;width:auto!important;margin:0 10px 2px 0}
+  .itab td.c-ph{float:left;display:block;margin:0 10px 0 0}.itab td.c-nm{display:block;margin:0 0 3px}
+  .itab td[data-l=Quantité]::before{content:'× '}
+  .itab td.c-sp,.itab td.c-de{display:block;clear:both;margin:6px 0 0}
+  .itab td.c-sp::before,.itab td.c-de::before{content:attr(data-l);display:block;font-size:11px;color:var(--m)}
+  .itab td:empty{display:none}
+}
+.md.big{max-width:1240px;width:94vw;max-height:94vh;min-height:min(80vh,780px);padding:24px 30px 20px;gap:18px}
+.big .bh{display:flex;gap:16px;align-items:flex-start}.big .bh .vf{flex:1}
+.big .bx{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--l);color:var(--h);display:grid;place-items:center;cursor:pointer}
+.big .bx:hover{background:var(--ac);color:#0f0b19}.big .bx svg{width:20px;height:20px}
+.big .bg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:30px;flex:1;align-items:start}
+.big .bl,.big .br{display:flex;flex-direction:column;gap:16px;min-width:0}
+.big .iprev{aspect-ratio:4/3;max-height:none;width:100%}
+.big textarea{min-height:140px;overflow:hidden;resize:none;font-size:15px;line-height:1.5}
+.big select,.big input{font-size:15px;min-height:40px}.big .nm input{font-size:22px}.vf .vd{font-size:15px}
+.vf .vl{font-size:12px;color:var(--m);margin-bottom:4px}
+.vf .vd{display:block;border-radius:10px;padding:7px 10px;margin:0 -10px;cursor:text;color:var(--t);overflow-wrap:anywhere;min-height:34px}
+.vf .vd:hover,.vf .vd:focus-visible{background:var(--l);outline:none}
+.vf .vi{display:none}.vf.ed .vi{display:block}.vf.ed .vd{display:none}
+.vf .ph{color:var(--m);font-style:italic}
+.vf.nm .vd{font-size:26px;font-weight:700;color:var(--h);line-height:1.2}.vf.nm input{font-size:22px;font-weight:700}
+.vf .vd.md2{font-size:15px;line-height:1.5}.vf .vd.md2 p{margin:0 0 6px}.vf .vd.md2 ul{padding-left:20px}
+.big .vq{font-size:18px;font-weight:700;color:var(--h)}
+.big .ma{margin-top:auto}
+.big .ma .btn{min-height:40px;padding:0 20px;font-size:14px;width:auto}.big .ma .btn.ib{width:40px;padding:0;display:inline-grid;place-items:center}
 .icolw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--m)}
 .icolw .seg button{min-width:34px;padding:0 10px}
 .iprev{width:100%;aspect-ratio:16/9;max-height:170px;border-radius:10px;background:var(--in);display:grid;place-items:center;overflow:hidden;color:var(--m)}
@@ -1443,7 +1520,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); closeInv(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); tryCloseInv(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1803,11 +1880,11 @@ $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined
 
 /* ---- Inventaire scéno ---- */
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
-const IST = {en_stock:'En stock', a_acheter:'À acheter', commande:'Commandé', receptionne:'Réceptionné'};
+const IST = {wishlist:'Wishlist', a_acheter:'À acheter', commande:'Commandé', receptionne:'Réceptionné', en_stock:'En stock'};
 const BOX = ic('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
 const imob = () => matchMedia('(max-width:600px)').matches;
-const icn = () => { const m = imob(), lo = m ? 2 : 5, hi = m ? 3 : 8; let v = NaN; try { v = parseInt(localStorage.getItem(m ? 'astrolab-icols-m' : 'astrolab-icols-d')); } catch (e) {} return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
-let iq = '', it = '', ifs = '', IV = {id:null, file:null, prev:'', drop:false};
+const icn = () => { const m = imob(), lo = m ? 2 : 6, hi = m ? 3 : 8; let v = NaN; try { v = parseInt(localStorage.getItem(m ? 'astrolab-icols-m' : 'astrolab-icols-d')); } catch (e) {} return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
+let iq = '', it = '', ifs = '', iw = false, ifo = false, IVW = (() => { try { const v = localStorage.getItem('astrolab-iview'); return ['grid', 'trello', 'list'].includes(v) ? v : 'grid'; } catch (e) { return 'grid'; } })(), IV = {id:null, file:null, prev:'', drop:false};
 const INVU = {}, INVP = new Set();
 const itot = i => Math.round((+i.price || 0) * (+i.qty || 1) * 100) / 100;
 const ilive = i => i.budget_line_id && S.budget_lines.some(b => b.id === i.budget_line_id);
@@ -1820,40 +1897,124 @@ function invSign(){
   }).catch(() => need.forEach(p => INVP.delete(p)));
 }
 const iimg = p => p && INVU[p] && INVU[p].t > Date.now() ? INVU[p].u : '';
-function ifiltered(){
+const FUNNEL = ic('<path d="M3 5h18l-7 8v6l-4-2v-4z"/>');
+const HEART = ic('<path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/>');
+const VICON = {grid:ic('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'), trello:ic('<rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="8" rx="1"/>'), list:ic('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>')};
+const VLAB = {grid:'Grille', trello:'Trello', list:'Liste'};
+function istOk(i){ return ifs ? i.status === ifs : (iw ? i.status === 'wishlist' : i.status !== 'wishlist'); }
+function ifiltered(all){
   const q = iq.trim().toLowerCase();
-  return S.inventory.filter(i => (!it || i.kind === it) && (!ifs || i.status === ifs) && (!q || [i.name, i.description, i.specs].some(x => String(x || '').toLowerCase().includes(q))))
+  return S.inventory.filter(i => (!it || i.kind === it) && (!q || [i.name, i.description, i.specs].some(x => String(x || '').toLowerCase().includes(q))) && (all || istOk(i)))
     .sort((a, b) => String(a.name).localeCompare(String(b.name), 'fr'));
 }
+const ithumb = i => { const u = iimg(i.image_path); return u ? `<img src="${esc(u)}" alt="" decoding="async">` : BOX; };
 function icard(i){
-  const u = iimg(i.image_path), pr = +i.price > 0;
-  return `<div class="ic" role="button" tabindex="0" data-iedit="${i.id}" aria-label="Modifier ${esc(i.name)}"><div class="iph">${u ? `<img src="${esc(u)}" alt="" decoding="async">` : BOX}</div><div class="ib2">
+  const pr = +i.price > 0;
+  return `<div class="ic" role="button" tabindex="0" data-iedit="${i.id}" aria-label="Ouvrir ${esc(i.name)}"><div class="iph">${ithumb(i)}</div><div class="ib2">
     <div class="t1"><b>${esc(i.name)}</b><span class="iq">× ${+i.qty || 0}</span></div>
     <div class="t2"><span class="ist ${i.status}">${IST[i.status] || ''}</span><span class="itag">${ITYPE[i.kind] || ''}</span></div>
     ${pr ? `<div class="ipr">${eur2(i.price)} <small>/ unité${+i.qty > 1 ? ` · total ${eur2(itot(i))}` : ''}</small></div>` : ''}
     ${i.specs ? `<div class="isp md2">${md2(i.specs)}</div>` : ''}${i.description ? `<div class="ids md2">${md2(i.description)}</div>` : ''}
     ${ilive(i) ? '<span class="icp">✓ Dans la Compta</span>' : ''}</div></div>`;
 }
-function invCards(){
-  const L = ifiltered(); invSign();
-  return L.length ? L.map(icard).join('') : `<p class="mu" style="grid-column:1/-1">${S.inventory.length ? 'Aucun objet pour ce filtre.' : 'Aucun objet pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
+const iempty = () => `<p class="mu">${S.inventory.length ? 'Aucun objet pour ce filtre.' : 'Aucun objet pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
+function invGridHtml(){
+  const L = ifiltered(); if (!L.length) return iempty();
+  return `<div class="igrid ${icn() >= (imob() ? 3 : 6) ? 'cmp' : ''}" style="--icols:${icn()}">${L.map(icard).join('')}</div>`;
 }
+function invListHtml(){
+  const L = ifiltered(); if (!L.length) return iempty();
+  return `<table class="itab"><thead><tr><th></th><th>Nom</th><th>Type</th><th>Statut</th><th>Qté</th><th>Prix</th><th>Specs</th><th>Description</th></tr></thead><tbody>${L.map(i => `<tr class="ir" tabindex="0" data-iedit="${i.id}" aria-label="Ouvrir ${esc(i.name)}">
+    <td class="c-ph"><div class="ph2">${ithumb(i)}</div></td><td class="c-nm nm">${esc(i.name)}</td><td data-l="Type">${esc(ITYPE[i.kind] || '')}</td><td><span class="ist ${i.status}">${IST[i.status] || ''}</span></td>
+    <td data-l="Quantité">${+i.qty || 0}</td><td data-l="Prix">${+i.price > 0 ? eur2(i.price) + (+i.qty > 1 ? `<div class="sm">total ${eur2(itot(i))}</div>` : '') : '<span class="dash">—</span>'}</td>
+    <td class="c-sp" data-l="Specs">${i.specs ? `<div class="md2">${md2(i.specs)}</div>` : ''}</td><td class="c-de" data-l="Description">${i.description ? `<div class="md2">${md2(i.description)}</div>` : ''}</td></tr>`).join('')}</tbody></table>`;
+}
+function itk(i){
+  return `<div class="itk" tabindex="0" role="button" data-iedit="${i.id}" aria-label="Ouvrir ${esc(i.name)}"><div class="itm">${ithumb(i)}</div><div class="itx"><b>${esc(i.name)}</b><div class="im2"><span>${esc(ITYPE[i.kind] || '')}</span><span class="q">× ${+i.qty || 0}</span></div>${+i.price > 0 ? `<div class="ipr">${eur2(i.price)}</div>` : ''}</div></div>`;
+}
+function invTrelloHtml(){
+  const L = ifiltered(true), cols = ifs ? [ifs] : Object.keys(IST);
+  return `<div class="itr">${cols.map(k => { const C = L.filter(i => i.status === k);
+    return `<div class="itc" data-col="${k}"><div class="itch"><span class="ist ${k}">${IST[k]}</span><span class="n">${C.length}</span></div>${C.map(itk).join('') || '<div class="empty">Glisse une carte ici</div>'}</div>`; }).join('')}</div>`;
+}
+function invBodyHtml(){ invSign(); return IVW === 'trello' ? invTrelloHtml() : IVW === 'list' ? invListHtml() : invGridHtml(); }
 function invSum(){
-  const n = st => S.inventory.filter(i => i.status === st).length, buy = S.inventory.filter(i => i.status === 'a_acheter').reduce((a, i) => a + itot(i), 0);
-  return S.inventory.length ? `<b>${S.inventory.length}</b> références · ${n('en_stock')} en stock · ${n('a_acheter')} à acheter${buy > 0 ? ` (≈ <b>${eur2(buy)}</b>)` : ''} · ${n('commande')} commandé${n('commande') > 1 ? 's' : ''}` : '';
+  const R = S.inventory.filter(i => i.status !== 'wishlist'), n = st => S.inventory.filter(i => i.status === st).length, buy = S.inventory.filter(i => i.status === 'a_acheter').reduce((a, i) => a + itot(i), 0);
+  return S.inventory.length ? `<b>${R.length}</b> références · ${n('en_stock')} en stock · ${n('a_acheter')} à acheter${buy > 0 ? ` (≈ <b>${eur2(buy)}</b>)` : ''} · ${n('commande')} commandé${n('commande') > 1 ? 's' : ''}${n('wishlist') ? ` · ${n('wishlist')} en wishlist` : ''}` : '';
 }
 function invHtml(){
+  const nf = (it ? 1 : 0) + (ifs ? 1 : 0), fch = (k, v, l, on) => `<button type="button" class="fch ${on ? 'on' : ''}" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
+  const wOn = iw || ifs === 'wishlist';
   return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
-  <div class="seg" role="group" aria-label="Type">${[['', 'Tout'], ...Object.entries(ITYPE)].map(([k, l]) => `<button type="button" class="${it === k ? 'on' : ''}" data-itype="${k}">${l}</button>`).join('')}</div>
-  <div class="icolw"><span>Colonnes</span><div class="seg" role="group" aria-label="Nombre de colonnes">${(imob() ? [2, 3] : [5, 6, 7, 8]).map(n => `<button type="button" class="${icn() === n ? 'on' : ''}" data-icols="${n}" aria-label="${n} colonnes">${n}</button>`).join('')}</div></div>
-  <select class="mf" data-ifs="1" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>${Object.entries(IST).map(([k, l]) => `<option value="${k}" ${ifs === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-  <p class="isum" id="isum">${invSum()}</p><div class="igrid ${icn() >= (imob() ? 3 : 6) ? 'cmp' : ''}" id="igrid" style="--icols:${icn()}">${invCards()}</div>`;
+  <div class="fwrap"><button type="button" class="btn sc fbtn2" data-ifo="1" aria-expanded="${ifo}">${FUNNEL}Filtrer${nf ? ` <span class="fcnt">${nf}</span>` : ''}</button>
+    <div class="fpop ${ifo ? 'on' : ''}"><div class="fs"><b>Type</b><div class="fo">${fch('ift', '', 'Tous', !it)}${Object.entries(ITYPE).map(([k, l]) => fch('ift', k, l, it === k)).join('')}</div></div>
+    <div class="fs"><b>Statut</b><div class="fo">${fch('ifst', '', 'Tous', !ifs)}${Object.entries(IST).map(([k, l]) => fch('ifst', k, l, ifs === k)).join('')}</div></div><button type="button" class="btn sc frs" data-ireset="1"${nf || iw ? '' : ' disabled'}>Réinitialiser</button></div></div>
+  ${IVW === 'trello' ? '' : `<button type="button" class="btn sc iwb ${wOn ? 'on' : ''}" data-iw="1" aria-pressed="${wOn}" aria-label="Wishlist" title="Wishlist">${HEART}<span class="iwt">Wishlist</span></button>`}
+  <div class="fchips">${it ? `<span class="fchip">${ITYPE[it]}<button type="button" data-iclr="type" aria-label="Retirer le filtre ${ITYPE[it]}">✕</button></span>` : ''}${ifs ? `<span class="fchip">${IST[ifs]}<button type="button" data-iclr="st" aria-label="Retirer le filtre ${IST[ifs]}">✕</button></span>` : ''}</div>
+  <div class="itbr">${IVW === 'grid' ? `<div class="seg" role="group" aria-label="Nombre de colonnes">${(imob() ? [2, 3] : [6, 7, 8]).map(n => `<button type="button" class="${icn() === n ? 'on' : ''}" data-icols="${n}" aria-label="${n} colonnes">${n}</button>`).join('')}</div>` : ''}
+    <div class="seg" role="group" aria-label="Type de vue">${Object.keys(VLAB).map(k => `<button type="button" class="${IVW === k ? 'on' : ''}" data-iview="${k}" aria-label="Vue ${VLAB[k]}" title="${VLAB[k]}">${VICON[k]}<span class="vt">${VLAB[k]}</span></button>`).join('')}</div>
+    </div></div>
+  <p class="isum" id="isum">${invSum()}</p><div id="ibody">${invBodyHtml()}</div>`;
 }
 function invDraw(full){
-  const c = $('pinv'); if (!c) return;
-  if (full || !$('igrid')) c.innerHTML = invHtml(); else { $('igrid').innerHTML = invCards(); $('isum').innerHTML = invSum(); }
+  const c = $('pinv'); if (!c || (typeof DRG !== 'undefined' && DRG && DRG.on)) return;
+  const sx = c.querySelector('.itr'), x = sx ? sx.scrollLeft : 0;
+  if (full || !$('ibody')) c.innerHTML = invHtml(); else { $('ibody').innerHTML = invBodyHtml(); $('isum').innerHTML = invSum(); }
+  const n = c.querySelector('.itr'); if (n) n.scrollLeft = x;
 }
+async function invMove(i, st){
+  if (!i || i.status === st) return;
+  let line = null; const old = i.status;
+  if (st === 'commande' && !ilive(i)){
+    if (!(+i.price > 0)){
+      toast(`Ajoute un prix pour passer « ${i.name} » en Commandé.`); openInv(i);
+      setTimeout(() => { const s = $('i-status'), pv = $('i-price'); if (!s || !pv) return; s.value = 'commande'; IV.dirty = true; [s, pv].forEach(x => { const f = x.closest('.vf'); if (f) f.classList.add('ed'); }); icInfo(); pv.focus(); }, 80);
+      return;
+    }
+    const r = await db.from('budget_lines').insert({label:`Inventaire · ${i.name}${+i.qty > 1 ? ' ×' + i.qty : ''}`, pole:'scenographie', kind:'depense', actual:itot(i), paid_by:whoGet() || NAMES[0], status:'a_rembourser', spent_date:today()}).select().single();
+    if (r.error) return toast('Compta non mise à jour : ' + r.error.message);
+    line = r.data;
+  }
+  i.status = st; invDraw(false);
+  const patch = {status:st}; if (line) patch.budget_line_id = line.id;
+  const {data, error} = await db.from('inventory').update(patch).eq('id', i.id).select().single();
+  if (error){ i.status = old; invDraw(false); if (line) db.from('budget_lines').delete().eq('id', line.id); return toast('Non enregistré : ' + error.message); }
+  S.inventory = S.inventory.map(x => x.id === i.id ? data : x);
+  if (line){ S.budget_lines = [...S.budget_lines, line]; toast(`${eur2(itot(data))} ajoutés aux dépenses de la Compta.`); if (typeof cUpdate === 'function') cUpdate(); }
+  logAct('a déplacé', 'inventory', `${i.name} → ${IST[st]}`); invDraw(false);
+}
+/* glisser-déposer (souris et tactile) pour la vue Trello */
+let DRG = null, DRJ = 0;
+const drCol = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.itc') : null; };
+function drStart(){
+  const k = DRG.el; DRG.on = true; DRG.gh = k.cloneNode(true); DRG.gh.classList.add('ghost'); DRG.gh.style.width = k.offsetWidth + 'px';
+  document.body.appendChild(DRG.gh); k.classList.add('dragging'); document.body.style.userSelect = 'none'; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+}
+function drMove(x, y){
+  const g = DRG.gh; g.style.left = (x - DRG.dx) + 'px'; g.style.top = (y - DRG.dy) + 'px';
+  document.querySelectorAll('.itc.over').forEach(c => c.classList.remove('over')); const c = drCol(x, y); if (c) c.classList.add('over');
+  const sc = document.querySelector('.itr'); if (sc){ const r = sc.getBoundingClientRect(); if (x < r.left + 50) sc.scrollLeft -= 14; else if (x > r.right - 50) sc.scrollLeft += 14; }
+}
+function drEnd(drop, x, y){
+  const d = DRG; DRG = null; clearTimeout(d.timer); if (!d.on) return;
+  d.gh.remove(); d.el.classList.remove('dragging'); document.body.style.userSelect = ''; document.querySelectorAll('.itc.over').forEach(c => c.classList.remove('over')); DRJ = Date.now();
+  if (drop){ const c = drCol(x, y); if (c) invMove(S.inventory.find(i => i.id === d.id), c.dataset.col); else invDraw(false); } else invDraw(false);
+}
+document.addEventListener('pointerdown', e => {
+  const k = e.target.closest && e.target.closest('.itk'); if (!k || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const r = k.getBoundingClientRect(); DRG = {id:k.dataset.iedit, el:k, x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, on:false, touch:e.pointerType !== 'mouse'};
+  if (DRG.touch) DRG.timer = setTimeout(() => { if (DRG && !DRG.on){ drStart(); drMove(DRG.x, DRG.y); } }, 380);
+});
+document.addEventListener('pointermove', e => {
+  if (!DRG) return;
+  if (!DRG.on){ const d = Math.hypot(e.clientX - DRG.x, e.clientY - DRG.y); if (DRG.touch){ if (d > 8){ clearTimeout(DRG.timer); DRG = null; } return; } if (d > 6){ drStart(); drMove(e.clientX, e.clientY); } return; }
+  DRG.x = e.clientX; DRG.y = e.clientY; drMove(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', e => { if (DRG) drEnd(true, e.clientX, e.clientY); });
+document.addEventListener('pointercancel', () => { if (DRG) drEnd(false); });
+document.addEventListener('touchmove', e => { if (DRG && DRG.on) e.preventDefault(); }, {passive:false});
+document.addEventListener('contextmenu', e => { if (DRG && DRG.touch) e.preventDefault(); });
 async function invShrink(f){
   try {
     const b = await createImageBitmap(f, {imageOrientation:'from-image'}), k = Math.min(1, 1280 / Math.max(b.width, b.height));
@@ -1863,7 +2024,7 @@ async function invShrink(f){
   } catch (e) {}
   return f.size <= 8 * 1048576 ? f : null;
 }
-function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false}; }
+function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false, dirty:false}; }
 const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : BOX; };
 function icInfo(){
   const el = $('i-cinfo'); if (!el) return;
@@ -1873,8 +2034,46 @@ function icInfo(){
   el.hidden = !(linked || st === 'commande');
   el.innerHTML = linked ? '✓ Cette ligne est dans la <b>Compta</b>. Si tu changes le prix ou la quantité, la dépense est mise à jour.' : (t > 0 ? `En validant, <b>${eur2(t)}</b> sont ajoutés aux dépenses de la Compta (statut « à rembourser »).` : 'Ajoute un prix : la ligne « Commandé » part dans les dépenses de la Compta.');
 }
+function tryCloseInv(){ return (IV.dirty ? sure() : Promise.resolve(true)).then(ok => { if (ok) closeInv(); }); }
+const VF = {
+  name:o => o.name ? esc(o.name) : '<span class="ph">Sans nom</span>',
+  kind:o => esc(ITYPE[o.kind] || ''),
+  status:o => `<span class="ist ${o.status}">${IST[o.status] || ''}</span>`,
+  qty:o => `<span class="vq">× ${+o.qty || 0}</span>`,
+  price:o => +o.price > 0 ? `${eur2(o.price)}${+o.qty > 1 ? ` <small style="color:var(--m)">· total ${eur2(itot(o))}</small>` : ''}` : '<span class="ph">—</span>',
+  desc:o => o.description ? md2(o.description) : '<span class="ph">Ajouter une description…</span>',
+  specs:o => o.specs ? md2(o.specs) : '<span class="ph">Ajouter des specs…</span>'
+};
+const vcur = () => ({name:$('i-name').value.trim(), kind:$('i-kind').value, status:$('i-status').value, qty:parseInt($('i-qty').value) || 0, price:parseFloat(String($('i-price').value).replace(',', '.')) || 0, description:$('i-desc').value.trim(), specs:$('i-specs').value.trim()});
+const iauto = t => { t.style.height = 'auto'; t.style.height = Math.max(140, t.scrollHeight + 2) + 'px'; };
+function vfField(k, label, inp, cls){
+  const o = IV.cur || {};
+  return `<div class="vf ${cls || ''} ${IV.view ? '' : 'ed'}" data-vf="${k}"><div class="vl">${label}</div><div class="vd ${k === 'desc' || k === 'specs' ? 'md2' : ''}" role="button" tabindex="0" data-vedit="${k}" aria-label="Modifier : ${label}">${VF[k](o)}</div><div class="vi">${inp}</div></div>`;
+}
+function vfLeave(f){
+  if (!f || !f.classList.contains('ed') || !IV.view) return;
+  const k = f.dataset.vf; f.querySelector('.vd').innerHTML = VF[k](vcur() ? Object.assign(vcur(), {}) : {}); f.classList.remove('ed');
+}
+function openInvBig(v){
+  IV = {id:v ? v.id : null, file:null, prev:'', drop:false, view:!!v, dirty:false, cur:v || {kind:'deco', status:'en_stock', qty:1}};
+  const o = IV.cur, V = x => esc(o[x] == null ? '' : o[x]), by = whoGet() || NAMES[0], opt = (val, cur, l) => `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(l)}</option>`;
+  $('imodal').innerHTML = `<form class="md big" id="if" novalidate>
+    <div class="bh">${vfField('name', v ? 'Nom' : 'Nouvel objet · nom', `<input id="i-name" value="${V('name')}" maxlength="120" autocomplete="off">`, 'nm')}<button type="button" class="bx" data-icancel="1" aria-label="Fermer">${IC.close}</button></div>
+    <div class="bg"><div class="bl">
+      <div class="f">Photo<div class="iprev" id="i-prev">${iprevHtml(v)}</div><div class="mrow2"><button type="button" class="btn sc" data-ifile="1">Choisir une photo</button><button type="button" class="btn sc" data-ifx="1">Retirer</button></div><input type="file" id="i-file" accept="image/*" hidden></div>
+      <div class="mrow2">${vfField('kind', 'Type', `<select id="i-kind">${Object.entries(ITYPE).map(([k, l]) => opt(k, o.kind, l)).join('')}</select>`)}${vfField('status', 'Statut', `<select id="i-status">${Object.entries(IST).map(([k, l]) => opt(k, o.status, l)).join('')}</select>`)}</div>
+      <div class="mrow2">${vfField('qty', 'Quantité', `<input id="i-qty" type="number" inputmode="numeric" min="0" step="1" value="${V('qty')}">`)}${vfField('price', 'Prix unitaire (€)', `<input id="i-price" type="number" inputmode="decimal" min="0" step="any" value="${V('price')}">`)}</div>
+      <label class="f" id="i-byw" hidden>Payé par<select id="i-by">${NAMES.map(n => opt(n, by, n)).join('')}</select></label>
+      <p class="icinfo" id="i-cinfo" hidden></p></div>
+    <div class="br">${vfField('desc', 'Description', `<textarea id="i-desc" maxlength="1500" placeholder="À quoi ça sert, où c’est rangé…">${V('description')}</textarea>`)}${vfField('specs', 'Specs', `<textarea id="i-specs" maxlength="1500" placeholder="Dimensions, perçage, couleur, puissance…\n- une puce par ligne\n*gras* avec des astérisques">${V('specs')}</textarea>`)}</div></div>
+    <p id="i-err" class="mu" role="alert"></p>
+    <div class="ma">${v ? `<button type="button" class="btn sc ib" data-idel="1" aria-label="Supprimer l’objet">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-icancel="1">${v ? 'Fermer' : 'Annuler'}</button><button class="btn">${v ? 'Enregistrer' : 'Confirmer'}</button></div></form>`;
+  $('imodal').classList.add('on'); icInfo();
+  document.querySelectorAll('#if textarea').forEach(iauto); if (!v) $('i-name').focus();
+}
 function openInv(v){
-  IV = {id:v ? v.id : null, file:null, prev:'', drop:false}; const o = v || {kind:'deco', status:'en_stock', qty:1}, V = x => esc(o[x] == null ? '' : o[x]);
+  if (!imob()) return openInvBig(v);
+  IV = {id:v ? v.id : null, file:null, prev:'', drop:false, dirty:false}; const o = v || {kind:'deco', status:'en_stock', qty:1}, V = x => esc(o[x] == null ? '' : o[x]);
   const by = whoGet() || NAMES[0], opt = (val, cur, l) => `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(l)}</option>`;
   $('imodal').innerHTML = `<form class="md" id="if" novalidate>
     <div class="f">Photo (optionnel)<div class="iprev" id="i-prev">${iprevHtml(v)}</div><div class="mrow2"><button type="button" class="btn sc" data-ifile="1">Choisir une photo</button><button type="button" class="btn sc" data-ifx="1">Retirer</button></div><input type="file" id="i-file" accept="image/*" hidden></div>
@@ -1930,8 +2129,13 @@ async function saveInv(){
   if (newLine) toast(`${eur2(total)} ajoutés aux dépenses de la Compta.`);
 }
 $('imodal').addEventListener('submit', e => { e.preventDefault(); saveInv(); });
-$('imodal').addEventListener('input', e => { if (e.target.id === 'i-price' || e.target.id === 'i-qty') icInfo(); });
+$('imodal').addEventListener('input', e => { IV.dirty = true; if (e.target.id === 'i-price' || e.target.id === 'i-qty') icInfo(); if (e.target.tagName === 'TEXTAREA' && e.target.closest('.big')) iauto(e.target); });
+const vEnter = d => { const f = d.closest('.vf'); if (!f) return; f.classList.add('ed'); const i = f.querySelector('input,select,textarea'); if (i){ i.focus(); if (i.tagName === 'TEXTAREA') iauto(i); } };
+$('imodal').addEventListener('keydown', e => { const d = e.target.closest && e.target.closest('[data-vedit]'); if (d && e.target === d && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); vEnter(d); } });
+$('imodal').addEventListener('focusout', e => { const f = e.target.closest && e.target.closest('.vf.ed'); if (f && IV.view) setTimeout(() => { if (!f.contains(document.activeElement)) vfLeave(f); }, 0); });
 $('imodal').addEventListener('change', e => {
+  IV.dirty = true;
+  if (e.target.tagName === 'SELECT' && IV.view){ const f = e.target.closest('.vf'); if (f) vfLeave(f); }
   if (e.target.id === 'i-status') return icInfo();
   if (e.target.id !== 'i-file') return;
   const f = e.target.files[0]; if (!f) return;
@@ -1940,9 +2144,10 @@ $('imodal').addEventListener('change', e => {
   IV.file = f; IV.drop = false; IV.prev = URL.createObjectURL(f); $('i-err').textContent = ''; $('i-prev').innerHTML = iprevHtml(null);
 });
 $('imodal').addEventListener('click', async e => {
+  const ve = e.target.closest('[data-vedit]'); if (ve) return vEnter(ve);
   if (e.target.closest('[data-ifile]')) return $('i-file').click();
   if (e.target.closest('[data-ifx]')){ if (IV.prev) URL.revokeObjectURL(IV.prev); IV.file = null; IV.prev = ''; IV.drop = true; $('i-file').value = ''; $('i-prev').innerHTML = BOX; return; }
-  if (e.target.id === 'imodal' || e.target.closest('[data-icancel]')) return closeInv();
+  if (e.target.id === 'imodal' || e.target.closest('[data-icancel]')) return tryCloseInv();
   if (e.target.closest('[data-idel]')){
     if (!await sure()) return;
     const g = S.inventory.find(x => x.id === IV.id) || {}, {error} = await db.from('inventory').delete().eq('id', IV.id);
@@ -1953,16 +2158,23 @@ $('imodal').addEventListener('click', async e => {
   }
 });
 $('app').addEventListener('click', e => {
+  if (ifo && !e.target.closest('.fwrap')){ ifo = false; const pp = document.querySelector('.fpop'); if (pp) pp.classList.remove('on'); }
   if (e.target.closest('[data-inew]')) return openInv(null);
+  if (e.target.closest('[data-ifo]')){ ifo = !ifo; const pp = document.querySelector('.fpop'); if (pp) pp.classList.toggle('on', ifo); e.target.closest('[data-ifo]').setAttribute('aria-expanded', ifo); return; }
+  const ft = e.target.closest('[data-ift]'); if (ft){ it = (it === ft.dataset.ift) ? '' : ft.dataset.ift; return invDraw(true); }
+  const fs = e.target.closest('[data-ifst]'); if (fs){ ifs = (ifs === fs.dataset.ifst) ? '' : fs.dataset.ifst; if (ifs) iw = false; return invDraw(true); }
+  if (e.target.closest('[data-ireset]')){ it = ''; ifs = ''; iw = false; return invDraw(true); }
+  const fc = e.target.closest('[data-iclr]'); if (fc){ if (fc.dataset.iclr === 'type') it = ''; else ifs = ''; return invDraw(true); }
+  if (e.target.closest('[data-iw]')){ if (ifs === 'wishlist'){ ifs = ''; iw = false; } else iw = !iw; if (iw) ifs = ''; return invDraw(true); }
+  const vw = e.target.closest('[data-iview]'); if (vw){ IVW = vw.dataset.iview; try { localStorage.setItem('astrolab-iview', IVW); } catch (x) {} return invDraw(true); }
   const cl = e.target.closest('[data-icols]');
   if (cl){ try { localStorage.setItem(imob() ? 'astrolab-icols-m' : 'astrolab-icols-d', cl.dataset.icols); } catch (x) {} return invDraw(true); }
-  const t = e.target.closest('[data-itype]'); if (t){ it = t.dataset.itype; return invDraw(true); }
-  const d = e.target.closest('[data-iedit]'); if (d) openInv(S.inventory.find(x => x.id === d.dataset.iedit));
+  const d = e.target.closest('[data-iedit]'); if (d && Date.now() - DRJ > 350) openInv(S.inventory.find(x => x.id === d.dataset.iedit));
 });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ifo){ ifo = false; const pp = document.querySelector('.fpop'); if (pp) pp.classList.remove('on'); } });
 let imw = imob(); addEventListener('resize', () => { const m = imob(); if (m !== imw){ imw = m; invDraw(true); } });
 $('app').addEventListener('keydown', e => { const d = e.target.dataset && e.target.dataset.iedit; if (d && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openInv(S.inventory.find(x => x.id === d)); } });
-$('app').addEventListener('input', e => { if (e.target.dataset.iq !== undefined){ iq = e.target.value; $('igrid').innerHTML = invCards(); } });
-$('app').addEventListener('change', e => { if (e.target.dataset.ifs !== undefined){ ifs = e.target.value; invDraw(true); } });
+$('app').addEventListener('input', e => { if (e.target.dataset.iq !== undefined){ iq = e.target.value; $('ibody').innerHTML = invBodyHtml(); } });
 
 /* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
 function tdTarget(){
