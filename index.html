@@ -686,8 +686,15 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .big .bx:hover{background:var(--ac);color:#0f0b19}.big .bx svg{width:20px;height:20px}
 .big .bg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:30px;flex:1;align-items:start}
 .big .bl,.big .br{display:flex;flex-direction:column;gap:16px;min-width:0}
-.big .iprev{aspect-ratio:4/3;max-height:none;width:100%}
-.big textarea{min-height:140px;overflow:hidden;resize:none;font-size:15px;line-height:1.5}
+.big .iprev{aspect-ratio:1/1;max-height:min(56vh,520px);width:100%}
+.big .iprev.clk{cursor:pointer;border:1.5px dashed transparent;transition:border-color .15s,background .15s}.big .iprev.clk:hover,.big .iprev.clk:focus-visible{border-color:var(--ac);outline:none}
+.iup{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--m);font-size:15px;font-weight:600}.iup svg{width:34px;height:34px}
+.big .iprev.clk:hover .iup{color:var(--h)}
+.big .vl:empty{display:none}
+.big .i4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.big .bg{align-items:start}
+.big textarea{min-height:110px}
+.big textarea{overflow:hidden;resize:none;font-size:15px;line-height:1.5}
 .big select,.big input{font-size:15px;min-height:40px}.big .nm input{font-size:22px}.vf .vd{font-size:15px}
 .vf .vl{font-size:12px;color:var(--m);margin-bottom:4px}
 .vf .vd{display:block;border-radius:10px;padding:7px 10px;margin:0 -10px;cursor:text;color:var(--t);overflow-wrap:anywhere;min-height:34px}
@@ -1881,6 +1888,7 @@ $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined
 /* ---- Inventaire scéno ---- */
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
 const IST = {wishlist:'Wishlist', a_acheter:'À acheter', commande:'Commandé', receptionne:'Réceptionné', en_stock:'En stock'};
+const UPL = ic('<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>');
 const BOX = ic('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
 const imob = () => matchMedia('(max-width:600px)').matches;
 const icn = () => { const m = imob(), lo = m ? 2 : 6, hi = m ? 3 : 8; let v = NaN; try { v = parseInt(localStorage.getItem(m ? 'astrolab-icols-m' : 'astrolab-icols-d')); } catch (e) {} return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
@@ -2026,7 +2034,7 @@ async function invShrink(f, max = 1280, q = 0.82){
   return max < 1280 ? null : (f.size <= 8 * 1048576 ? f : null);
 }
 function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false, dirty:false}; }
-const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : BOX; };
+const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : IV.big ? `<div class="iup">${UPL}<span>Importer</span></div>` : BOX; };
 function icInfo(){
   const el = $('i-cinfo'); if (!el) return;
   const v = IV.id ? S.inventory.find(x => x.id === IV.id) : null, st = $('i-status').value, linked = v && ilive(v);
@@ -2049,24 +2057,23 @@ const vcur = () => ({name:$('i-name').value.trim(), kind:$('i-kind').value, stat
 const iauto = t => { t.style.height = 'auto'; t.style.height = Math.max(140, t.scrollHeight + 2) + 'px'; };
 function vfField(k, label, inp, cls){
   const o = IV.cur || {};
-  return `<div class="vf ${cls || ''} ${IV.view ? '' : 'ed'}" data-vf="${k}"><div class="vl">${label}</div><div class="vd ${k === 'desc' || k === 'specs' ? 'md2' : ''}" role="button" tabindex="0" data-vedit="${k}" aria-label="Modifier : ${label}">${VF[k](o)}</div><div class="vi">${inp}</div></div>`;
+  return `<div class="vf ${cls || ''} ${IV.view ? '' : 'ed'}" data-vf="${k}"><div class="vl">${label}</div><div class="vd ${k === 'desc' || k === 'specs' ? 'md2' : ''}" role="button" tabindex="0" data-vedit="${k}" aria-label="Modifier : ${label || 'ce champ'}">${VF[k](o)}</div><div class="vi">${inp}</div></div>`;
 }
 function vfLeave(f){
   if (!f || !f.classList.contains('ed') || !IV.view) return;
   const k = f.dataset.vf; f.querySelector('.vd').innerHTML = VF[k](vcur() ? Object.assign(vcur(), {}) : {}); f.classList.remove('ed');
 }
 function openInvBig(v){
-  IV = {id:v ? v.id : null, file:null, prev:'', drop:false, view:!!v, dirty:false, cur:v || {kind:'deco', status:'en_stock', qty:1}};
+  IV = {big:true, id:v ? v.id : null, file:null, prev:'', drop:false, view:!!v, dirty:false, cur:v || {kind:'deco', status:'en_stock', qty:1}};
   const o = IV.cur, V = x => esc(o[x] == null ? '' : o[x]), by = whoGet() || NAMES[0], opt = (val, cur, l) => `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(l)}</option>`;
   $('imodal').innerHTML = `<form class="md big" id="if" novalidate>
-    <div class="bh">${vfField('name', v ? 'Nom' : 'Nouvel objet · nom', `<input id="i-name" value="${V('name')}" maxlength="120" autocomplete="off">`, 'nm')}<button type="button" class="bx" data-icancel="1" aria-label="Fermer">${IC.close}</button></div>
+    <div class="bh">${vfField('name', '', `<input id="i-name" value="${V('name')}" maxlength="120" autocomplete="off" placeholder="Nom de l’objet">`, 'nm')}<button type="button" class="bx" data-icancel="1" aria-label="Fermer">${IC.close}</button></div>
     <div class="bg"><div class="bl">
-      <div class="f">Photo<div class="iprev" id="i-prev">${iprevHtml(v)}</div><div class="mrow2"><button type="button" class="btn sc" data-ifile="1">Choisir une photo</button><button type="button" class="btn sc" data-ifx="1">Retirer</button></div><input type="file" id="i-file" accept="image/*" hidden></div>
-      <div class="mrow2">${vfField('kind', 'Type', `<select id="i-kind">${Object.entries(ITYPE).map(([k, l]) => opt(k, o.kind, l)).join('')}</select>`)}${vfField('status', 'Statut', `<select id="i-status">${Object.entries(IST).map(([k, l]) => opt(k, o.status, l)).join('')}</select>`)}</div>
-      <div class="mrow2">${vfField('qty', 'Quantité', `<input id="i-qty" type="number" inputmode="numeric" min="0" step="1" value="${V('qty')}">`)}${vfField('price', 'Prix unitaire (€)', `<input id="i-price" type="number" inputmode="decimal" min="0" step="any" value="${V('price')}">`)}</div>
+      <div class="iprev clk" id="i-prev" data-ifile="1" role="button" tabindex="0" aria-label="Importer ou remplacer la photo">${iprevHtml(v)}</div><input type="file" id="i-file" accept="image/*" hidden></div>
+    <div class="br"><div class="i4">${vfField('kind', 'Type', `<select id="i-kind">${Object.entries(ITYPE).map(([k, l]) => opt(k, o.kind, l)).join('')}</select>`)}${vfField('status', 'Statut', `<select id="i-status">${Object.entries(IST).map(([k, l]) => opt(k, o.status, l)).join('')}</select>`)}${vfField('qty', 'Quantité', `<input id="i-qty" type="number" inputmode="numeric" min="0" step="1" value="${V('qty')}">`)}${vfField('price', 'Prix unitaire (€)', `<input id="i-price" type="number" inputmode="decimal" min="0" step="any" value="${V('price')}">`)}</div>
       <label class="f" id="i-byw" hidden>Payé par<select id="i-by">${NAMES.map(n => opt(n, by, n)).join('')}</select></label>
-      <p class="icinfo" id="i-cinfo" hidden></p></div>
-    <div class="br">${vfField('desc', 'Description', `<textarea id="i-desc" maxlength="1500" placeholder="À quoi ça sert, où c’est rangé…">${V('description')}</textarea>`)}${vfField('specs', 'Specs', `<textarea id="i-specs" maxlength="1500" placeholder="Dimensions, perçage, couleur, puissance…\n- une puce par ligne\n*gras* avec des astérisques">${V('specs')}</textarea>`)}</div></div>
+      <p class="icinfo" id="i-cinfo" hidden></p>
+      ${vfField('desc', 'Description', `<textarea id="i-desc" maxlength="1500" placeholder="À quoi ça sert, où c’est rangé…">${V('description')}</textarea>`)}${vfField('specs', 'Specs', `<textarea id="i-specs" maxlength="1500" placeholder="Dimensions, perçage, couleur, puissance…\n- une puce par ligne\n*gras* avec des astérisques">${V('specs')}</textarea>`)}</div></div>
     <p id="i-err" class="mu" role="alert"></p>
     <div class="ma">${v ? `<button type="button" class="btn sc ib" data-idel="1" aria-label="Supprimer l’objet">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-icancel="1">${v ? 'Fermer' : 'Annuler'}</button><button class="btn">${v ? 'Enregistrer' : 'Confirmer'}</button></div></form>`;
   $('imodal').classList.add('on'); icInfo();
@@ -2146,6 +2153,7 @@ $('imodal').addEventListener('change', e => {
   if (IV.prev) URL.revokeObjectURL(IV.prev);
   IV.file = f; IV.drop = false; IV.prev = URL.createObjectURL(f); $('i-err').textContent = ''; $('i-prev').innerHTML = iprevHtml(null);
 });
+$('imodal').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.iprev.clk')){ e.preventDefault(); $('i-file').click(); } });
 $('imodal').addEventListener('click', async e => {
   const ve = e.target.closest('[data-vedit]'); if (ve) return vEnter(ve);
   if (e.target.closest('[data-ifile]')) return $('i-file').click();
