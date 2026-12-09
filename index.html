@@ -544,16 +544,26 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .nsp{flex:1;min-height:0}
 
 /* ---- Programmation ---- */
-.rptab{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.rptab{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 4px;font-size:14px}
 .rptab th{text-align:left;font-size:12px;font-weight:600;color:var(--m);padding:0 10px 4px}
-.rptab td{background:var(--l);padding:10px;vertical-align:top;overflow-wrap:anywhere}
+.rptab td{background:var(--l);padding:6px 10px;line-height:1.35;vertical-align:top;overflow-wrap:anywhere}
+.rptab td>*{margin:0}.rptab td ul{margin:2px 0 0}
 .rptab td:first-child{border-radius:10px 0 0 10px}.rptab td:last-child{border-radius:0 10px 10px 0}
 .rptab tr[data-aedit]{cursor:pointer}@media(hover:hover){.rptab tr[data-aedit]:hover td{background:color-mix(in srgb,var(--pc) 16%,var(--l))}}
 .rptab .r-n{font-weight:600;color:var(--h);width:18%}.rptab .r-p{width:16%}.rptab .r-d{width:44%}
 .rk{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--pc) 24%,transparent);color:var(--h);white-space:nowrap}
 .rk.int{background:var(--c);border:1px solid var(--bd)}
 .r-d ul{margin:0;padding-left:18px}
-@media(max-width:700px){.rptab,.rptab tbody{display:block}.rptab thead{display:none}.rptab tr{display:block;background:var(--l);border-radius:12px;padding:10px;margin-bottom:8px}.rptab td{display:inline-block;background:none;padding:0 8px 2px 0;border-radius:0!important;width:auto!important}.rptab td.r-d{display:block;padding-top:6px}.rptab td.r-d:empty{display:none}}
+@media(max-width:700px){.rptab,.rptab tbody{display:block}.rptab thead{display:none}.rptab tr{display:block;background:var(--l);border-radius:10px;padding:7px 10px;margin-bottom:6px}.rptab td{display:inline-block;background:none;padding:0 8px 2px 0;border-radius:0!important;width:auto!important}.rptab td.r-d{display:block;padding-top:6px}.rptab td.r-d:empty{display:none}}
+.rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rc{background:var(--l);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;cursor:pointer;min-width:0;border:1px solid transparent;transition:border-color .15s,background .15s}
+.rc:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
+@media(hover:hover){.rc:hover{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 12%,var(--l))}}
+.rcn{min-width:0;width:100%}.rcn b{display:block;color:var(--h);font-size:15px;line-height:1.25;overflow-wrap:anywhere}.rcn span{display:block;font-size:13px;color:var(--m);overflow-wrap:anywhere}
+.rcd{font-size:12.5px;line-height:1.35;color:var(--m);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;overflow-wrap:anywhere}
+.rcd ul{margin:0;padding-left:16px}.rcd>*{margin:0}
+@media(max-width:900px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rc{padding:9px 10px}}
 .pgw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
 .pgs{background:var(--l);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;transition:outline-color .15s;outline:2px solid transparent}
 .pgs.over{outline-color:var(--pc)}
@@ -615,7 +625,10 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 #pmodal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
 #pmodal.on{display:flex;animation:fade .22s ease both}#pmodal.on>*{animation:pop .32s var(--ease) both}
 .pcard.wide{grid-column:1/-1}
-@media(min-width:768px){.grid2.scn #pnx{grid-column:1;grid-row:1}.grid2.scn #pdc{grid-column:1;grid-row:2}.grid2.scn #pdm{grid-column:2;grid-row:1/3}}
+.pcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.grid2:has(>.pcol){align-items:start}
+.grid2:not(.scn)>.pcol{display:contents}
+@media(min-width:768px){.grid2.scn{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 .pmh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .pmh h2{margin:0;flex:1}
 .pcard .pmh{position:relative;min-height:36px;margin-bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -1847,7 +1860,7 @@ const pcl = id => OPEN.has(id) ? ' settled' : ' coll';
 const pbody = h => `<div class="pxb"><div class="pxi">${h}</div></div>`;
 let LASTTAB = '';
 const CHEV = '<span class="pchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'programmation' ? `<div class="card pcard${pcl('prep')}" id="prep"></div><div class="card pcard${pcl('pprog')}" id="pprog"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="pcol"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div></div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'programmation' ? `<div class="card pcard${pcl('prep')}" id="prep"></div><div class="card pcard${pcl('pprog')}" id="pprog"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1978,8 +1991,9 @@ const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => 
   .sort((a, b) => String(a.last_name || a.first_name).localeCompare(String(b.last_name || b.first_name), 'fr') || String(a.first_name || '').localeCompare(String(b.first_name || ''), 'fr')); };
 function repRows(){
   const L = rList();
-  return L.length ? `<table class="rptab"><thead><tr><th>Nom</th><th>Prénom</th><th>Type</th><th>Description</th></tr></thead><tbody>${L.map(a => `<tr data-aedit="${a.id}" tabindex="0">
-    <td class="r-n" data-l="Nom">${esc(a.last_name || '—')}</td><td class="r-p" data-l="Prénom">${esc(a.first_name || '—')}</td><td data-l="Type"><span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span></td><td class="r-d" data-l="Description">${md2(a.description || '')}</td></tr>`).join('')}</tbody></table>`
+  return L.length ? `<div class="rgrid">${L.map(a => `<div class="rc" data-aedit="${a.id}" tabindex="0" role="button">
+    <div class="rcn"><b>${esc(a.last_name || a.first_name)}</b>${a.last_name && a.first_name ? `<span>${esc(a.first_name)}</span>` : ''}</div>
+    <span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span>${a.description ? `<div class="rcd">${md2(a.description)}</div>` : ''}</div>`).join('')}</div>`
     : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
 }
 function repHtml(){
@@ -2501,7 +2515,7 @@ const pinBoard = u => { try { const x = new URL(u); if (/(^|\.)pinterest\.[a-z.]
 function pmoodHtml(){
   const u = pinUrl(), b = pinBoard(u);
   return `<div class="pmh"><h2>Moodboard</h2>${CHEV}${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir sur Pinterest</a>` : ''}<button type="button" class="btn sc ib" data-pinedit="1" aria-label="Modifier le tableau Pinterest">${IC.edit}</button></div>`
-    + pbody(b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="${innerWidth >= 768 ? 560 : 340}" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
+    + pbody(b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="${innerWidth >= 768 ? 420 : 320}" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
       : u ? `<p class="pmn">Pour afficher l’aperçu ici, remplace ce lien court par l’adresse complète du tableau (de la forme pinterest.com/…/nom-du-tableau/) avec le crayon.</p>`
       : `<p class="mu">Aucun tableau Pinterest pour l’instant. Ajoute le lien avec le crayon.</p>`);
 }
