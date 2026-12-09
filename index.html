@@ -57,8 +57,8 @@ main.rt{max-width:none;margin:0;height:100dvh;display:flex;flex-direction:column
 #add{position:fixed;left:16px;bottom:16px;z-index:19;box-shadow:0 4px 16px var(--sh)}
 @media(max-width:767px){.tk{height:22px;padding:0 6px;font-size:10px;border-radius:7px}.pn{font-size:11px;padding:8px 4px 8px 12px}#add{width:56px;height:56px;border-radius:50%;padding:0;font-size:28px}#add .l{display:none}}
 @media(min-width:768px){#add{left:84px;bottom:20px}}
-#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#confirm.on,#who.on{display:flex}
+#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#imodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#confirm.on,#who.on{display:flex}
 #confirm{z-index:60}
 #who{z-index:70}
 .lk{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;text-decoration:underline;padding:4px;min-height:32px}
@@ -368,8 +368,8 @@ main.enter .chips .chip{animation:dotin .3s var(--ease) both}
 .tk:hover:not(.dragging){transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 16px var(--sh);z-index:3}
 input[type=checkbox]{transition:transform .15s var(--ease)}input[type=checkbox]:active{transform:scale(.85)}
 /* fenêtres et menus */
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
-#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
+#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#imodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
 .pop:not([hidden]){animation:pop .22s var(--ease) both}
 input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #a78bfa44}
@@ -592,8 +592,34 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .mca{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
 .mca .btn{min-height:34px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .mca .mx{margin-left:auto;width:34px;padding:0;justify-content:center}
-#mmodal textarea{min-height:80px;resize:vertical}
+#mmodal textarea,#imodal textarea{min-height:80px;resize:vertical}
 .mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.itb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.itb input[type=search]{flex:1;min-width:160px;max-width:260px;min-height:38px;font-size:14px}
+.itb .mf{min-height:38px;width:auto;max-width:170px;font-size:13px}
+.itb .seg button{min-height:34px;font-size:13px;padding:0 12px}
+.isum{font-size:13px;color:var(--m);margin:-4px 0 14px}.isum b{color:var(--h)}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ic{background:var(--l);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.ic:hover,.ic:focus-visible{border-color:var(--ac);outline:none}
+.iph{aspect-ratio:4/3;background:var(--in);display:grid;place-items:center;color:var(--m);overflow:hidden}
+.iph img{width:100%;height:100%;object-fit:cover;display:block}.iph svg{width:34px;height:34px;opacity:.55}
+.ib2{padding:11px 12px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.ib2 .t1{display:flex;gap:8px;align-items:flex-start}.ib2 b{flex:1;font-size:15px;color:var(--h);overflow-wrap:anywhere}
+.iq{flex:none;font-size:13px;font-weight:700;color:var(--h)}
+.ib2 .t2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.itag{font-size:11px;color:var(--m);border:1px solid var(--bd);border-radius:99px;padding:1px 8px}
+.ist{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;color:#0f0b19;background:#4ade80}
+.ist.a_acheter{background:#fb923c}.ist.commande{background:#38bdf8}.ist.receptionne{background:#2dd4bf}
+.ipr{font-size:13px;color:var(--h)}.ipr small{color:var(--m)}
+.isp,.ids{margin:0;font-size:12.5px;color:var(--m);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.ids{color:var(--t)}
+.icp{font-size:11px;color:var(--m)}
+@media(max-width:600px){.igrid{grid-template-columns:repeat(2,1fr);gap:10px}.ib2{padding:9px 10px 11px}.ib2 b{font-size:14px}}
+.iprev{width:100%;aspect-ratio:16/9;max-height:170px;border-radius:10px;background:var(--in);display:grid;place-items:center;overflow:hidden;color:var(--m)}
+.iprev img{width:100%;height:100%;object-fit:contain}
+.icinfo{font-size:12.5px;color:var(--m);margin:0;background:var(--l);border-radius:10px;padding:8px 10px}.icinfo b{color:var(--h)}
+
 
 </style>
 <script>
@@ -629,6 +655,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="gmodal" role="dialog" aria-modal="true" aria-label="Festivalier"></div>
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
 <div id="mmodal" role="dialog" aria-modal="true" aria-label="Prestataire merch"></div>
+<div id="imodal" role="dialog" aria-modal="true" aria-label="Objet d’inventaire"></div>
 <div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
 <aside id="sidep" aria-label="Aperçu du document"></aside>
 <div id="vmodal" role="dialog" aria-modal="true" aria-label="Lecteur PDF"></div>
@@ -698,14 +725,15 @@ CFG.meeting_comments = {order:'created_at', def:{}, cols:[]};
 CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle ligne', v_min:0, v_avg:0, v_high:0}, cols:[
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
 CFG.merch = {order:'created_at', def:{}, cols:[]};
-const S = {merch:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+CFG.inventory = {order:'created_at', def:{}, cols:[]};
+const S = {inventory:[], merch:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -731,6 +759,7 @@ async function enter(){
       if (p.table === 'meeting_comments'){ if (typeof drawComments === 'function') drawComments(); return; }
       if (p.table === 'tasks' && tab === 'retro') return drawPlan();
       if (p.table === 'settings'){ pmoodDraw(); return; }
+      if (p.table === 'inventory'){ if (typeof invDraw === 'function') invDraw(false); return; }
       if (p.table === 'merch'){ if (typeof merchDraw === 'function') merchDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
@@ -921,6 +950,7 @@ function render(){
   if (tab === 'retro') drawPlan();
   if (typeof pmoodDraw === 'function') pmoodDraw();
   if (typeof merchDraw === 'function') merchDraw();
+  if (typeof invDraw === 'function') invDraw(true);
   animEnter();
   if (typeof RM !== 'undefined' && RM) drawComments();
 }
@@ -1405,7 +1435,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); closeInv(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1640,7 +1670,7 @@ function pdocs(k){
     : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`) + `<button type="button" class="veye" data-vsee="${d.id}" aria-label="Aperçu de ${esc(d.title)}" title="Aperçu">${EYE}</button></div>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>${k === 'prestas' ? '<div class="card pcard" id="pmerch"></div>' : ''}`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>${k === 'prestas' ? '<div class="card pcard" id="pmerch"></div>' : ''}${k === 'scenographie' ? '<div class="card pcard" id="pinv"></div>' : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1754,6 +1784,164 @@ $('app').addEventListener('click', e => {
   if (n) openMerch(null); else if (d) openMerch(S.merch.find(x => x.id === d.dataset.medit));
 });
 $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined){ mf = e.target.value; merchDraw(); } });
+
+
+/* ---- Inventaire scéno ---- */
+const ITYPE = {deco:'Déco', outil:'Outils', matiere:'Matières premières'};
+const IST = {en_stock:'En stock', a_acheter:'À acheter', commande:'Commandé', receptionne:'Réceptionné'};
+const BOX = ic('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
+let iq = '', it = '', ifs = '', IV = {id:null, file:null, prev:'', drop:false};
+const INVU = {}, INVP = new Set();
+const itot = i => Math.round((+i.price || 0) * (+i.qty || 1) * 100) / 100;
+const ilive = i => i.budget_line_id && S.budget_lines.some(b => b.id === i.budget_line_id);
+function invSign(){
+  const need = [...new Set(S.inventory.map(i => i.image_path).filter(p => p && !INVP.has(p) && !(INVU[p] && INVU[p].t > Date.now())))];
+  if (!need.length) return; need.forEach(p => INVP.add(p));
+  db.storage.from('inventaire').createSignedUrls(need, 7200).then(({data}) => {
+    (data || []).forEach(x => { if (x.signedUrl) INVU[x.path] = {u:x.signedUrl, t:Date.now() + 6600000}; });
+    need.forEach(p => INVP.delete(p)); invDraw(false);
+  }).catch(() => need.forEach(p => INVP.delete(p)));
+}
+const iimg = p => p && INVU[p] && INVU[p].t > Date.now() ? INVU[p].u : '';
+function ifiltered(){
+  const q = iq.trim().toLowerCase();
+  return S.inventory.filter(i => (!it || i.kind === it) && (!ifs || i.status === ifs) && (!q || [i.name, i.description, i.specs].some(x => String(x || '').toLowerCase().includes(q))))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name), 'fr'));
+}
+function icard(i){
+  const u = iimg(i.image_path), pr = +i.price > 0;
+  return `<div class="ic" role="button" tabindex="0" data-iedit="${i.id}" aria-label="Modifier ${esc(i.name)}"><div class="iph">${u ? `<img src="${esc(u)}" alt="" decoding="async">` : BOX}</div><div class="ib2">
+    <div class="t1"><b>${esc(i.name)}</b><span class="iq">× ${+i.qty || 0}</span></div>
+    <div class="t2"><span class="ist ${i.status}">${IST[i.status] || ''}</span><span class="itag">${ITYPE[i.kind] || ''}</span></div>
+    ${pr ? `<div class="ipr">${eur2(i.price)} <small>/ unité${+i.qty > 1 ? ` · total ${eur2(itot(i))}` : ''}</small></div>` : ''}
+    ${i.specs ? `<p class="isp">${esc(i.specs)}</p>` : ''}${i.description ? `<p class="ids">${esc(i.description)}</p>` : ''}
+    ${ilive(i) ? '<span class="icp">✓ Dans la Compta</span>' : ''}</div></div>`;
+}
+function invCards(){
+  const L = ifiltered(); invSign();
+  return L.length ? L.map(icard).join('') : `<p class="mu" style="grid-column:1/-1">${S.inventory.length ? 'Aucun objet pour ce filtre.' : 'Aucun objet pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
+}
+function invSum(){
+  const n = st => S.inventory.filter(i => i.status === st).length, buy = S.inventory.filter(i => i.status === 'a_acheter').reduce((a, i) => a + itot(i), 0);
+  return S.inventory.length ? `<b>${S.inventory.length}</b> références · ${n('en_stock')} en stock · ${n('a_acheter')} à acheter${buy > 0 ? ` (≈ <b>${eur2(buy)}</b>)` : ''} · ${n('commande')} commandé${n('commande') > 1 ? 's' : ''}` : '';
+}
+function invHtml(){
+  return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn sc" data-inew="1">+ Ajouter</button></div>
+  <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
+  <div class="seg" role="group" aria-label="Type">${[['', 'Tout'], ...Object.entries(ITYPE)].map(([k, l]) => `<button type="button" class="${it === k ? 'on' : ''}" data-itype="${k}">${l}</button>`).join('')}</div>
+  <select class="mf" data-ifs="1" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>${Object.entries(IST).map(([k, l]) => `<option value="${k}" ${ifs === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+  <p class="isum" id="isum">${invSum()}</p><div class="igrid" id="igrid">${invCards()}</div>`;
+}
+function invDraw(full){
+  const c = $('pinv'); if (!c) return;
+  if (full || !$('igrid')) c.innerHTML = invHtml(); else { $('igrid').innerHTML = invCards(); $('isum').innerHTML = invSum(); }
+}
+async function invShrink(f){
+  try {
+    const b = await createImageBitmap(f, {imageOrientation:'from-image'}), k = Math.min(1, 1280 / Math.max(b.width, b.height));
+    const c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0, c.width, c.height);
+    const bl = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82)); if (bl) return bl;
+  } catch (e) {}
+  return f.size <= 8 * 1048576 ? f : null;
+}
+function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false}; }
+const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : BOX; };
+function icInfo(){
+  const el = $('i-cinfo'); if (!el) return;
+  const v = IV.id ? S.inventory.find(x => x.id === IV.id) : null, st = $('i-status').value, linked = v && ilive(v);
+  const by = $('i-byw'); if (by) by.hidden = !(st === 'commande' && !linked);
+  const t = Math.round((parseFloat(String($('i-price').value).replace(',', '.')) || 0) * (parseInt($('i-qty').value) || 0) * 100) / 100;
+  el.hidden = !(linked || st === 'commande');
+  el.innerHTML = linked ? '✓ Cette ligne est dans la <b>Compta</b>. Si tu changes le prix ou la quantité, la dépense est mise à jour.' : (t > 0 ? `En validant, <b>${eur2(t)}</b> sont ajoutés aux dépenses de la Compta (statut « à rembourser »).` : 'Ajoute un prix : la ligne « Commandé » part dans les dépenses de la Compta.');
+}
+function openInv(v){
+  IV = {id:v ? v.id : null, file:null, prev:'', drop:false}; const o = v || {kind:'deco', status:'en_stock', qty:1}, V = x => esc(o[x] == null ? '' : o[x]);
+  const by = whoGet() || NAMES[0], opt = (val, cur, l) => `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(l)}</option>`;
+  $('imodal').innerHTML = `<form class="md" id="if" novalidate>
+    <div class="f">Photo (optionnel)<div class="iprev" id="i-prev">${iprevHtml(v)}</div><div class="mrow2"><button type="button" class="btn sc" data-ifile="1">Choisir une photo</button><button type="button" class="btn sc" data-ifx="1">Retirer</button></div><input type="file" id="i-file" accept="image/*" hidden></div>
+    <label class="f">Nom<input id="i-name" value="${V('name')}" maxlength="120" autocomplete="off"></label>
+    <div class="mrow2"><label class="f">Type<select id="i-kind">${Object.entries(ITYPE).map(([k, l]) => opt(k, o.kind, l)).join('')}</select></label>
+    <label class="f">Statut<select id="i-status">${Object.entries(IST).map(([k, l]) => opt(k, o.status, l)).join('')}</select></label></div>
+    <div class="mrow2"><label class="f">Quantité<input id="i-qty" type="number" inputmode="numeric" min="0" step="1" value="${V('qty')}"></label>
+    <label class="f">Prix unitaire (€)<input id="i-price" type="number" inputmode="decimal" min="0" step="any" value="${V('price')}"></label></div>
+    <label class="f" id="i-byw" hidden>Payé par<select id="i-by">${NAMES.map(n => opt(n, by, n)).join('')}</select></label>
+    <p class="icinfo" id="i-cinfo" hidden></p>
+    <label class="f">Description<textarea id="i-desc" maxlength="600" placeholder="À quoi ça sert, où c’est rangé…">${V('description')}</textarea></label>
+    <label class="f">Specs<textarea id="i-specs" maxlength="600" placeholder="Dimensions, perçage, couleur, puissance…">${V('specs')}</textarea></label>
+    <p id="i-err" class="mu" role="alert"></p>
+    <div class="ma">${v ? `<button type="button" class="btn sc ib" data-idel="1" aria-label="Supprimer l’objet">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-icancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('imodal').classList.add('on'); icInfo(); if (!mob()) $('i-name').focus();
+}
+async function saveInv(){
+  const err = m => { $('i-err').textContent = m; const b = document.querySelector('#if button:not([type])'); if (b) b.disabled = false; };
+  const name = $('i-name').value.trim(); if (!name) return err('Ajoute un nom.');
+  const qty = Math.max(0, parseInt($('i-qty').value) || 0), pv = parseFloat(String($('i-price').value).replace(',', '.')), price = isNaN(pv) ? null : Math.max(0, pv), st = $('i-status').value;
+  const old = IV.id ? S.inventory.find(x => x.id === IV.id) : null, linked = old && ilive(old);
+  if (st === 'commande' && !linked && !(price > 0)) return err('Ajoute un prix : un objet « Commandé » part dans les dépenses de la Compta.');
+  const sb = document.querySelector('#if button:not([type])'); if (sb) sb.disabled = true;
+  const row = {name, kind:$('i-kind').value, status:st, qty, price, description:$('i-desc').value.trim() || null, specs:$('i-specs').value.trim() || null};
+  let newPath = null; const oldPath = old && old.image_path, keep = oldPath && !IV.drop && !IV.file;
+  if (IV.file){
+    $('i-err').textContent = 'Envoi de la photo…';
+    const bl = await invShrink(IV.file); if (!bl) return err('Photo illisible ou trop lourde.');
+    newPath = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
+    const up = await db.storage.from('inventaire').upload(newPath, bl, {contentType:bl.type || 'image/jpeg'});
+    if (up.error) return err('Photo non envoyée : ' + up.error.message);
+    row.image_path = newPath;
+  } else if (!keep) row.image_path = null;
+  const lbl2 = `Inventaire · ${name}${qty > 1 ? ' ×' + qty : ''}`, total = Math.round((price || 0) * qty * 100) / 100;
+  let newLine = null;
+  if (st === 'commande' && !linked && total > 0){
+    const r = await db.from('budget_lines').insert({label:lbl2, pole:'scenographie', kind:'depense', actual:total, paid_by:$('i-by').value, status:'a_rembourser', spent_date:today()}).select().single();
+    if (r.error){ if (newPath) db.storage.from('inventaire').remove([newPath]); return err('Compta non mise à jour : ' + r.error.message); }
+    newLine = r.data; row.budget_line_id = newLine.id;
+  }
+  const q = IV.id ? db.from('inventory').update(row).eq('id', IV.id).select().single() : db.from('inventory').insert(row).select().single();
+  const {data, error} = await q;
+  if (error){ if (newPath) db.storage.from('inventaire').remove([newPath]); if (newLine) db.from('budget_lines').delete().eq('id', newLine.id); return err('Non enregistré : ' + error.message); }
+  if (oldPath && !keep) db.storage.from('inventaire').remove([oldPath]);
+  if (newLine) S.budget_lines = [...S.budget_lines, newLine];
+  else if (linked && (old.name !== name || +old.qty !== qty || (+old.price || 0) !== (price || 0)) && total > 0){
+    const r = await db.from('budget_lines').update({label:lbl2, actual:total}).eq('id', old.budget_line_id).select().single();
+    if (r.data) S.budget_lines = S.budget_lines.map(b => b.id === r.data.id ? r.data : b);
+  }
+  logAct(IV.id ? 'a modifié' : 'a ajouté', 'inventory', name);
+  S.inventory = IV.id ? S.inventory.map(x => x.id === IV.id ? data : x) : [...S.inventory, data];
+  closeInv(); invDraw(false); if (typeof cUpdate === 'function') cUpdate();
+  if (newLine) toast(`${eur2(total)} ajoutés aux dépenses de la Compta.`);
+}
+$('imodal').addEventListener('submit', e => { e.preventDefault(); saveInv(); });
+$('imodal').addEventListener('input', e => { if (e.target.id === 'i-price' || e.target.id === 'i-qty') icInfo(); });
+$('imodal').addEventListener('change', e => {
+  if (e.target.id === 'i-status') return icInfo();
+  if (e.target.id !== 'i-file') return;
+  const f = e.target.files[0]; if (!f) return;
+  if (!/^image\//.test(f.type)){ e.target.value = ''; return $('i-err').textContent = 'Ce fichier n’est pas une image.'; }
+  if (IV.prev) URL.revokeObjectURL(IV.prev);
+  IV.file = f; IV.drop = false; IV.prev = URL.createObjectURL(f); $('i-err').textContent = ''; $('i-prev').innerHTML = iprevHtml(null);
+});
+$('imodal').addEventListener('click', async e => {
+  if (e.target.closest('[data-ifile]')) return $('i-file').click();
+  if (e.target.closest('[data-ifx]')){ if (IV.prev) URL.revokeObjectURL(IV.prev); IV.file = null; IV.prev = ''; IV.drop = true; $('i-file').value = ''; $('i-prev').innerHTML = BOX; return; }
+  if (e.target.id === 'imodal' || e.target.closest('[data-icancel]')) return closeInv();
+  if (e.target.closest('[data-idel]')){
+    if (!await sure()) return;
+    const g = S.inventory.find(x => x.id === IV.id) || {}, {error} = await db.from('inventory').delete().eq('id', IV.id);
+    if (error) return $('i-err').textContent = error.message;
+    if (g.image_path) db.storage.from('inventaire').remove([g.image_path]);
+    logAct('a supprimé', 'inventory', g.name); S.inventory = S.inventory.filter(x => x.id !== IV.id); closeInv(); invDraw(false);
+    if (ilive(g)) toast('L’objet est supprimé ; sa dépense reste dans la Compta.');
+  }
+});
+$('app').addEventListener('click', e => {
+  if (e.target.closest('[data-inew]')) return openInv(null);
+  const t = e.target.closest('[data-itype]'); if (t){ it = t.dataset.itype; return invDraw(true); }
+  const d = e.target.closest('[data-iedit]'); if (d) openInv(S.inventory.find(x => x.id === d.dataset.iedit));
+});
+$('app').addEventListener('keydown', e => { const d = e.target.dataset && e.target.dataset.iedit; if (d && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openInv(S.inventory.find(x => x.id === d)); } });
+$('app').addEventListener('input', e => { if (e.target.dataset.iq !== undefined){ iq = e.target.value; $('igrid').innerHTML = invCards(); } });
+$('app').addEventListener('change', e => { if (e.target.dataset.ifs !== undefined){ ifs = e.target.value; invDraw(true); } });
 
 /* ---- Bouton « Aujourd’hui » du rétroplanning ---- */
 function tdTarget(){
@@ -1936,7 +2124,7 @@ addEventListener('resize', () => { if (!sideOk() && $('sidep').classList.contain
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
-const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch'};
+const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch', inventory:'Inventaire'};
 function whoGet(){ try { return localStorage.getItem('astrolab-who'); } catch (e) { return null; } }
 async function loadAct(){
   const {data} = await db.from('activity').select('*').order('created_at', {ascending:false}).limit(300);
