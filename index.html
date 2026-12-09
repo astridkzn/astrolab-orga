@@ -570,7 +570,14 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .pcard.wide{grid-column:1/-1}
 @media(min-width:768px){.grid2.scn #pnx{grid-column:1;grid-row:1}.grid2.scn #pdc{grid-column:1;grid-row:2}.grid2.scn #pdm{grid-column:2;grid-row:1/3}}
 .pmh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pmh h2{margin:0;flex:1}
+.pmh h2{margin:0;flex:1}.pchev{display:none}
+@media(max-width:767px){
+  .pcard>.pmh{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pcard.coll>*:not(.pmh){display:none!important}
+  .pcard.coll>.pmh{margin-bottom:0}
+  .pcard.coll .pmh>:not(h2):not(.pchev){display:none!important}
+  .pcard.coll .pchev{display:inline-flex;align-items:center;color:var(--m)}
+}
 .pmh .btn{min-height:36px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .pmh a.btn{text-decoration:none}
 #pmb{min-height:120px;display:flex;justify-content:center}
@@ -688,7 +695,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .big .bl,.big .br{display:flex;flex-direction:column;gap:16px;min-width:0}
 .big .iprev{aspect-ratio:1/1;max-height:min(56vh,520px);width:100%}
 .big .iprev.clk{cursor:pointer;border:1.5px dashed transparent;transition:border-color .15s,background .15s}.big .iprev.clk:hover,.big .iprev.clk:focus-visible{border-color:var(--ac);outline:none}
-.iup{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--m);font-size:15px;font-weight:600}.iup svg{width:34px;height:34px}
+.iprev.clk{cursor:pointer}.iup{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--m);font-size:15px;font-weight:600}.iup svg{width:34px;height:34px}
 .big .iprev.clk:hover .iup{color:var(--h)}
 .big .vl:empty{display:none}
 .big .i4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -1346,6 +1353,8 @@ $('rmodal').addEventListener('keydown', e => {
 });
 $('rmodal').addEventListener('paste', e => { if (e.target.closest && e.target.closest('#r-ed')){ e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); } });
 $('app').addEventListener('click', e => {
+  const ph = mob() && e.target.closest('.pcard.coll > .pmh, .pcard > .pmh');
+  if (ph && !e.target.closest('a,button,select,input,textarea')){ const cd = ph.parentElement; if (cd.id){ const on = !cd.classList.contains('coll'); cd.classList.toggle('coll', on); on ? COLL.add(cd.id) : COLL.delete(cd.id); try { localStorage.setItem('astrolab-coll', JSON.stringify([...COLL])); } catch (_) {} } return; }
   if (e.target.closest('[data-newcr]')){ openCR(null); return; }
   const dl = e.target.closest('[data-mdel]'); if (dl){ e.stopPropagation(); return askDelCR(dl.dataset.mdel); }
   const r = e.target.closest('[data-mopen]'); if (r) openCR(S.meetings.find(x => x.id === r.dataset.mopen));
@@ -1762,7 +1771,10 @@ function pdocs(k){
     : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`) + `<button type="button" class="veye" data-vsee="${d.id}" aria-label="Aperçu de ${esc(d.title)}" title="Aperçu">${EYE}</button></div>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? '<div class="card pcard" id="pdm"></div>' : ''}</div>${k === 'prestas' ? '<div class="card pcard" id="pmerch"></div>' : ''}${k === 'scenographie' ? '<div class="card pcard" id="pinv"></div>' : ''}`;
+const COLL = new Set((() => { try { return JSON.parse(localStorage.getItem('astrolab-coll') || '[]'); } catch (_) { return []; } })());
+const pcl = id => COLL.has(id) ? ' coll' : '';
+const CHEV = '<span class="pchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1799,7 +1811,7 @@ function merchHtml(){
   const lo = {u:low('unit_price'), q:low('quote_total')};
   const L = S.merch.filter(m => !mf || (m.status || 'a_contacter') === mf).sort((a, b) => MORD.indexOf(a.status || 'a_contacter') - MORD.indexOf(b.status || 'a_contacter') || String(a.name).localeCompare(String(b.name), 'fr'));
   const cnt = k => S.merch.filter(m => (m.status || 'a_contacter') === k).length;
-  return `<div class="pmh"><h2>Merch</h2>${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn" data-mnew="1">+ Ajouter</button></div>`
+  return `<div class="pmh"><h2>Merch</h2>${CHEV}${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn" data-mnew="1">+ Ajouter</button></div>`
     + (L.length ? `<div class="mgrid">${L.map(m => mcard(m, lo)).join('')}</div>` : `<p class="mu">${S.merch.length ? 'Aucun prestataire avec ce statut.' : 'Aucun prestataire merch pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`);
 }
 function merchDraw(){ const c = $('pmerch'); if (c) c.innerHTML = merchHtml(); }
@@ -1954,7 +1966,7 @@ function invSum(){
 function invHtml(){
   const nf = (it ? 1 : 0) + (ifs ? 1 : 0), fch = (k, v, l, on) => `<button type="button" class="fch ${on ? 'on' : ''}" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
   const wOn = iw || ifs === 'wishlist';
-  return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
+  return `<div class="pmh"><h2>Inventaire</h2>${CHEV}<button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
   <div class="fwrap"><button type="button" class="btn sc fbtn2" data-ifo="1" aria-expanded="${ifo}">${FUNNEL}Filtrer${nf ? ` <span class="fcnt">${nf}</span>` : ''}</button>
     <div class="fpop ${ifo ? 'on' : ''}"><div class="fs"><b>Type</b><div class="fo">${fch('ift', '', 'Tous', !it)}${Object.entries(ITYPE).map(([k, l]) => fch('ift', k, l, it === k)).join('')}</div></div>
@@ -1969,8 +1981,11 @@ function invHtml(){
 function invDraw(full){
   const c = $('pinv'); if (!c || (typeof DRG !== 'undefined' && DRG && DRG.on)) return;
   const sx = c.querySelector('.itr'), x = sx ? sx.scrollLeft : 0;
+  if (full === 'keep'){ c.style.minHeight = Math.max(parseFloat(c.style.minHeight) || 0, c.offsetHeight) + 'px'; } else c.style.minHeight = '';
+  const anc = c.querySelector('.itb') || c.querySelector('.pmh'), top0 = anc ? anc.getBoundingClientRect().top : 0, sy = window.scrollY;
   if (full || !$('ibody')) c.innerHTML = invHtml(); else { $('ibody').innerHTML = invBodyHtml(); $('isum').innerHTML = invSum(); }
   const n = c.querySelector('.itr'); if (n) n.scrollLeft = x;
+  const an2 = c.querySelector('.itb') || c.querySelector('.pmh'); if (an2){ const d = an2.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) window.scrollBy(0, d); else if (window.scrollY !== sy) window.scrollTo(window.scrollX, sy); }
 }
 async function invMove(i, st){
   if (!i || i.status === st) return;
@@ -2034,7 +2049,7 @@ async function invShrink(f, max = 1280, q = 0.82){
   return max < 1280 ? null : (f.size <= 8 * 1048576 ? f : null);
 }
 function closeInv(){ const m = $('imodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; if (IV.prev) URL.revokeObjectURL(IV.prev); IV = {id:null, file:null, prev:'', drop:false, dirty:false}; }
-const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : IV.big ? `<div class="iup">${UPL}<span>Importer</span></div>` : BOX; };
+const iprevHtml = v => { const u = IV.prev || (!IV.drop && v && iimg(v.image_path)); return u ? `<img src="${esc(u)}" alt="">` : `<div class="iup">${UPL}<span>Importer</span></div>`; };
 function icInfo(){
   const el = $('i-cinfo'); if (!el) return;
   const v = IV.id ? S.inventory.find(x => x.id === IV.id) : null, st = $('i-status').value, linked = v && ilive(v);
@@ -2084,7 +2099,7 @@ function openInv(v){
   IV = {id:v ? v.id : null, file:null, prev:'', drop:false, dirty:false}; const o = v || {kind:'deco', status:'en_stock', qty:1}, V = x => esc(o[x] == null ? '' : o[x]);
   const by = whoGet() || NAMES[0], opt = (val, cur, l) => `<option value="${esc(val)}" ${cur === val ? 'selected' : ''}>${esc(l)}</option>`;
   $('imodal').innerHTML = `<form class="md" id="if" novalidate>
-    <div class="f">Photo (optionnel)<div class="iprev" id="i-prev">${iprevHtml(v)}</div><div class="mrow2"><button type="button" class="btn sc" data-ifile="1">Choisir une photo</button><button type="button" class="btn sc" data-ifx="1">Retirer</button></div><input type="file" id="i-file" accept="image/*" hidden></div>
+    <div class="f"><div class="iprev clk" id="i-prev" data-ifile="1" role="button" tabindex="0" aria-label="Importer ou remplacer la photo">${iprevHtml(v)}</div><input type="file" id="i-file" accept="image/*" hidden></div>
     <label class="f">Nom<input id="i-name" value="${V('name')}" maxlength="120" autocomplete="off"></label>
     <div class="mrow2"><label class="f">Type<select id="i-kind">${Object.entries(ITYPE).map(([k, l]) => opt(k, o.kind, l)).join('')}</select></label>
     <label class="f">Statut<select id="i-status">${Object.entries(IST).map(([k, l]) => opt(k, o.status, l)).join('')}</select></label></div>
@@ -2108,7 +2123,6 @@ async function saveInv(){
   const row = {name, kind:$('i-kind').value, status:st, qty, price, description:$('i-desc').value.trim() || null, specs:$('i-specs').value.trim() || null};
   let newPath = null; const oldPath = old && old.image_path, keep = oldPath && !IV.drop && !IV.file;
   if (IV.file){
-    $('i-err').textContent = 'Envoi de la photo…';
     const bl = await invShrink(IV.file); if (!bl) return err('Photo illisible ou trop lourde.');
     newPath = (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)) + '.jpg';
     const up = await db.storage.from('inventaire').upload(newPath, bl, {contentType:bl.type || 'image/jpeg'});
@@ -2172,14 +2186,14 @@ $('app').addEventListener('click', e => {
   if (ifo && !e.target.closest('.fwrap')){ ifo = false; const pp = document.querySelector('.fpop'); if (pp) pp.classList.remove('on'); }
   if (e.target.closest('[data-inew]')) return openInv(null);
   if (e.target.closest('[data-ifo]')){ ifo = !ifo; const pp = document.querySelector('.fpop'); if (pp) pp.classList.toggle('on', ifo); e.target.closest('[data-ifo]').setAttribute('aria-expanded', ifo); return; }
-  const ft = e.target.closest('[data-ift]'); if (ft){ it = (it === ft.dataset.ift) ? '' : ft.dataset.ift; return invDraw(true); }
-  const fs = e.target.closest('[data-ifst]'); if (fs){ ifs = (ifs === fs.dataset.ifst) ? '' : fs.dataset.ifst; if (ifs) iw = false; return invDraw(true); }
-  if (e.target.closest('[data-ireset]')){ it = ''; ifs = ''; iw = false; return invDraw(true); }
-  const fc = e.target.closest('[data-iclr]'); if (fc){ if (fc.dataset.iclr === 'type') it = ''; else ifs = ''; return invDraw(true); }
-  if (e.target.closest('[data-iw]')){ if (ifs === 'wishlist'){ ifs = ''; iw = false; } else iw = !iw; if (iw) ifs = ''; return invDraw(true); }
-  const vw = e.target.closest('[data-iview]'); if (vw){ IVW = vw.dataset.iview; try { localStorage.setItem('astrolab-iview', IVW); } catch (x) {} return invDraw(true); }
+  const ft = e.target.closest('[data-ift]'); if (ft){ it = (it === ft.dataset.ift) ? '' : ft.dataset.ift; return invDraw('keep'); }
+  const fs = e.target.closest('[data-ifst]'); if (fs){ ifs = (ifs === fs.dataset.ifst) ? '' : fs.dataset.ifst; if (ifs) iw = false; return invDraw('keep'); }
+  if (e.target.closest('[data-ireset]')){ it = ''; ifs = ''; iw = false; return invDraw('keep'); }
+  const fc = e.target.closest('[data-iclr]'); if (fc){ if (fc.dataset.iclr === 'type') it = ''; else ifs = ''; return invDraw('keep'); }
+  if (e.target.closest('[data-iw]')){ if (ifs === 'wishlist'){ ifs = ''; iw = false; } else iw = !iw; if (iw) ifs = ''; return invDraw('keep'); }
+  const vw = e.target.closest('[data-iview]'); if (vw){ IVW = vw.dataset.iview; try { localStorage.setItem('astrolab-iview', IVW); } catch (x) {} return invDraw('keep'); }
   const cl = e.target.closest('[data-icols]');
-  if (cl){ try { localStorage.setItem(imob() ? 'astrolab-icols-m' : 'astrolab-icols-d', cl.dataset.icols); } catch (x) {} return invDraw(true); }
+  if (cl){ try { localStorage.setItem(imob() ? 'astrolab-icols-m' : 'astrolab-icols-d', cl.dataset.icols); } catch (x) {} return invDraw('keep'); }
   const d = e.target.closest('[data-iedit]'); if (d && Date.now() - DRJ > 350) openInv(S.inventory.find(x => x.id === d.dataset.iedit));
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ifo){ ifo = false; const pp = document.querySelector('.fpop'); if (pp) pp.classList.remove('on'); } });
@@ -2229,7 +2243,7 @@ const pinUrl = () => { const r = S.settings.find(x => x.key === PIN_KEY); return
 const pinBoard = u => { try { const x = new URL(u); if (/(^|\.)pinterest\.[a-z.]+$/i.test(x.hostname) && x.pathname.split('/').filter(Boolean).length >= 2) return 'https://www.pinterest.com' + x.pathname.replace(/\/?$/, '/'); } catch (e) {} return ''; };
 function pmoodHtml(){
   const u = pinUrl(), b = pinBoard(u);
-  return `<div class="pmh"><h2>Moodboard</h2>${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir sur Pinterest</a>` : ''}<button type="button" class="btn sc ib" data-pinedit="1" aria-label="Modifier le tableau Pinterest">${IC.edit}</button></div>`
+  return `<div class="pmh"><h2>Moodboard</h2>${CHEV}${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir sur Pinterest</a>` : ''}<button type="button" class="btn sc ib" data-pinedit="1" aria-label="Modifier le tableau Pinterest">${IC.edit}</button></div>`
     + (b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="${innerWidth >= 768 ? 560 : 340}" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
       : u ? `<p class="pmn">Pour afficher l’aperçu ici, remplace ce lien court par l’adresse complète du tableau (de la forme pinterest.com/…/nom-du-tableau/) avec le crayon.</p>`
       : `<p class="mu">Aucun tableau Pinterest pour l’instant. Ajoute le lien avec le crayon.</p>`);
