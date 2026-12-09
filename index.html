@@ -570,14 +570,21 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .pcard.wide{grid-column:1/-1}
 @media(min-width:768px){.grid2.scn #pnx{grid-column:1;grid-row:1}.grid2.scn #pdc{grid-column:1;grid-row:2}.grid2.scn #pdm{grid-column:2;grid-row:1/3}}
 .pmh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.pmh h2{margin:0;flex:1}.pchev{display:none}
-@media(max-width:767px){
-  .pcard>.pmh{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .pcard.coll>*:not(.pmh){display:none!important}
-  .pcard.coll>.pmh{margin-bottom:0}
-  .pcard.coll .pmh>:not(h2):not(.pchev){display:none!important}
-  .pcard.coll .pchev{display:inline-flex;align-items:center;color:var(--m)}
-}
+.pmh h2{margin:0;flex:1}
+.pcard .pmh{position:relative;min-height:36px;margin-bottom:0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.pcard .pmh>*{transition:opacity .25s var(--ease)}
+.pcard .pmh h2{transition:color .2s}.pcard .pmh:hover h2{color:var(--h)}
+.pchev{position:absolute;right:2px;top:50%;margin-top:-10px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--m);opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.pcard.coll .pchev{opacity:1;transform:none}
+.pcard.coll .pmh>:not(h2):not(.pchev){opacity:0;pointer-events:none}
+.pxb{display:grid;grid-template-rows:1fr;transition:grid-template-rows .42s var(--ease)}
+.pxi{min-height:0;overflow:hidden;padding-top:8px;transition:opacity .35s var(--ease),transform .42s var(--ease)}
+.pcard.settled .pxi{overflow:visible}
+.pcard.coll .pxb{grid-template-rows:0fr}
+.pcard.coll .pxi{opacity:0;transform:translateY(-8px);padding-top:0;overflow:hidden}
+.grid2>.pcard{align-self:start}
+@media(prefers-reduced-motion:reduce){.pxb,.pxi,.pchev,.pcard .pmh>*{transition:none}}
+
 .pmh .btn{min-height:36px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .pmh a.btn{text-decoration:none}
 #pmb{min-height:120px;display:flex;justify-content:center}
@@ -1037,6 +1044,7 @@ const IC = {
   filter: ic('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>')
 };
 function render(){
+  if (tab !== LASTTAB){ OPEN.clear(); LASTTAB = tab; }
   document.body.classList.add('in'); document.body.dataset.tab = tab;
   const pk = poleOf(); if (pk){ document.body.dataset.pole = pk; document.body.style.setProperty('--pc', POLES[pk][1]); } else { delete document.body.dataset.pole; document.body.style.removeProperty('--pc'); }
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
@@ -1353,8 +1361,8 @@ $('rmodal').addEventListener('keydown', e => {
 });
 $('rmodal').addEventListener('paste', e => { if (e.target.closest && e.target.closest('#r-ed')){ e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); } });
 $('app').addEventListener('click', e => {
-  const ph = mob() && e.target.closest('.pcard.coll > .pmh, .pcard > .pmh');
-  if (ph && !e.target.closest('a,button,select,input,textarea')){ const cd = ph.parentElement; if (cd.id){ const on = !cd.classList.contains('coll'); cd.classList.toggle('coll', on); on ? COLL.add(cd.id) : COLL.delete(cd.id); try { localStorage.setItem('astrolab-coll', JSON.stringify([...COLL])); } catch (_) {} } return; }
+  const ph = e.target.closest('.pcard > .pmh');
+  if (ph && !e.target.closest('a,button,select,input,textarea')){ const cd = ph.parentElement; if (cd.id){ const on = !cd.classList.contains('coll'); cd.classList.toggle('coll', on); clearTimeout(cd._t); if (on){ cd.classList.remove('settled'); OPEN.delete(cd.id); } else { OPEN.add(cd.id); cd._t = setTimeout(() => cd.classList.add('settled'), 440); } } return; }
   if (e.target.closest('[data-newcr]')){ openCR(null); return; }
   const dl = e.target.closest('[data-mdel]'); if (dl){ e.stopPropagation(); return askDelCR(dl.dataset.mdel); }
   const r = e.target.closest('[data-mopen]'); if (r) openCR(S.meetings.find(x => x.id === r.dataset.mopen));
@@ -1763,18 +1771,20 @@ $('app').addEventListener('change', e => { const k = e.target.dataset.dfp; if (k
 /* ---- Onglets de pôle ---- */
 const pNext = k => S.tasks.filter(x => !x.done && x.end_date && x.end_date >= today() && (x.poles || []).includes(k)).sort((a, b) => a.end_date > b.end_date ? 1 : -1).slice(0, 5);
 const pDocs = k => S.docs.filter(d => (d.poles || []).includes(k) || !(d.poles || []).some(p => p !== 'global' && POLES[p])).sort((a, b) => String(a.title).localeCompare(String(b.title), 'fr'));
-const pnext = k => `<h2>Prochaines échéances</h2>` + nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle');
+const pnext = k => `<div class="pmh"><h2>Prochaines échéances</h2>${CHEV}</div>` + pbody(nlist(pNext(k), true).replace('pour ce filtre', 'pour ce pôle'));
 function pdocs(k){
   const L = pDocs(k);
-  return `<h2>Documentation</h2>` + (L.length ? L.map(d => `<div class="dlw">` + (d.file_path
+  return `<div class="pmh"><h2>Documentation</h2>${CHEV}</div>` + pbody(L.length ? L.map(d => `<div class="dlw">` + (d.file_path
     ? `<a class="dl pdl" href="#" data-vdoc="${d.id}"><span>${esc(d.title)}</span></a>`
     : `<a class="dl pdl" href="${/^https?:\/\//i.test(d.url || '') ? esc(d.url) : '#'}" target="_blank" rel="noopener noreferrer"><span>${esc(d.title)}</span></a>`) + `<button type="button" class="veye" data-vsee="${d.id}" aria-label="Aperçu de ${esc(d.title)}" title="Aperçu">${EYE}</button></div>`).join('')
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
-const COLL = new Set((() => { try { return JSON.parse(localStorage.getItem('astrolab-coll') || '[]'); } catch (_) { return []; } })());
-const pcl = id => COLL.has(id) ? ' coll' : '';
+const OPEN = new Set();
+const pcl = id => OPEN.has(id) ? ' settled' : ' coll';
+const pbody = h => `<div class="pxb"><div class="pxi">${h}</div></div>`;
+let LASTTAB = '';
 const CHEV = '<span class="pchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard" id="pnx">${pnext(k)}</div><div class="card pcard" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1812,7 +1822,7 @@ function merchHtml(){
   const L = S.merch.filter(m => !mf || (m.status || 'a_contacter') === mf).sort((a, b) => MORD.indexOf(a.status || 'a_contacter') - MORD.indexOf(b.status || 'a_contacter') || String(a.name).localeCompare(String(b.name), 'fr'));
   const cnt = k => S.merch.filter(m => (m.status || 'a_contacter') === k).length;
   return `<div class="pmh"><h2>Merch</h2>${CHEV}${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn" data-mnew="1">+ Ajouter</button></div>`
-    + (L.length ? `<div class="mgrid">${L.map(m => mcard(m, lo)).join('')}</div>` : `<p class="mu">${S.merch.length ? 'Aucun prestataire avec ce statut.' : 'Aucun prestataire merch pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`);
+    + pbody(L.length ? `<div class="mgrid">${L.map(m => mcard(m, lo)).join('')}</div>` : `<p class="mu">${S.merch.length ? 'Aucun prestataire avec ce statut.' : 'Aucun prestataire merch pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`);
 }
 function merchDraw(){ const c = $('pmerch'); if (c) c.innerHTML = merchHtml(); }
 const mfileBtn = v => {
@@ -1966,7 +1976,7 @@ function invSum(){
 function invHtml(){
   const nf = (it ? 1 : 0) + (ifs ? 1 : 0), fch = (k, v, l, on) => `<button type="button" class="fch ${on ? 'on' : ''}" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
   const wOn = iw || ifs === 'wishlist';
-  return `<div class="pmh"><h2>Inventaire</h2>${CHEV}<button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
+  return `<div class="pmh"><h2>Inventaire</h2>${CHEV}<button type="button" class="btn" data-inew="1">+ Ajouter</button></div><div class="pxb"><div class="pxi">
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
   <div class="fwrap"><button type="button" class="btn sc fbtn2" data-ifo="1" aria-expanded="${ifo}">${FUNNEL}Filtrer${nf ? ` <span class="fcnt">${nf}</span>` : ''}</button>
     <div class="fpop ${ifo ? 'on' : ''}"><div class="fs"><b>Type</b><div class="fo">${fch('ift', '', 'Tous', !it)}${Object.entries(ITYPE).map(([k, l]) => fch('ift', k, l, it === k)).join('')}</div></div>
@@ -1976,7 +1986,7 @@ function invHtml(){
   <div class="itbr">${IVW === 'grid' ? `<div class="seg" role="group" aria-label="Nombre de colonnes">${(imob() ? [2, 3] : [6, 7, 8]).map(n => `<button type="button" class="${icn() === n ? 'on' : ''}" data-icols="${n}" aria-label="${n} colonnes">${n}</button>`).join('')}</div>` : ''}
     <div class="seg" role="group" aria-label="Type de vue">${Object.keys(VLAB).map(k => `<button type="button" class="${IVW === k ? 'on' : ''}" data-iview="${k}" aria-label="Vue ${VLAB[k]}" title="${VLAB[k]}">${VICON[k]}<span class="vt">${VLAB[k]}</span></button>`).join('')}</div>
     </div></div>
-  <p class="isum" id="isum">${invSum()}</p><div id="ibody">${invBodyHtml()}</div>`;
+  <p class="isum" id="isum">${invSum()}</p><div id="ibody">${invBodyHtml()}</div></div></div>`;
 }
 function invDraw(full){
   const c = $('pinv'); if (!c || (typeof DRG !== 'undefined' && DRG && DRG.on)) return;
@@ -2244,7 +2254,7 @@ const pinBoard = u => { try { const x = new URL(u); if (/(^|\.)pinterest\.[a-z.]
 function pmoodHtml(){
   const u = pinUrl(), b = pinBoard(u);
   return `<div class="pmh"><h2>Moodboard</h2>${CHEV}${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ouvrir sur Pinterest</a>` : ''}<button type="button" class="btn sc ib" data-pinedit="1" aria-label="Modifier le tableau Pinterest">${IC.edit}</button></div>`
-    + (b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="${innerWidth >= 768 ? 560 : 340}" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
+    + pbody(b ? `<div id="pmb"><a data-pin-do="embedBoard" data-pin-board-width="${Math.max(236, Math.min(900, Math.floor((($('pdm') && $('pdm').clientWidth) || 640) - 8)))}" data-pin-scale-height="${innerWidth >= 768 ? 560 : 340}" data-pin-scale-width="90" href="${esc(b)}">Voir le tableau sur Pinterest</a></div>`
       : u ? `<p class="pmn">Pour afficher l’aperçu ici, remplace ce lien court par l’adresse complète du tableau (de la forme pinterest.com/…/nom-du-tableau/) avec le crayon.</p>`
       : `<p class="mu">Aucun tableau Pinterest pour l’instant. Ajoute le lien avec le crayon.</p>`);
 }
