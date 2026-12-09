@@ -58,8 +58,8 @@ main.rt{max-width:none;margin:0;height:100dvh;display:flex;flex-direction:column
 #add{position:fixed;left:16px;bottom:16px;z-index:19;box-shadow:0 4px 16px var(--sh)}
 @media(max-width:767px){.tk{height:22px;padding:0 6px;font-size:10px;border-radius:7px}.pn{font-size:11px;padding:8px 4px 8px 12px}#add{width:56px;height:56px;border-radius:50%;padding:0;font-size:28px}#add .l{display:none}}
 @media(min-width:768px){#add{left:84px;bottom:20px}}
-#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#imodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#confirm.on,#who.on{display:flex}
+#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#imodal,#amodal,#pgmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#confirm.on,#who.on{display:flex}
 #confirm{z-index:60}
 #who{z-index:70}
 .lk{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;text-decoration:underline;padding:4px;min-height:32px}
@@ -369,8 +369,8 @@ main.enter .chips .chip{animation:dotin .3s var(--ease) both}
 .tk:hover:not(.dragging){transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 16px var(--sh);z-index:3}
 input[type=checkbox]{transition:transform .15s var(--ease)}input[type=checkbox]:active{transform:scale(.85)}
 /* fenêtres et menus */
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
-#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#imodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
+#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#imodal.on>*,#amodal.on>*,#pgmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
 .pop:not([hidden]){animation:pop .22s var(--ease) both}
 input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #a78bfa44}
@@ -542,6 +542,53 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 /* ---- v6 : onglets de pôle ---- */
 .nsep{height:1px;background:var(--l);margin:6px 8px;flex:none}
 .nsp{flex:1;min-height:0}
+
+/* ---- Programmation ---- */
+.rptab{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.rptab th{text-align:left;font-size:12px;font-weight:600;color:var(--m);padding:0 10px 4px}
+.rptab td{background:var(--l);padding:10px;vertical-align:top;overflow-wrap:anywhere}
+.rptab td:first-child{border-radius:10px 0 0 10px}.rptab td:last-child{border-radius:0 10px 10px 0}
+.rptab tr[data-aedit]{cursor:pointer}@media(hover:hover){.rptab tr[data-aedit]:hover td{background:color-mix(in srgb,var(--pc) 16%,var(--l))}}
+.rptab .r-n{font-weight:600;color:var(--h);width:18%}.rptab .r-p{width:16%}.rptab .r-d{width:44%}
+.rk{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--pc) 24%,transparent);color:var(--h);white-space:nowrap}
+.rk.int{background:var(--c);border:1px solid var(--bd)}
+.r-d ul{margin:0;padding-left:18px}
+@media(max-width:700px){.rptab,.rptab tbody{display:block}.rptab thead{display:none}.rptab tr{display:block;background:var(--l);border-radius:12px;padding:10px;margin-bottom:8px}.rptab td{display:inline-block;background:none;padding:0 8px 2px 0;border-radius:0!important;width:auto!important}.rptab td.r-d{display:block;padding-top:6px}.rptab td.r-d:empty{display:none}}
+.pgw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
+.pgs{background:var(--l);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;transition:outline-color .15s;outline:2px solid transparent}
+.pgs.over{outline-color:var(--pc)}
+.pgs .btn{width:100%;min-height:38px}
+.pgl{display:flex;flex-direction:column;gap:8px;max-height:min(66vh,640px);overflow-y:auto}
+.pgl .mu{font-size:13px;margin:0}
+.pgc{position:relative;border-radius:8px;background:color-mix(in srgb,var(--pc) 30%,var(--c));border-left:4px solid var(--pc);padding:5px 8px;font-size:13px;line-height:1.25;cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pgc b{display:block;color:var(--h);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.pgc span{display:block;font-size:11px;color:var(--m)}
+.pgd .pgc{position:absolute}
+.pgc.side{position:static;padding:8px 10px}
+.pgc.side b{white-space:normal}
+.pgc.sm b{white-space:nowrap}.pgc.sm span{display:none}
+.pgc.pglk{cursor:pointer;border-left-style:double}
+.pgc.dragging{opacity:.3}
+.pgc.ghost{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;opacity:.95;box-shadow:0 12px 28px var(--sh);cursor:grabbing}
+.pgk{position:absolute;top:2px;right:2px;width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.45;padding:0;transition:opacity .15s,background .15s}
+.pgk svg{width:14px;height:14px}
+.pgc:hover .pgk,.pgk.on,.pgk:focus-visible{opacity:1}.pgk.on{color:var(--h);background:color-mix(in srgb,var(--pc) 45%,transparent)}
+.pgc b{padding-right:20px}
+@media(hover:none){.pgk{opacity:1}}
+.pgp{max-height:min(72vh,720px);overflow-y:auto;border-radius:12px;background:var(--l);position:relative}
+.pgg{min-width:300px}
+.pgh,.pgb{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr))}
+.pgh{position:sticky;top:0;z-index:4;background:var(--l);border-bottom:1px solid var(--ln)}
+.pgh div{padding:8px 6px;text-align:center;font-weight:600;color:var(--h);font-size:13px;border-left:1px solid var(--ln)}
+.pgx{position:relative;height:calc(24 * 44px)}
+.pgx i{position:absolute;right:6px;font-style:normal;font-size:11px;color:var(--m);transform:translateY(-6px)}
+.pgx i:first-child{transform:none;top:2px!important}
+.pgd{position:relative;height:calc(24 * 44px);border-left:1px solid var(--ln);background-image:repeating-linear-gradient(to bottom,var(--ln) 0 1px,transparent 1px 44px)}
+.pgpv{position:absolute;left:2px;right:2px;border:2px dashed var(--pc);border-radius:8px;background:color-mix(in srgb,var(--pc) 14%,transparent);pointer-events:none;font-size:11px;color:var(--h);padding:2px 6px;z-index:2}
+@media(hover:none){.rptab tr[data-aedit]:hover td{background:var(--l)}}
+@media(max-width:600px){#prep .itb{flex-wrap:wrap}#prep .itb input[type=search]{flex:1 1 100%;width:100%;max-width:none}#prep .itbr{width:100%;margin-left:0}#prep .itbr .seg{width:100%!important;display:flex}#prep .itbr .seg button{flex:1;justify-content:center}.pgk{width:20px;height:20px}.pgc b{padding-right:14px}}
+@media(max-width:700px){.pgw{grid-template-columns:1fr}.pgl{flex-direction:row;flex-wrap:wrap;max-height:150px}.pgc.side{flex:1 1 140px}}
+@media(prefers-reduced-motion:reduce){.pgs,.pgk{transition:none}}
 .k.kp svg{color:var(--pc)}
 :root[data-theme=light] .k.kp svg{color:color-mix(in srgb,var(--pc) 72%,#000)}
 .k.kp:hover{background:color-mix(in srgb,var(--pc) 16%,var(--c))}
@@ -577,7 +624,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .pchev{position:absolute;right:2px;top:50%;margin-top:-10px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--m);opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
 .pcard.coll .pchev{opacity:1;transform:none}
 .pcard.coll .pmh>:not(h2):not(.pchev){opacity:0;pointer-events:none}
-.pxb{display:grid;grid-template-rows:1fr;transition:grid-template-rows .42s var(--ease)}
+.pxb{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transition:grid-template-rows .42s var(--ease)}
 .pxi{min-height:0;overflow:hidden;padding-top:8px;transition:opacity .35s var(--ease),transform .42s var(--ease)}
 .pcard.settled .pxi{overflow:visible}
 .pcard.coll .pxb{grid-template-rows:0fr}
@@ -607,7 +654,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .mca{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
 .mca .btn{min-height:34px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .mca .mx{margin-left:auto;width:34px;padding:0;justify-content:center}
-#mmodal textarea,#imodal textarea{min-height:80px;resize:vertical}
+#mmodal textarea,#imodal textarea,#amodal textarea,#pgmodal textarea{min-height:80px;resize:vertical}
 .mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .itb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .itb input[type=search]{flex:1;min-width:160px;max-width:260px;min-height:38px;font-size:14px}
@@ -761,6 +808,8 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="gmodal" role="dialog" aria-modal="true" aria-label="Festivalier"></div>
 <div id="dmodal" role="dialog" aria-modal="true" aria-label="Document"></div>
 <div id="mmodal" role="dialog" aria-modal="true" aria-label="Prestataire merch"></div>
+<div id="amodal" role="dialog" aria-modal="true" aria-label="Fiche du répertoire"></div>
+<div id="pgmodal" role="dialog" aria-modal="true" aria-label="Élément du programme"></div>
 <div id="imodal" role="dialog" aria-modal="true" aria-label="Objet d’inventaire"></div>
 <div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
 <aside id="sidep" aria-label="Aperçu du document"></aside>
@@ -832,14 +881,16 @@ CFG.budget_est = {order:'created_at', def:{pole:'catering', label:'Nouvelle lign
   ['label','Ligne','text'], ['v_min','Min.','num'], ['v_avg','Moy.','num'], ['v_high','High','num'], ['note','Note','text']]};
 CFG.merch = {order:'created_at', def:{}, cols:[]};
 CFG.inventory = {order:'created_at', def:{}, cols:[]};
-const S = {inventory:[], merch:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+CFG.repertoire = {order:'created_at', def:{}, cols:[]};
+CFG.programme = {order:'created_at', def:{}, cols:[]};
+const S = {inventory:[], merch:[], repertoire:[], programme:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory' || t === 'repertoire' || t === 'programme') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -867,6 +918,8 @@ async function enter(){
       if (p.table === 'settings'){ pmoodDraw(); return; }
       if (p.table === 'inventory'){ if (typeof invDraw === 'function') invDraw(false); return; }
       if (p.table === 'merch'){ if (typeof merchDraw === 'function') merchDraw(); return; }
+      if (p.table === 'repertoire'){ if (typeof repDraw === 'function') repDraw(false); return; }
+      if (p.table === 'programme'){ if (typeof progDraw === 'function') progDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
@@ -1065,6 +1118,8 @@ function render(){
   if (tab === 'retro') drawPlan();
   if (typeof pmoodDraw === 'function') pmoodDraw();
   if (typeof merchDraw === 'function') merchDraw();
+  if (typeof repDraw === 'function') repDraw(true);
+  if (typeof progDraw === 'function') progDraw();
   if (typeof invDraw === 'function') invDraw(true);
   animEnter();
   if (typeof RM !== 'undefined' && RM) drawComments();
@@ -1552,7 +1607,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); tryCloseInv(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); tryCloseInv(); closeArt(); closePg(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -1792,7 +1847,7 @@ const pcl = id => OPEN.has(id) ? ' settled' : ' coll';
 const pbody = h => `<div class="pxb"><div class="pxi">${h}</div></div>`;
 let LASTTAB = '';
 const CHEV = '<span class="pchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'programmation' ? `<div class="card pcard${pcl('prep')}" id="prep"></div><div class="card pcard${pcl('pprog')}" id="pprog"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1914,6 +1969,190 @@ $('app').addEventListener('click', e => {
 });
 $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined){ mf = e.target.value; merchDraw(); } });
 
+
+
+/* ---- Programmation : répertoire + programme ---- */
+let rtab = 'dj', rq = '';
+const RTAB = {dj:'DJ', int:'Intervenant.es'}, RONE = {dj:'DJ', int:'Intervenant.e'};
+const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.last_name, a.first_name, a.description].join(' ')).includes(q)))
+  .sort((a, b) => String(a.last_name || a.first_name).localeCompare(String(b.last_name || b.first_name), 'fr') || String(a.first_name || '').localeCompare(String(b.first_name || ''), 'fr')); };
+function repRows(){
+  const L = rList();
+  return L.length ? `<table class="rptab"><thead><tr><th>Nom</th><th>Prénom</th><th>Type</th><th>Description</th></tr></thead><tbody>${L.map(a => `<tr data-aedit="${a.id}" tabindex="0">
+    <td class="r-n" data-l="Nom">${esc(a.last_name || '—')}</td><td class="r-p" data-l="Prénom">${esc(a.first_name || '—')}</td><td data-l="Type"><span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span></td><td class="r-d" data-l="Description">${md2(a.description || '')}</td></tr>`).join('')}</tbody></table>`
+    : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
+}
+function repHtml(){
+  const cnt = k => S.repertoire.filter(a => (a.kind || 'dj') === k).length;
+  return `<div class="pmh"><h2>Répertoire</h2>${CHEV}<button type="button" class="btn" data-anew="1">+ Ajouter</button></div>`
+    + pbody(`<div class="itb"><input type="search" data-rq="1" placeholder="Rechercher" value="${esc(rq)}" aria-label="Rechercher dans le répertoire" autocomplete="off">
+    <div class="itbr"><div class="seg" role="group" aria-label="Type">${Object.entries(RTAB).map(([k, l]) => `<button type="button" class="${rtab === k ? 'on' : ''}" data-rtab="${k}">${l} <span class="fcnt">${cnt(k)}</span></button>`).join('')}</div></div></div><div id="rbody">${repRows()}</div>`);
+}
+function repDraw(full){
+  const c = $('prep'); if (!c) return;
+  if (full || !$('rbody')) c.innerHTML = repHtml(); else { $('rbody').innerHTML = repRows(); c.querySelectorAll('[data-rtab]').forEach(b => { b.classList.toggle('on', b.dataset.rtab === rtab); b.querySelector('.fcnt').textContent = S.repertoire.filter(a => (a.kind || 'dj') === b.dataset.rtab).length; }); }
+}
+let AID = null;
+function closeArt(){ const m = $('amodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; AID = null; }
+function openArt(a){
+  AID = a ? a.id : null; const v = a || {kind:rtab}, V = x => esc(v[x] == null ? '' : v[x]);
+  $('amodal').innerHTML = `<form class="md" id="af" novalidate>
+    <div class="mrow2"><label class="f">Nom<input id="a-last" value="${V('last_name')}" maxlength="80" autocomplete="off"></label><label class="f">Prénom<input id="a-first" value="${V('first_name')}" maxlength="80" autocomplete="off"></label></div>
+    <label class="f">Type<select id="a-kind">${Object.entries(RONE).map(([k, l]) => `<option value="${k}" ${v.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f">Description<textarea id="a-desc" maxlength="1500" placeholder="Style, contact, cachet, rider, liens…">${V('description')}</textarea></label>
+    <p id="a-err" class="mu" role="alert"></p>
+    <div class="ma">${a ? `<button type="button" class="btn sc ib" data-adel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-acancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('amodal').classList.add('on'); if (!mob()) $(a ? 'a-desc' : 'a-last').focus();
+}
+async function saveArt(){
+  const last = $('a-last').value.trim(), first = $('a-first').value.trim(); if (!last && !first) return $('a-err').textContent = 'Ajoute au moins un nom ou un prénom.';
+  const row = {last_name:last || null, first_name:first || null, kind:$('a-kind').value, description:$('a-desc').value.trim() || null};
+  const btn = document.querySelector('#af button:not([type])'); if (btn) btn.disabled = true;
+  const {data, error} = await (AID ? db.from('repertoire').update(row).eq('id', AID).select().single() : db.from('repertoire').insert(row).select().single());
+  if (error){ if (btn) btn.disabled = false; return $('a-err').textContent = 'Non enregistré : ' + error.message; }
+  logAct(AID ? 'a modifié' : 'a ajouté', 'repertoire', [first, last].filter(Boolean).join(' '));
+  S.repertoire = AID ? S.repertoire.map(x => x.id === AID ? data : x) : [...S.repertoire, data];
+  rtab = data.kind || 'dj'; closeArt(); repDraw(true);
+}
+$('amodal').addEventListener('submit', e => { e.preventDefault(); saveArt(); });
+$('amodal').addEventListener('click', async e => {
+  if (e.target.id === 'amodal' || e.target.closest('[data-acancel]')) return closeArt();
+  if (e.target.closest('[data-adel]')){
+    if (!await sure()) return;
+    const {error} = await db.from('repertoire').delete().eq('id', AID); if (error) return $('a-err').textContent = error.message;
+    const g = S.repertoire.find(x => x.id === AID) || {}; logAct('a supprimé', 'repertoire', [g.first_name, g.last_name].filter(Boolean).join(' '));
+    S.repertoire = S.repertoire.filter(x => x.id !== AID); closeArt(); repDraw(true);
+  }
+});
+$('app').addEventListener('click', e => {
+  const n = e.target.closest('[data-anew]'), d = e.target.closest('[data-aedit]'), t = e.target.closest('[data-rtab]');
+  if (n) openArt(null); else if (d) openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); else if (t){ rtab = t.dataset.rtab; repDraw(false); }
+});
+$('app').addEventListener('keydown', e => { const d = e.target.closest && e.target.closest('[data-aedit]'); if (d && e.key === 'Enter') openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); });
+$('app').addEventListener('input', e => { if (e.target.dataset && e.target.dataset.rq !== undefined){ rq = e.target.value; repDraw(false); } });
+
+const DAYS = {ven:'Vendredi', sam:'Samedi', dim:'Dimanche'}, HH = 44;
+const pgT = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const pgD = d => d < 60 ? d + ' min' : Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + String(d % 60).padStart(2, '0') : '');
+const pgPl = x => x.day && DAYS[x.day] && x.start_min != null;
+function pgLayout(list){
+  const out = {}, a = [...list].sort((x, y) => x.start_min - y.start_min || y.duration - x.duration); let cl = [], cend = -1;
+  const flush = () => { const ends = []; cl.forEach(it => { let l = ends.findIndex(e => e <= it.start_min); if (l < 0){ l = ends.length; ends.push(0); } ends[l] = it.start_min + it.duration; out[it.id] = {lane:l}; }); cl.forEach(it => out[it.id].lanes = ends.length); cl = []; };
+  a.forEach(it => { if (it.start_min >= cend) flush(); cl.push(it); cend = Math.max(cend, it.start_min + it.duration); }); flush(); return out;
+}
+const PADL = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), PADO = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.4"/>');
+function pgCard(x, lay){
+  const h = Math.max(18, x.duration * HH / 60 - 2), sm = h < 40, e = x.start_min + x.duration;
+  return `<div class="pgc ${x.locked ? 'pglk' : ''} ${sm ? 'sm' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc(x.name)}${x.description ? ' — ' + esc(x.description) : ''}">
+    <button type="button" class="pgk ${x.locked ? 'on' : ''}" data-pgk="${x.id}" aria-pressed="${!!x.locked}" aria-label="${x.locked ? 'Déverrouiller' : 'Verrouiller la place'}" title="${x.locked ? 'Verrouillée : cliquer pour déverrouiller' : 'Verrouiller la place'}">${x.locked ? PADL : PADO}</button>
+    <b>${esc(x.name)}</b><span>${pgT(x.start_min)}–${pgT(Math.min(1440, e))}</span></div>`;
+}
+function progHtml(){
+  const un = S.programme.filter(x => !pgPl(x)), pl = S.programme.filter(pgPl);
+  const cols = Object.entries(DAYS).map(([k]) => { const L = pl.filter(x => x.day === k), lay = pgLayout(L); return `<div class="pgd" data-pgday="${k}">${L.map(x => pgCard(x, lay[x.id])).join('')}</div>`; }).join('');
+  return `<div class="pmh"><h2>Programme</h2>${CHEV}</div>` + pbody(`<div class="pgw"><aside class="pgs" id="pgs"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button>
+    <div class="pgl">${un.length ? un.map(x => `<div class="pgc side" data-pgedit="${x.id}" data-pgid="${x.id}" title="${x.description ? esc(x.description) : ''}"><b>${esc(x.name)}</b><span>${pgD(x.duration)}</span></div>`).join('') : '<p class="mu">Les cards à placer apparaissent ici. Glisse-les sur le planning.</p>'}</div></aside>
+    <div class="pgp" id="pgp"><div class="pgg"><div class="pgh"><span></span>${Object.values(DAYS).map(d => `<div>${d}</div>`).join('')}</div>
+    <div class="pgb"><div class="pgx">${Array.from({length:24}, (_, h) => `<i style="top:${h * HH}px">${String(h).padStart(2, '0')}h</i>`).join('')}</div>${cols}</div></div></div></div>`);
+}
+let pgFirst = true;
+function progDraw(){
+  const c = $('pprog'); if (!c || (PGD && PGD.on)) return;
+  const old = $('pgp'), st = old ? old.scrollTop : null;
+  c.innerHTML = progHtml(); const n = $('pgp'); if (n) n.scrollTop = st != null ? st : 12 * HH;
+}
+let PGID = null;
+function closePg(){ const m = $('pgmodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; PGID = null; }
+function openPg(x){
+  PGID = x ? x.id : null; const v = x || {duration:60}, V = k => esc(v[k] == null ? '' : v[k]), lk = x && x.locked;
+  $('pgmodal').innerHTML = `<form class="md" id="pgf" novalidate>
+    <label class="f">Nom<input id="g-name" value="${V('name')}" maxlength="120" autocomplete="off" placeholder="Live, DJ set, atelier…"></label>
+    <label class="f">Durée (minutes)<input id="g-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}"></label>
+    <div class="mrow2"><label class="f">Jour<select id="g-day" ${lk ? 'disabled' : ''}><option value="">Non placé</option>${Object.entries(DAYS).map(([k, l]) => `<option value="${k}" ${v.day === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f">Début<input id="g-start" type="time" step="900" value="${v.start_min != null ? pgT(v.start_min) : ''}" ${lk ? 'disabled' : ''}></label></div>
+    ${lk ? '<p class="mu" style="font-size:13px">Place verrouillée : déverrouille la card sur le planning pour la déplacer.</p>' : ''}
+    <label class="f">Description<textarea id="g-desc" maxlength="800" placeholder="Infos utiles, matériel, contact…">${V('description')}</textarea></label>
+    <p id="g-err" class="mu" role="alert"></p>
+    <div class="ma">${x ? `<button type="button" class="btn sc ib" data-pgdel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-pgcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('pgmodal').classList.add('on'); if (!mob()) $('g-name').focus();
+}
+async function savePg(){
+  const name = $('g-name').value.trim(); if (!name) return $('g-err').textContent = 'Ajoute un nom.';
+  const dur = Math.round(+$('g-dur').value); if (!(dur >= 5 && dur <= 1440)) return $('g-err').textContent = 'Indique une durée en minutes (5 minimum).';
+  const old = PGID ? S.programme.find(x => x.id === PGID) : null; let day = $('g-day').value || null, sm = null;
+  if (old && old.locked){ day = old.day; sm = old.start_min; }
+  else if (day){ const t = $('g-start').value; if (!/^\d{2}:\d{2}$/.test(t)) return $('g-err').textContent = 'Indique l’heure de début.'; sm = Math.round((+t.slice(0, 2) * 60 + +t.slice(3)) / 5) * 5; }
+  if (day && sm + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée ou avance le début.';
+  const row = {name, duration:dur, description:$('g-desc').value.trim() || null, day, start_min:day ? sm : null};
+  const btn = document.querySelector('#pgf button:not([type])'); if (btn) btn.disabled = true;
+  const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(row).select().single());
+  if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = 'Non enregistré : ' + error.message; }
+  logAct(PGID ? 'a modifié' : 'a ajouté', 'programme', name);
+  S.programme = PGID ? S.programme.map(x => x.id === PGID ? data : x) : [...S.programme, data]; closePg(); progDraw();
+}
+$('pgmodal').addEventListener('submit', e => { e.preventDefault(); savePg(); });
+$('pgmodal').addEventListener('click', async e => {
+  if (e.target.id === 'pgmodal' || e.target.closest('[data-pgcancel]')) return closePg();
+  if (e.target.closest('[data-pgdel]')){
+    if (!await sure()) return;
+    const {error} = await db.from('programme').delete().eq('id', PGID); if (error) return $('g-err').textContent = error.message;
+    const g = S.programme.find(x => x.id === PGID) || {}; logAct('a supprimé', 'programme', g.name);
+    S.programme = S.programme.filter(x => x.id !== PGID); closePg(); progDraw();
+  }
+});
+async function pgPatch(id, patch, msg){
+  const x = S.programme.find(i => i.id === id); if (!x) return; const old = {}; Object.keys(patch).forEach(k => old[k] = x[k]);
+  Object.assign(x, patch); progDraw();
+  const {data, error} = await db.from('programme').update(patch).eq('id', id).select().single();
+  if (error){ Object.assign(x, old); progDraw(); return toast('Non enregistré : ' + error.message); }
+  S.programme = S.programme.map(i => i.id === id ? data : i); if (msg) logAct('a placé', 'programme', msg(data)); progDraw();
+}
+/* glisser-déposer du programme (souris et tactile) */
+let PGD = null, PGJ = 0;
+const pgDay = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.pgd') : null; };
+function pgSnap(col, y){ const it = S.programme.find(i => i.id === PGD.id), r = col.getBoundingClientRect(); let m = Math.round(((y - PGD.dy - r.top) * 60 / HH) / 15) * 15; return Math.max(0, Math.min(1440 - it.duration, m)); }
+function pgStart(){
+  const k = PGD.el; PGD.on = true; PGD.gh = k.cloneNode(true); PGD.gh.classList.add('ghost'); PGD.gh.style.cssText = `width:${k.offsetWidth}px;height:${k.offsetHeight}px`;
+  document.body.appendChild(PGD.gh); k.classList.add('dragging'); document.body.style.userSelect = 'none'; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  PGD.iv = setInterval(() => { const sc = $('pgp'); if (!sc || !PGD) return; const r = sc.getBoundingClientRect(); if (PGD.y > r.top && PGD.y < r.top + 50) sc.scrollTop -= 12; else if (PGD.y < r.bottom && PGD.y > r.bottom - 50) sc.scrollTop += 12; else return; pgMove(PGD.x, PGD.y); }, 30);
+}
+function pgMove(x, y){
+  const g = PGD.gh; g.style.left = (x - PGD.dx) + 'px'; g.style.top = (y - PGD.dy) + 'px';
+  document.querySelectorAll('.pgpv').forEach(e => e.remove()); document.querySelectorAll('.pgs.over').forEach(e => e.classList.remove('over'));
+  const col = pgDay(x, y); if (col){ const it = S.programme.find(i => i.id === PGD.id), m = pgSnap(col, y), v = document.createElement('div'); v.className = 'pgpv'; v.style.cssText = `top:${m * HH / 60}px;height:${it.duration * HH / 60}px`; v.textContent = pgT(m) + '–' + pgT(m + it.duration); col.appendChild(v); return; }
+  const sd = $('pgs'), r = sd && sd.getBoundingClientRect(); if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) sd.classList.add('over');
+}
+function pgEnd(drop, x, y){
+  const d = PGD; PGD = null; clearTimeout(d.timer); clearInterval(d.iv); if (!d.on) return;
+  d.gh.remove(); d.el.classList.remove('dragging'); document.body.style.userSelect = ''; document.querySelectorAll('.pgpv').forEach(e => e.remove()); document.querySelectorAll('.pgs.over').forEach(e => e.classList.remove('over')); PGJ = Date.now();
+  if (!drop) return progDraw();
+  const it = S.programme.find(i => i.id === d.id); if (!it) return progDraw();
+  const col = pgDay(x, y);
+  if (col){ PGD = {id:d.id, dy:d.dy}; const m = pgSnap(col, y); PGD = null; if (it.day === col.dataset.pgday && it.start_min === m) return progDraw(); return pgPatch(it.id, {day:col.dataset.pgday, start_min:m}, z => `${z.name} · ${DAYS[z.day]} ${pgT(z.start_min)}`); }
+  const sd = $('pgs'), r = sd && sd.getBoundingClientRect();
+  if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && pgPl(it)) return pgPatch(it.id, {day:null, start_min:null}, z => `${z.name} → à placer`);
+  progDraw();
+}
+document.addEventListener('pointerdown', e => {
+  const k = e.target.closest && e.target.closest('.pgc'); if (!k || k.classList.contains('pglk') || e.target.closest('[data-pgk]') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const r = k.getBoundingClientRect(); PGD = {id:k.dataset.pgid, el:k, x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, on:false, touch:e.pointerType !== 'mouse'};
+  if (PGD.touch) PGD.timer = setTimeout(() => { if (PGD && !PGD.on){ pgStart(); pgMove(PGD.x, PGD.y); } }, 380);
+});
+document.addEventListener('pointermove', e => {
+  if (!PGD) return;
+  if (!PGD.on){ const d = Math.hypot(e.clientX - PGD.x, e.clientY - PGD.y); if (PGD.touch){ if (d > 8){ clearTimeout(PGD.timer); PGD = null; } return; } if (d > 6){ pgStart(); pgMove(e.clientX, e.clientY); } return; }
+  PGD.x = e.clientX; PGD.y = e.clientY; pgMove(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', e => { if (PGD) pgEnd(true, e.clientX, e.clientY); });
+document.addEventListener('pointercancel', () => { if (PGD) pgEnd(false); });
+document.addEventListener('touchmove', e => { if (PGD && PGD.on) e.preventDefault(); }, {passive:false});
+document.addEventListener('contextmenu', e => { if (PGD && PGD.touch) e.preventDefault(); });
+$('app').addEventListener('click', e => {
+  const k = e.target.closest('[data-pgk]');
+  if (k){ e.stopPropagation(); const x = S.programme.find(i => i.id === k.dataset.pgk); if (x) pgPatch(x.id, {locked:!x.locked}); return; }
+  if (e.target.closest('[data-pgnew]')) return openPg(null);
+  const d = e.target.closest('[data-pgedit]'); if (d && Date.now() - PGJ > 350) openPg(S.programme.find(i => i.id === d.dataset.pgedit));
+});
 
 /* ---- Inventaire scéno ---- */
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
@@ -2400,7 +2639,7 @@ addEventListener('resize', () => { if (!sideOk() && $('sidep').classList.contain
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
-const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch', inventory:'Inventaire'};
+const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch', inventory:'Inventaire', repertoire:'Répertoire', programme:'Programme'};
 function whoGet(){ try { return localStorage.getItem('astrolab-who'); } catch (e) { return null; } }
 async function loadAct(){
   const {data} = await db.from('activity').select('*').order('created_at', {ascending:false}).limit(300);
