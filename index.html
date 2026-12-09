@@ -600,7 +600,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .itb .mf{min-height:38px;width:auto;max-width:170px;font-size:13px}
 .itb .seg button{min-height:34px;font-size:13px;padding:0 12px}
 .isum{font-size:13px;color:var(--m);margin:-4px 0 14px}.isum b{color:var(--h)}
-.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.igrid{display:grid;grid-template-columns:repeat(var(--icols,5),minmax(0,1fr));gap:14px}
 .ic{background:var(--l);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid transparent;transition:border-color .15s,transform .15s}
 .ic:hover,.ic:focus-visible{border-color:var(--ac);outline:none}
 .iph{aspect-ratio:4/3;background:var(--in);display:grid;place-items:center;color:var(--m);overflow:hidden}
@@ -619,7 +619,11 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .ids{color:var(--t)}
 .icp{font-size:11px;color:var(--m)}
 @media(max-width:600px){.itb .seg{width:100%}.itb .seg button{flex:1;padding:0 6px;font-size:12px;white-space:nowrap}}
-@media(max-width:600px){.igrid{grid-template-columns:repeat(2,1fr);gap:10px}.ib2{padding:9px 10px 11px}.ib2 b{font-size:14px}}
+@media(max-width:600px){.igrid{gap:10px}.ib2{padding:9px 10px 11px}.ib2 b{font-size:14px}}
+.igrid.cmp{gap:10px}.igrid.cmp .isp,.igrid.cmp .ids,.igrid.cmp .icp{display:none}.igrid.cmp .ib2{padding:8px 9px 10px;gap:4px}.igrid.cmp .ib2 b{font-size:13px}.igrid.cmp .iq{font-size:12px}.igrid.cmp .ist,.igrid.cmp .itag{font-size:10px;padding:1px 7px}.igrid.cmp .ipr{font-size:12px}.igrid.cmp .ipr small{display:none}
+@media(max-width:600px){.igrid.cmp .t1{flex-direction:column;gap:1px}.igrid.cmp .ib2 b{overflow-wrap:break-word;hyphens:auto;font-size:12.5px;line-height:1.25}.igrid.cmp .itag{display:none}.igrid.cmp .ipr{font-size:11.5px}}
+.icolw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--m)}
+.icolw .seg button{min-width:34px;padding:0 10px}
 .iprev{width:100%;aspect-ratio:16/9;max-height:170px;border-radius:10px;background:var(--in);display:grid;place-items:center;overflow:hidden;color:var(--m)}
 .iprev{position:relative}.iprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .icinfo{font-size:12.5px;color:var(--m);margin:0;background:var(--l);border-radius:10px;padding:8px 10px}.icinfo b{color:var(--h)}
@@ -1801,6 +1805,8 @@ $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
 const IST = {en_stock:'En stock', a_acheter:'À acheter', commande:'Commandé', receptionne:'Réceptionné'};
 const BOX = ic('<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>');
+const imob = () => matchMedia('(max-width:600px)').matches;
+const icn = () => { const m = imob(), lo = m ? 2 : 5, hi = m ? 3 : 8; let v = NaN; try { v = parseInt(localStorage.getItem(m ? 'astrolab-icols-m' : 'astrolab-icols-d')); } catch (e) {} return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); };
 let iq = '', it = '', ifs = '', IV = {id:null, file:null, prev:'', drop:false};
 const INVU = {}, INVP = new Set();
 const itot = i => Math.round((+i.price || 0) * (+i.qty || 1) * 100) / 100;
@@ -1840,8 +1846,9 @@ function invHtml(){
   return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
   <div class="seg" role="group" aria-label="Type">${[['', 'Tout'], ...Object.entries(ITYPE)].map(([k, l]) => `<button type="button" class="${it === k ? 'on' : ''}" data-itype="${k}">${l}</button>`).join('')}</div>
+  <div class="icolw"><span>Colonnes</span><div class="seg" role="group" aria-label="Nombre de colonnes">${(imob() ? [2, 3] : [5, 6, 7, 8]).map(n => `<button type="button" class="${icn() === n ? 'on' : ''}" data-icols="${n}" aria-label="${n} colonnes">${n}</button>`).join('')}</div></div>
   <select class="mf" data-ifs="1" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>${Object.entries(IST).map(([k, l]) => `<option value="${k}" ${ifs === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-  <p class="isum" id="isum">${invSum()}</p><div class="igrid" id="igrid">${invCards()}</div>`;
+  <p class="isum" id="isum">${invSum()}</p><div class="igrid ${icn() >= (imob() ? 3 : 6) ? 'cmp' : ''}" id="igrid" style="--icols:${icn()}">${invCards()}</div>`;
 }
 function invDraw(full){
   const c = $('pinv'); if (!c) return;
@@ -1947,9 +1954,12 @@ $('imodal').addEventListener('click', async e => {
 });
 $('app').addEventListener('click', e => {
   if (e.target.closest('[data-inew]')) return openInv(null);
+  const cl = e.target.closest('[data-icols]');
+  if (cl){ try { localStorage.setItem(imob() ? 'astrolab-icols-m' : 'astrolab-icols-d', cl.dataset.icols); } catch (x) {} return invDraw(true); }
   const t = e.target.closest('[data-itype]'); if (t){ it = t.dataset.itype; return invDraw(true); }
   const d = e.target.closest('[data-iedit]'); if (d) openInv(S.inventory.find(x => x.id === d.dataset.iedit));
 });
+let imw = imob(); addEventListener('resize', () => { const m = imob(); if (m !== imw){ imw = m; invDraw(true); } });
 $('app').addEventListener('keydown', e => { const d = e.target.dataset && e.target.dataset.iedit; if (d && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openInv(S.inventory.find(x => x.id === d)); } });
 $('app').addEventListener('input', e => { if (e.target.dataset.iq !== undefined){ iq = e.target.value; $('igrid').innerHTML = invCards(); } });
 $('app').addEventListener('change', e => { if (e.target.dataset.ifs !== undefined){ ifs = e.target.value; invDraw(true); } });
