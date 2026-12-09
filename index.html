@@ -550,9 +550,9 @@ nav{overflow-y:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav.open{max-height:calc(100dvh - 110px);overflow-y:auto}
 .k.out{margin-top:4px}
 body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 16%,var(--bg)) 0,var(--bg) 340px) no-repeat,var(--bg)}
-:root[data-theme=light] body[data-pole]{--ac:color-mix(in srgb,var(--pc) 60%,#000);--ach:color-mix(in srgb,var(--pc) 50%,#000)}
-:root[data-theme=light] body[data-pole] .btn:not(.sc),:root[data-theme=light] body[data-pole] #fab{color:#fff}
-:root[data-theme=light] body[data-pole] .btn.sc{color:var(--h)}
+:root[data-theme=light] body[data-pole]{--ac:var(--pc);--ach:color-mix(in srgb,var(--pc) 82%,#fff);--act:color-mix(in srgb,var(--pc) 58%,#000)}
+:root[data-theme=light] body[data-pole] :is(.lk,.btab .dcell a,.btab .dcell .x,.ctab .sd:hover,.ctab .sd:focus-visible){color:var(--act)}
+:root[data-theme=light] body[data-pole] .btn:not(.sc),:root[data-theme=light] body[data-pole] #fab,:root[data-theme=light] body[data-pole] .seg button.on{color:#0f0b19}
 .ph1{display:flex;align-items:center;gap:12px}
 .ph1::before{content:"";width:14px;height:34px;border-radius:6px;background:var(--pc)}
 .pcard{border-top:4px solid var(--pc)}
@@ -576,6 +576,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 #pmb{min-height:120px;display:flex;justify-content:center}
 #pmb>a{max-width:100%}
 .pmn{font-size:13px;color:var(--m);margin-top:8px}
+.pmh>.btn{min-height:38px;padding:0 16px;font-size:14px}
 .pmh .mf{min-height:36px;font-size:13px;width:auto;max-width:170px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .mc{position:relative;background:var(--l);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--bd)}
@@ -588,7 +589,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .mkv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13px}
 .mkv dt{color:var(--m)}.mkv dd{margin:0;color:var(--h);overflow-wrap:anywhere}
 .mtag{display:inline-block;margin-left:6px;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px;background:var(--pc);color:#0f0b19;vertical-align:1px}
-.mnote{margin:0;font-size:13px;color:var(--t);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.mnote{font-size:13px;color:var(--t);max-height:7.4em;overflow:hidden}
 .mca{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
 .mca .btn{min-height:34px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .mca .mx{margin-left:auto;width:34px;padding:0;justify-content:center}
@@ -612,7 +613,9 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .ist{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;color:#0f0b19;background:#4ade80}
 .ist.a_acheter{background:#fb923c}.ist.commande{background:#38bdf8}.ist.receptionne{background:#2dd4bf}
 .ipr{font-size:13px;color:var(--h)}.ipr small{color:var(--m)}
-.isp,.ids{margin:0;font-size:12.5px;color:var(--m);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.isp,.ids{font-size:12.5px;color:var(--m);max-height:4.2em;overflow:hidden}
+.md2 p{margin:0}.md2 ul{margin:2px 0;padding-left:18px}.md2 li{margin:0}.md2 strong{color:var(--h);font-weight:700}
+.mhint{font-size:12px;color:var(--m);margin:-4px 0 0}
 .ids{color:var(--t)}
 .icp{font-size:11px;color:var(--m)}
 @media(max-width:600px){.igrid{grid-template-columns:repeat(2,1fr);gap:10px}.ib2{padding:9px 10px 11px}.ib2 b{font-size:14px}}
@@ -1677,6 +1680,13 @@ const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k
 const MST = {a_contacter:'À contacter', devis_demande:'Devis demandé', devis_recu:'Devis reçu', retenu:'Retenu', ecarte:'Écarté', commande:'Commandé'};
 const MORD = ['commande', 'retenu', 'devis_recu', 'devis_demande', 'a_contacter', 'ecarte'];
 let mf = '', MID = null, MFILE = null, MDROP = false;
+const md2 = t => {
+  const b = x => x.replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '<strong>$1</strong>').replace(/\*(?=\S)([^*]+?)(?<=\S)\*/g, '<strong>$1</strong>'); let h = '', ul = false;
+  String(t || '').split('\n').forEach(l0 => { const l = esc(l0), m = /^\s*-\s+(.*)$/.exec(l);
+    if (m){ if (!ul){ h += '<ul>'; ul = true; } h += '<li>' + b(m[1]) + '</li>'; }
+    else { if (ul){ h += '</ul>'; ul = false; } if (l.trim()) h += '<p>' + b(l) + '</p>'; } });
+  return h + (ul ? '</ul>' : '');
+};
 const mlink = u => /^https?:\/\//i.test(u || '') ? u : '';
 const mnum = v => v === null || v === undefined || v === '' ? null : +v;
 function mcard(m, lo){
@@ -1691,7 +1701,7 @@ function mcard(m, lo){
   return `<div class="mc s-${st}"><div class="mch"><b class="mt">${esc(m.name || 'Sans nom')}</b><span class="mst">${MST[st]}</span></div>`
     + (m.product ? `<div class="mp">${esc(m.product)}</div>` : '')
     + (rows.length ? `<dl class="mkv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '')
-    + (m.note ? `<p class="mnote">${esc(m.note)}</p>` : '')
+    + (m.note ? `<div class="mnote md2">${md2(m.note)}</div>` : '')
     + `<div class="mca">${u ? `<a class="btn sc" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${IC.link} Site</a>` : ''}${m.quote_path ? `<button type="button" class="btn sc" data-vmerch="${m.id}">Devis PDF</button>` : ''}<button type="button" class="btn sc mx" data-medit="${m.id}" aria-label="Modifier ${esc(m.name)}">${IC.edit}</button></div></div>`;
 }
 function merchHtml(){
@@ -1700,7 +1710,7 @@ function merchHtml(){
   const lo = {u:low('unit_price'), q:low('quote_total')};
   const L = S.merch.filter(m => !mf || (m.status || 'a_contacter') === mf).sort((a, b) => MORD.indexOf(a.status || 'a_contacter') - MORD.indexOf(b.status || 'a_contacter') || String(a.name).localeCompare(String(b.name), 'fr'));
   const cnt = k => S.merch.filter(m => (m.status || 'a_contacter') === k).length;
-  return `<div class="pmh"><h2>Merch</h2>${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn sc" data-mnew="1">+ Ajouter</button></div>`
+  return `<div class="pmh"><h2>Merch</h2>${S.merch.length ? `<select class="mf" data-mf="1" aria-label="Filtrer par statut"><option value="">Tous (${S.merch.length})</option>${Object.entries(MST).map(([k, l]) => `<option value="${k}" ${mf === k ? 'selected' : ''}>${l} (${cnt(k)})</option>`).join('')}</select>` : ''}<button type="button" class="btn" data-mnew="1">+ Ajouter</button></div>`
     + (L.length ? `<div class="mgrid">${L.map(m => mcard(m, lo)).join('')}</div>` : `<p class="mu">${S.merch.length ? 'Aucun prestataire avec ce statut.' : 'Aucun prestataire merch pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`);
 }
 function merchDraw(){ const c = $('pmerch'); if (c) c.innerHTML = merchHtml(); }
@@ -1814,7 +1824,7 @@ function icard(i){
     <div class="t1"><b>${esc(i.name)}</b><span class="iq">× ${+i.qty || 0}</span></div>
     <div class="t2"><span class="ist ${i.status}">${IST[i.status] || ''}</span><span class="itag">${ITYPE[i.kind] || ''}</span></div>
     ${pr ? `<div class="ipr">${eur2(i.price)} <small>/ unité${+i.qty > 1 ? ` · total ${eur2(itot(i))}` : ''}</small></div>` : ''}
-    ${i.specs ? `<p class="isp">${esc(i.specs)}</p>` : ''}${i.description ? `<p class="ids">${esc(i.description)}</p>` : ''}
+    ${i.specs ? `<div class="isp md2">${md2(i.specs)}</div>` : ''}${i.description ? `<div class="ids md2">${md2(i.description)}</div>` : ''}
     ${ilive(i) ? '<span class="icp">✓ Dans la Compta</span>' : ''}</div></div>`;
 }
 function invCards(){
@@ -1826,7 +1836,7 @@ function invSum(){
   return S.inventory.length ? `<b>${S.inventory.length}</b> références · ${n('en_stock')} en stock · ${n('a_acheter')} à acheter${buy > 0 ? ` (≈ <b>${eur2(buy)}</b>)` : ''} · ${n('commande')} commandé${n('commande') > 1 ? 's' : ''}` : '';
 }
 function invHtml(){
-  return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn sc" data-inew="1">+ Ajouter</button></div>
+  return `<div class="pmh"><h2>Inventaire</h2><button type="button" class="btn" data-inew="1">+ Ajouter</button></div>
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
   <div class="seg" role="group" aria-label="Type">${[['', 'Tout'], ...Object.entries(ITYPE)].map(([k, l]) => `<button type="button" class="${it === k ? 'on' : ''}" data-itype="${k}">${l}</button>`).join('')}</div>
   <select class="mf" data-ifs="1" aria-label="Filtrer par statut"><option value="">Tous les statuts</option>${Object.entries(IST).map(([k, l]) => `<option value="${k}" ${ifs === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
