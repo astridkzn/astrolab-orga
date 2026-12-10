@@ -561,6 +561,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .pgsb{display:flex;flex-direction:column;gap:6px}
 .pgsb .btn{width:100%;min-height:34px;padding:0 10px;font-size:13px}
 .pgsb .btn:disabled{opacity:.4;cursor:default}
+.pgsb .btn.sc{border:1px solid var(--bd)}
 .pgleg{display:flex;gap:10px;font-size:11px;color:var(--m);flex-wrap:wrap}.pgleg span{display:inline-flex;align-items:center;gap:5px}
 .pgleg i{width:10px;height:10px;border-radius:3px;background:var(--pc)}.pgleg i.in{background:#2dd4bf}
 .pgl{display:flex;flex-direction:column;gap:6px;max-height:calc(24 * 34px);overflow-y:auto}
@@ -599,6 +600,13 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 @media(max-width:700px){.pgw{grid-template-columns:1fr}.pgsb{flex-direction:row}.pgl{flex-direction:row;flex-wrap:wrap;max-height:150px}.pgc.side{flex:1 1 140px}}
 @media(max-width:600px){.pgk{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.pgs,.pgk{transition:none}}
+/* formulaires : puces de type, case B2B, bouton répertoire → programme */
+.kseg{display:flex;width:100%;margin-top:4px}.kseg button{flex:1;justify-content:center}
+.chk{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:15px;color:var(--h)}
+.chk input{width:18px;height:18px;accent-color:var(--pc);margin:0}
+.rc{position:relative}.rcn{padding-right:24px}
+.rcp{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.6;padding:0;transition:opacity .15s,background .15s,color .15s}
+.rcp svg{width:17px;height:17px}.rcp:hover,.rcp:focus-visible{opacity:1;background:color-mix(in srgb,var(--pc) 28%,transparent);color:var(--h)}
 /* plein écran */
 .pfs{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.55;flex:none;padding:0;transition:opacity .15s,background .15s}
 .pfs:hover,.pfs:focus-visible{opacity:1;background:var(--l)}.pfs svg{width:16px;height:16px}
@@ -2003,6 +2011,7 @@ function repRows(){
   const L = rList();
   return L.length ? `<div class="rgrid">${L.map(a => `<div class="rc" data-aedit="${a.id}" tabindex="0" role="button">
     <div class="rcn"><b>${esc(rTitle(a))}</b>${a.kind !== 'int' && a.dj_name && rFull(a) ? `<span>${esc(rFull(a))}</span>` : ''}</div>
+    <button type="button" class="rcp" data-atoprog="${a.id}" title="Créer une card dans le Programme" aria-label="Créer une card dans le Programme">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>')}</button>
     <span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span>${a.description ? `<div class="rcd">${md2(a.description)}</div>` : ''}</div>`).join('')}</div>`
     : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
 }
@@ -2016,14 +2025,22 @@ function repDraw(full){
   const c = $('prep'); if (!c) return;
   if (full || !$('rbody')) c.innerHTML = repHtml(); else { $('rbody').innerHTML = repRows(); c.querySelectorAll('[data-rtab]').forEach(b => { b.classList.toggle('on', b.dataset.rtab === rtab); b.querySelector('.fcnt').textContent = S.repertoire.filter(a => (a.kind || 'dj') === b.dataset.rtab).length; }); }
 }
+async function atoProg(id){
+  const a = S.repertoire.find(x => x.id === id); if (!a) return;
+  const name = rTitle(a), {data, error} = await db.from('programme').insert({name, kind:a.kind === 'int' ? 'int' : 'dj', duration:60}).select().single();
+  if (error) return toast('Non ajouté : ' + error.message);
+  S.programme = [...S.programme, data]; logAct('a ajouté', 'programme', name); progDraw(); toast('« ' + name + ' » ajouté·e au Programme (colonne de gauche)');
+}
 let AID = null;
 const NOAUTO = 'autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"';
+const kseg = (p, k) => `<div class="f">Type<div class="seg kseg" role="radiogroup" aria-label="Type">${Object.entries(RONE).map(([c, l]) => `<button type="button" role="radio" aria-checked="${k === c}" class="${k === c ? 'on' : ''}" data-kseg="${c}">${l}</button>`).join('')}</div><input type="hidden" id="${p}-kind" value="${k}"></div>`;
+function ksegSet(b){ const w = b.closest('.kseg'); w.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); w.parentElement.querySelector('input[type=hidden]').value = b.dataset.kseg; }
 function closeArt(){ const m = $('amodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; AID = null; }
 function artKindUI(){ const dj = $('a-kind').value !== 'int'; $('a-wdj').hidden = !dj; }
 function openArt(a){
   AID = a ? a.id : null; const v = a || {kind:rtab}, V = x => esc(v[x] == null ? '' : v[x]);
   $('amodal').innerHTML = `<form class="md" id="af" novalidate>
-    <label class="f">Type<select id="a-kind">${Object.entries(RONE).map(([k, l]) => `<option value="${k}" ${v.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    ${kseg('a', v.kind === 'int' ? 'int' : 'dj')}
     <label class="f" id="a-wdj">Nom DJ<input id="a-dj" value="${V('dj_name')}" maxlength="80" ${NOAUTO} placeholder="Nom de scène"></label>
     <div class="mrow2"><label class="f">Nom<input id="a-last" value="${V('last_name')}" maxlength="80" ${NOAUTO}></label><label class="f">Prénom<input id="a-first" value="${V('first_name')}" maxlength="80" ${NOAUTO}></label></div>
     <label class="f">Description<textarea id="a-desc" maxlength="1500" placeholder="Style, contact, cachet, rider, liens…">${V('description')}</textarea></label>
@@ -2043,9 +2060,9 @@ async function saveArt(){
   rtab = data.kind || 'dj'; closeArt(); repDraw(true);
 }
 $('amodal').addEventListener('submit', e => { e.preventDefault(); saveArt(); });
-$('amodal').addEventListener('change', e => { if (e.target.id === 'a-kind') artKindUI(); });
 $('amodal').addEventListener('click', async e => {
   if (e.target.id === 'amodal' || e.target.closest('[data-acancel]')) return closeArt();
+  const ks = e.target.closest('[data-kseg]'); if (ks){ ksegSet(ks); return artKindUI(); }
   if (e.target.closest('[data-adel]')){
     if (!await sure()) return;
     const {error} = await db.from('repertoire').delete().eq('id', AID); if (error) return $('a-err').textContent = error.message;
@@ -2055,6 +2072,7 @@ $('amodal').addEventListener('click', async e => {
 });
 $('app').addEventListener('click', e => {
   const n = e.target.closest('[data-anew]'), d = e.target.closest('[data-aedit]'), t = e.target.closest('[data-rtab]');
+  const pr = e.target.closest('[data-atoprog]'); if (pr) return atoProg(pr.dataset.atoprog);
   if (n) openArt(null); else if (d) openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); else if (t){ rtab = t.dataset.rtab; repDraw(false); }
 });
 $('app').addEventListener('keydown', e => { const d = e.target.closest && e.target.closest('[data-aedit]'); if (d && e.key === 'Enter') openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); });
@@ -2077,10 +2095,11 @@ function pgLayout(list){
 const PADL = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), PADO = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.4"/>');
 const PFS = `<button type="button" class="pfs" data-pfs="1" aria-label="Plein écran" title="Plein écran (Échap pour réduire)"><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="rd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>`;
 const pfsc = id => FSID === id ? ' fs' : '';
-const pgInfo = x => `<b>${esc(x.name)}</b>${x.stage ? `<em class="pgst">${esc(x.stage)}</em>` : ''}${pgDet(x) ? `<i class="pgdt">${esc(pgDet(x))}</i>` : ''}`;
+const pgTitle = x => x.name + (pgK(x) === 'dj' && x.b2b && x.name2 ? ' B2B ' + x.name2 : '');
+const pgInfo = x => `<b>${esc(pgTitle(x))}</b>${x.stage ? `<em class="pgst">${esc(x.stage)}</em>` : ''}${pgDet(x) ? `<i class="pgdt">${esc(pgDet(x))}</i>` : ''}`;
 function pgCard(x, lay){
   const h = Math.max(16, x.duration * HH / 60 - 2), c = h < 26 ? 'h1' : h < 46 ? 'h2' : 'h3', e = x.start_min + x.duration;
-  return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} ${x.locked ? 'pglk' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc([x.name, x.stage, pgDet(x), pgT(x.start_min) + '–' + pgT(Math.min(1440, e))].filter(Boolean).join(' · '))}">
+  return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} ${x.locked ? 'pglk' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc([pgTitle(x), x.stage, pgDet(x), pgT(x.start_min) + '–' + pgT(Math.min(1440, e))].filter(Boolean).join(' · '))}">
     <button type="button" class="pgk ${x.locked ? 'on' : ''}" data-pgk="${x.id}" aria-pressed="${!!x.locked}" aria-label="${x.locked ? 'Déverrouiller' : 'Verrouiller la place'}" title="${x.locked ? 'Verrouillée : cliquer pour déverrouiller' : 'Verrouiller la place'}">${x.locked ? PADL : PADO}</button>
     ${pgInfo(x)}<span class="pgtm">${pgT(x.start_min)}–${pgT(Math.min(1440, e))}</span></div>`;
 }
@@ -2104,21 +2123,20 @@ function pgNames(k){ return S.repertoire.filter(a => (a.kind || 'dj') === k).map
 function pgKindUI(){
   const k = $('g-kind').value === 'int' ? 'int' : 'dj', cur = $('g-stage').value;
   $('g-dl').innerHTML = pgNames(k).map(n => `<option value="${esc(n)}"></option>`).join('');
-  $('g-wst').hidden = k !== 'dj'; $('g-wact').hidden = k !== 'int';
+  $('g-wst').hidden = k !== 'dj'; $('g-wact').hidden = k !== 'int'; $('g-wb2b').hidden = k !== 'dj'; $('g-wn2').hidden = !(k === 'dj' && $('g-b2b').checked);
   $('g-stage').innerHTML = `<option value="">—</option>` + PSCENES[k].map(l => `<option ${l === cur ? 'selected' : ''}>${l}</option>`).join('');
 }
 function openPg(x){
   PGID = x ? x.id : null; const v = x || {duration:60, kind:'dj'}, V = k => esc(v[k] == null ? '' : v[k]), lk = x && x.locked;
   $('pgmodal').innerHTML = `<form class="md" id="pgf" novalidate>
-    <label class="f">Type<select id="g-kind"><option value="dj" ${pgK(v) === 'dj' ? 'selected' : ''}>DJ</option><option value="int" ${pgK(v) === 'int' ? 'selected' : ''}>Intervenant.e</option></select></label>
+    ${kseg('g', pgK(v))}
     <label class="f">Nom<input id="g-name" list="g-dl" value="${V('name')}" maxlength="120" ${NOAUTO} placeholder="Choisis dans le répertoire ou écris un nom"><datalist id="g-dl"></datalist></label>
+    <div class="f" id="g-wb2b"><label class="chk"><input type="checkbox" id="g-b2b" ${v.b2b ? 'checked' : ''}> B2B</label></div>
+    <label class="f" id="g-wn2">Avec (B2B)<input id="g-name2" list="g-dl" value="${V('name2')}" maxlength="120" ${NOAUTO} placeholder="Choisis un autre DJ du répertoire"></label>
     <label class="f" id="g-wst">Style(s)<input id="g-styles" value="${V('styles')}" maxlength="120" ${NOAUTO} placeholder="Techno, psytrance…"></label>
     <label class="f" id="g-wact">Activité<input id="g-act" value="${V('activity')}" maxlength="120" ${NOAUTO} placeholder="Atelier cirque, conférence…"></label>
     <label class="f">Scène<select id="g-stage"><option value="${V('stage')}" selected>${V('stage')}</option></select></label>
-    <div class="mrow2"><label class="f">Durée (min)<input id="g-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}"></label>
-    <label class="f">Jour<select id="g-day" ${lk ? 'disabled' : ''}><option value="">Non placé</option>${Object.entries(DAYS).map(([k, l]) => `<option value="${k}" ${v.day === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
-    <label class="f">Début<input id="g-start" type="time" step="900" value="${v.start_min != null ? pgT(v.start_min) : ''}" ${lk ? 'disabled' : ''}></label>
-    ${lk ? '<p class="mu" style="font-size:13px">Place verrouillée : déverrouille la card sur le planning pour la déplacer.</p>' : ''}
+    <label class="f">Durée (minutes)<input id="g-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}"></label>
     <p id="g-err" class="mu" role="alert"></p>
     <div class="ma">${x ? `<button type="button" class="btn sc ib" data-pgdel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-pgcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
   pgKindUI(); $('pgmodal').classList.add('on'); if (!mob()) $('g-name').focus();
@@ -2127,11 +2145,11 @@ async function savePg(){
   const name = $('g-name').value.trim(); if (!name) return $('g-err').textContent = 'Ajoute un nom.';
   const kind = $('g-kind').value === 'int' ? 'int' : 'dj';
   const dur = Math.round(+$('g-dur').value); if (!(dur >= 5 && dur <= 1440)) return $('g-err').textContent = 'Indique une durée en minutes (5 minimum).';
-  const old = PGID ? S.programme.find(x => x.id === PGID) : null; let day = $('g-day').value || null, sm = null;
-  if (old && old.locked){ day = old.day; sm = old.start_min; }
-  else if (day){ const t = $('g-start').value; if (!/^\d{2}:\d{2}$/.test(t)) return $('g-err').textContent = 'Indique l’heure de début.'; sm = Math.round((+t.slice(0, 2) * 60 + +t.slice(3)) / 5) * 5; }
-  if (day && sm + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée ou avance le début.';
-  const row = {name, kind, styles:kind === 'dj' ? ($('g-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('g-act').value.trim() || null) : null, stage:$('g-stage').value || null, duration:dur, day, start_min:day ? sm : null};
+  const b2b = kind === 'dj' && $('g-b2b').checked, name2 = b2b ? $('g-name2').value.trim() : '';
+  if (b2b && !name2) return $('g-err').textContent = 'Choisis ou écris le deuxième DJ du B2B.';
+  const old = PGID ? S.programme.find(x => x.id === PGID) : null;
+  if (old && pgPl(old) && old.start_min + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée.';
+  const row = {name, kind, b2b, name2:name2 || null, styles:kind === 'dj' ? ($('g-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('g-act').value.trim() || null) : null, stage:$('g-stage').value || null, duration:dur};
   const btn = document.querySelector('#pgf button:not([type])'); if (btn) btn.disabled = true;
   const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(row).select().single());
   if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = 'Non enregistré : ' + error.message; }
@@ -2139,9 +2157,10 @@ async function savePg(){
   S.programme = PGID ? S.programme.map(x => x.id === PGID ? data : x) : [...S.programme, data]; closePg(); progDraw();
 }
 $('pgmodal').addEventListener('submit', e => { e.preventDefault(); savePg(); });
-$('pgmodal').addEventListener('change', e => { if (e.target.id === 'g-kind') pgKindUI(); });
+$('pgmodal').addEventListener('change', e => { if (e.target.id === 'g-b2b') pgKindUI(); });
 $('pgmodal').addEventListener('click', async e => {
   if (e.target.id === 'pgmodal' || e.target.closest('[data-pgcancel]')) return closePg();
+  const ks = e.target.closest('[data-kseg]'); if (ks){ ksegSet(ks); return pgKindUI(); }
   if (e.target.closest('[data-pgdel]')){
     if (!await sure()) return;
     const {error} = await db.from('programme').delete().eq('id', PGID); if (error) return $('g-err').textContent = error.message;
