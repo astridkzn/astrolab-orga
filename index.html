@@ -544,17 +544,6 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .nsp{flex:1;min-height:0}
 
 /* ---- Programmation ---- */
-.rptab{width:100%;min-width:0!important;border-collapse:separate;border-spacing:0 4px;font-size:14px}
-.rptab th{text-align:left;font-size:12px;font-weight:600;color:var(--m);padding:0 10px 4px}
-.rptab td{background:var(--l);padding:6px 10px;line-height:1.35;vertical-align:top;overflow-wrap:anywhere}
-.rptab td>*{margin:0}.rptab td ul{margin:2px 0 0}
-.rptab td:first-child{border-radius:10px 0 0 10px}.rptab td:last-child{border-radius:0 10px 10px 0}
-.rptab tr[data-aedit]{cursor:pointer}@media(hover:hover){.rptab tr[data-aedit]:hover td{background:color-mix(in srgb,var(--pc) 16%,var(--l))}}
-.rptab .r-n{font-weight:600;color:var(--h);width:18%}.rptab .r-p{width:16%}.rptab .r-d{width:44%}
-.rk{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--pc) 24%,transparent);color:var(--h);white-space:nowrap}
-.rk.int{background:var(--c);border:1px solid var(--bd)}
-.r-d ul{margin:0;padding-left:18px}
-@media(max-width:700px){.rptab,.rptab tbody{display:block}.rptab thead{display:none}.rptab tr{display:block;background:var(--l);border-radius:10px;padding:7px 10px;margin-bottom:6px}.rptab td{display:inline-block;background:none;padding:0 8px 2px 0;border-radius:0!important;width:auto!important}.rptab td.r-d{display:block;padding-top:6px}.rptab td.r-d:empty{display:none}}
 .rgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .rc{background:var(--l);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;cursor:pointer;min-width:0;border:1px solid transparent;transition:border-color .15s,background .15s}
 .rc:focus-visible{outline:2px solid var(--pc);outline-offset:2px}
@@ -562,43 +551,62 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .rcn{min-width:0;width:100%}.rcn b{display:block;color:var(--h);font-size:15px;line-height:1.25;overflow-wrap:anywhere}.rcn span{display:block;font-size:13px;color:var(--m);overflow-wrap:anywhere}
 .rcd{font-size:12.5px;line-height:1.35;color:var(--m);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:100%;overflow-wrap:anywhere}
 .rcd ul{margin:0;padding-left:16px}.rcd>*{margin:0}
+.rk{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--pc) 24%,transparent);color:var(--h);white-space:nowrap}
+.rk.int{background:color-mix(in srgb,#2dd4bf 26%,transparent)}
 @media(max-width:900px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rc{padding:9px 10px}}
-.pgw{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
-.pgs{background:var(--l);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;transition:outline-color .15s;outline:2px solid transparent}
+@media(max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rc{padding:9px 10px}#prep .itb{flex-wrap:wrap}#prep .itb input[type=search]{flex:1 1 100%;width:100%;max-width:none}#prep .itbr{width:100%;margin-left:0}#prep .itbr .seg{width:100%!important;display:flex}#prep .itbr .seg button{flex:1;justify-content:center}}
+.pgw{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:start}
+.pgs{background:var(--l);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;outline:2px solid transparent;transition:outline-color .15s}
 .pgs.over{outline-color:var(--pc)}
-.pgs .btn{width:100%;min-height:38px}
-.pgl{display:flex;flex-direction:column;gap:8px;max-height:min(66vh,640px);overflow-y:auto}
+.pgsb{display:flex;flex-direction:column;gap:6px}
+.pgsb .btn{width:100%;min-height:34px;padding:0 10px;font-size:13px}
+.pgsb .btn:disabled{opacity:.4;cursor:default}
+.pgleg{display:flex;gap:10px;font-size:11px;color:var(--m);flex-wrap:wrap}.pgleg span{display:inline-flex;align-items:center;gap:5px}
+.pgleg i{width:10px;height:10px;border-radius:3px;background:var(--pc)}.pgleg i.in{background:#2dd4bf}
+.pgl{display:flex;flex-direction:column;gap:6px;max-height:calc(24 * 34px);overflow-y:auto}
+.pcard.fs .pgl{max-height:none}
 .pgl .mu{font-size:13px;margin:0}
-.pgc{position:relative;border-radius:8px;background:color-mix(in srgb,var(--pc) 30%,var(--c));border-left:4px solid var(--pc);padding:5px 8px;font-size:13px;line-height:1.25;cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.pgc b{display:block;color:var(--h);font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.pgc span{display:block;font-size:11px;color:var(--m)}
-.pgd .pgc{position:absolute}
-.pgc.side{position:static;padding:8px 10px}
-.pgc.side b{white-space:normal}
-.pgc.sm b{white-space:nowrap}.pgc.sm span{display:none}
+.pgc{--kc:var(--pc);position:relative;border-radius:7px;background:color-mix(in srgb,var(--kc) 30%,var(--c));border-left:4px solid var(--kc);padding:3px 7px;font-size:12px;line-height:1.25;cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--h)}
+.pgc.in{--kc:#2dd4bf}
+.pgc b{font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pgst{font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 6px;background:color-mix(in srgb,var(--kc) 55%,transparent);color:var(--h);white-space:nowrap;flex:none}
+.pgdt{font-style:normal;font-size:11px;color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pgtm{font-size:10.5px;color:var(--m);white-space:nowrap}
+.pgd .pgc{position:absolute;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:1px 5px;padding-right:22px}
+.pgd .pgc.h3 b{flex:1 0 calc(100% - 4px)}.pgd .pgc.h3 .pgtm{flex:1 0 100%}
+.pgd .pgc b{min-width:3.6em}
+.pgd .pgc.h2{flex-wrap:nowrap}.pgd .pgc.h2 .pgtm{display:none}
+.pgd .pgc.h1{flex-wrap:nowrap;padding-top:0;padding-bottom:0}.pgd .pgc.h1 .pgst,.pgd .pgc.h1 .pgdt,.pgd .pgc.h1 .pgtm{display:none}
+.pgc.side{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;padding:6px 8px}
+.pgc.side b{white-space:normal;flex:1 0 100%}
 .pgc.pglk{cursor:pointer;border-left-style:double}
 .pgc.dragging{opacity:.3}
-.pgc.ghost{position:fixed!important;margin:0!important;z-index:60;pointer-events:none;opacity:.95;box-shadow:0 12px 28px var(--sh);cursor:grabbing}
-.pgk{position:absolute;top:2px;right:2px;width:24px;height:24px;border:0;border-radius:6px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.45;padding:0;transition:opacity .15s,background .15s}
-.pgk svg{width:14px;height:14px}
-.pgc:hover .pgk,.pgk.on,.pgk:focus-visible{opacity:1}.pgk.on{color:var(--h);background:color-mix(in srgb,var(--pc) 45%,transparent)}
-.pgc b{padding-right:20px}
+.pgc.ghost{position:fixed!important;margin:0!important;z-index:70;pointer-events:none;opacity:.95;box-shadow:0 12px 28px var(--sh);cursor:grabbing}
+.pgk{position:absolute;top:1px;right:1px;width:22px;height:22px;border:0;border-radius:6px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.45;padding:0;transition:opacity .15s,background .15s}
+.pgk svg{width:13px;height:13px}
+.pgc:hover .pgk,.pgk.on,.pgk:focus-visible{opacity:1}.pgk.on{color:var(--h);background:color-mix(in srgb,var(--kc) 50%,transparent)}
 @media(hover:none){.pgk{opacity:1}}
-.pgp{max-height:min(72vh,720px);overflow-y:auto;border-radius:12px;background:var(--l);position:relative}
+.pgp{border-radius:12px;background:var(--l);position:relative;min-width:0}
 .pgg{min-width:300px}
-.pgh,.pgb{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr))}
-.pgh{position:sticky;top:0;z-index:4;background:var(--l);border-bottom:1px solid var(--ln)}
-.pgh div{padding:8px 6px;text-align:center;font-weight:600;color:var(--h);font-size:13px;border-left:1px solid var(--ln)}
-.pgx{position:relative;height:calc(24 * 44px)}
-.pgx i{position:absolute;right:6px;font-style:normal;font-size:11px;color:var(--m);transform:translateY(-6px)}
+.pgh,.pgb{display:grid;grid-template-columns:36px repeat(3,minmax(0,1fr))}
+.pgh{background:var(--l);border-bottom:1px solid var(--ln);border-radius:12px 12px 0 0}
+.pgh div{padding:6px;text-align:center;font-weight:600;color:var(--h);font-size:13px;border-left:1px solid var(--ln)}
+.pgx{position:relative;height:calc(24 * var(--hh))}
+.pgx i{position:absolute;right:5px;font-style:normal;font-size:10.5px;color:var(--m);transform:translateY(-6px)}
 .pgx i:first-child{transform:none;top:2px!important}
-.pgd{position:relative;height:calc(24 * 44px);border-left:1px solid var(--ln);background-image:repeating-linear-gradient(to bottom,var(--ln) 0 1px,transparent 1px 44px)}
-.pgpv{position:absolute;left:2px;right:2px;border:2px dashed var(--pc);border-radius:8px;background:color-mix(in srgb,var(--pc) 14%,transparent);pointer-events:none;font-size:11px;color:var(--h);padding:2px 6px;z-index:2}
-@media(hover:none){.rptab tr[data-aedit]:hover td{background:var(--l)}}
-@media(max-width:600px){#prep .itb{flex-wrap:wrap}#prep .itb input[type=search]{flex:1 1 100%;width:100%;max-width:none}#prep .itbr{width:100%;margin-left:0}#prep .itbr .seg{width:100%!important;display:flex}#prep .itbr .seg button{flex:1;justify-content:center}.pgk{width:20px;height:20px}.pgc b{padding-right:14px}}
-@media(max-width:700px){.pgw{grid-template-columns:1fr}.pgl{flex-direction:row;flex-wrap:wrap;max-height:150px}.pgc.side{flex:1 1 140px}}
+.pgd{position:relative;height:calc(24 * var(--hh));border-left:1px solid var(--ln);background-image:repeating-linear-gradient(to bottom,var(--ln) 0 1px,transparent 1px var(--hh))}
+.pgpv{position:absolute;left:2px;right:2px;border:2px dashed var(--pc);border-radius:8px;background:color-mix(in srgb,var(--pc) 14%,transparent);pointer-events:none;font-size:11px;color:var(--h);padding:0 6px;z-index:2;overflow:hidden}
+@media(max-width:700px){.pgw{grid-template-columns:1fr}.pgsb{flex-direction:row}.pgl{flex-direction:row;flex-wrap:wrap;max-height:150px}.pgc.side{flex:1 1 140px}}
+@media(max-width:600px){.pgk{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){.pgs,.pgk{transition:none}}
+/* plein écran */
+.pfs{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.55;flex:none;padding:0;transition:opacity .15s,background .15s}
+.pfs:hover,.pfs:focus-visible{opacity:1;background:var(--l)}.pfs svg{width:16px;height:16px}
+.pcard.coll .pfs{display:none}
+.pcard:not(.fs) .pfs .rd,.pcard.fs .pfs .ex{display:none}
+.pcard.fs{position:fixed!important;inset:0;z-index:30;margin:0!important;border-radius:0;overflow:auto;min-height:0!important;transform:none!important;border-top-width:4px;padding-left:max(20px,env(safe-area-inset-left))}
+body.pfs-on{overflow:hidden}
+@media(min-width:768px){.pcard.fs{left:64px}}
 .k.kp svg{color:var(--pc)}
 :root[data-theme=light] .k.kp svg{color:color-mix(in srgb,var(--pc) 72%,#000)}
 .k.kp:hover{background:color-mix(in srgb,var(--pc) 16%,var(--c))}
@@ -1118,7 +1126,7 @@ const IC = {
   filter: ic('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>')
 };
 function render(){
-  if (tab !== LASTTAB){ OPEN.clear(); LASTTAB = tab; }
+  if (tab !== LASTTAB){ OPEN.clear(); LASTTAB = tab; if (typeof FSID !== 'undefined' && FSID){ FSID = ''; document.body.classList.remove('pfs-on'); } }
   document.body.classList.add('in'); document.body.dataset.tab = tab;
   const pk = poleOf(); if (pk){ document.body.dataset.pole = pk; document.body.style.setProperty('--pc', POLES[pk][1]); } else { delete document.body.dataset.pole; document.body.style.removeProperty('--pc'); }
   $('app').innerHTML = `<nav id="nav">${Object.entries(TABS).map(([k, n]) =>
@@ -1438,7 +1446,7 @@ $('rmodal').addEventListener('keydown', e => {
 $('rmodal').addEventListener('paste', e => { if (e.target.closest && e.target.closest('#r-ed')){ e.preventDefault(); const t = (e.clipboardData || window.clipboardData).getData('text/plain'); document.execCommand('insertText', false, t); } });
 $('app').addEventListener('click', e => {
   const ph = e.target.closest('.pcard > .pmh');
-  if (ph && !e.target.closest('a,button,select,input,textarea')){ const cd = ph.parentElement; if (cd.id){ const on = !cd.classList.contains('coll'); cd.classList.toggle('coll', on); clearTimeout(cd._t); if (on){ cd.classList.remove('settled'); OPEN.delete(cd.id); } else { OPEN.add(cd.id); cd._t = setTimeout(() => cd.classList.add('settled'), 440); } } return; }
+  if (ph && !e.target.closest('a,button,select,input,textarea')){ const cd = ph.parentElement; if (cd.id && !cd.classList.contains('fs')){ const on = !cd.classList.contains('coll'); cd.classList.toggle('coll', on); clearTimeout(cd._t); if (on){ cd.classList.remove('settled'); OPEN.delete(cd.id); } else { OPEN.add(cd.id); cd._t = setTimeout(() => cd.classList.add('settled'), 440); } } return; }
   if (e.target.closest('[data-newcr]')){ openCR(null); return; }
   const dl = e.target.closest('[data-mdel]'); if (dl){ e.stopPropagation(); return askDelCR(dl.dataset.mdel); }
   const r = e.target.closest('[data-mopen]'); if (r) openCR(S.meetings.find(x => x.id === r.dataset.mopen));
@@ -1856,11 +1864,11 @@ function pdocs(k){
     : '<p class="mu">Aucun document pour ce pôle pour l’instant.</p>');
 }
 const OPEN = new Set();
-const pcl = id => OPEN.has(id) ? ' settled' : ' coll';
+const pcl = id => OPEN.has(id) || (typeof FSID !== 'undefined' && FSID === id) ? ' settled' : ' coll';
 const pbody = h => `<div class="pxb"><div class="pxi">${h}</div></div>`;
 let LASTTAB = '';
 const CHEV = '<span class="pchev" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>';
-const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="pcol"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div></div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'programmation' ? `<div class="card pcard${pcl('prep')}" id="prep"></div><div class="card pcard${pcl('pprog')}" id="pprog"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}" id="pinv"></div>` : ''}`;
+const pview = k => `<h1 class="ph1">${esc(POLES[k][0])}</h1><div class="grid2${k === 'scenographie' ? ' scn' : ''}"><div class="pcol"><div class="card pcard${pcl('pnx')}" id="pnx">${pnext(k)}</div><div class="card pcard${pcl('pdc')}" id="pdc">${pdocs(k)}</div></div>${k === 'scenographie' ? `<div class="card pcard${pcl('pdm')}" id="pdm"></div>` : ''}</div>${k === 'prestas' ? `<div class="card pcard${pcl('pmerch')}" id="pmerch"></div>` : ''}${k === 'programmation' ? `<div class="card pcard${pcl('prep')}" id="prep"></div><div class="card pcard${pcl('pprog')}${pfsc('pprog')}" id="pprog"></div>` : ''}${k === 'scenographie' ? `<div class="card pcard${pcl('pinv')}${pfsc('pinv')}" id="pinv"></div>` : ''}`;
 
 
 /* ---- Merch (onglet Prestas) ---- */
@@ -1987,12 +1995,14 @@ $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined
 /* ---- Programmation : répertoire + programme ---- */
 let rtab = 'dj', rq = '';
 const RTAB = {dj:'DJ', int:'Intervenant.es'}, RONE = {dj:'DJ', int:'Intervenant.e'};
-const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.last_name, a.first_name, a.description].join(' ')).includes(q)))
-  .sort((a, b) => String(a.last_name || a.first_name).localeCompare(String(b.last_name || b.first_name), 'fr') || String(a.first_name || '').localeCompare(String(b.first_name || ''), 'fr')); };
+const rFull = a => [a.first_name, a.last_name].filter(Boolean).join(' ');
+const rTitle = a => (a.kind === 'int' ? rFull(a) : (a.dj_name || rFull(a))) || '—';
+const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.dj_name, a.last_name, a.first_name, a.description].join(' ')).includes(q)))
+  .sort((a, b) => rTitle(a).localeCompare(rTitle(b), 'fr')); };
 function repRows(){
   const L = rList();
   return L.length ? `<div class="rgrid">${L.map(a => `<div class="rc" data-aedit="${a.id}" tabindex="0" role="button">
-    <div class="rcn"><b>${esc(a.last_name || a.first_name)}</b>${a.last_name && a.first_name ? `<span>${esc(a.first_name)}</span>` : ''}</div>
+    <div class="rcn"><b>${esc(rTitle(a))}</b>${a.kind !== 'int' && a.dj_name && rFull(a) ? `<span>${esc(rFull(a))}</span>` : ''}</div>
     <span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span>${a.description ? `<div class="rcd">${md2(a.description)}</div>` : ''}</div>`).join('')}</div>`
     : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
 }
@@ -2007,34 +2017,39 @@ function repDraw(full){
   if (full || !$('rbody')) c.innerHTML = repHtml(); else { $('rbody').innerHTML = repRows(); c.querySelectorAll('[data-rtab]').forEach(b => { b.classList.toggle('on', b.dataset.rtab === rtab); b.querySelector('.fcnt').textContent = S.repertoire.filter(a => (a.kind || 'dj') === b.dataset.rtab).length; }); }
 }
 let AID = null;
+const NOAUTO = 'autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"';
 function closeArt(){ const m = $('amodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; AID = null; }
+function artKindUI(){ const dj = $('a-kind').value !== 'int'; $('a-wdj').hidden = !dj; }
 function openArt(a){
   AID = a ? a.id : null; const v = a || {kind:rtab}, V = x => esc(v[x] == null ? '' : v[x]);
   $('amodal').innerHTML = `<form class="md" id="af" novalidate>
-    <div class="mrow2"><label class="f">Nom<input id="a-last" value="${V('last_name')}" maxlength="80" autocomplete="off"></label><label class="f">Prénom<input id="a-first" value="${V('first_name')}" maxlength="80" autocomplete="off"></label></div>
     <label class="f">Type<select id="a-kind">${Object.entries(RONE).map(([k, l]) => `<option value="${k}" ${v.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="f" id="a-wdj">Nom DJ<input id="a-dj" value="${V('dj_name')}" maxlength="80" ${NOAUTO} placeholder="Nom de scène"></label>
+    <div class="mrow2"><label class="f">Nom<input id="a-last" value="${V('last_name')}" maxlength="80" ${NOAUTO}></label><label class="f">Prénom<input id="a-first" value="${V('first_name')}" maxlength="80" ${NOAUTO}></label></div>
     <label class="f">Description<textarea id="a-desc" maxlength="1500" placeholder="Style, contact, cachet, rider, liens…">${V('description')}</textarea></label>
     <p id="a-err" class="mu" role="alert"></p>
     <div class="ma">${a ? `<button type="button" class="btn sc ib" data-adel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-acancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
-  $('amodal').classList.add('on'); if (!mob()) $(a ? 'a-desc' : 'a-last').focus();
+  artKindUI(); $('amodal').classList.add('on'); if (!mob()) $(a ? 'a-desc' : ($('a-kind').value === 'int' ? 'a-last' : 'a-dj')).focus();
 }
 async function saveArt(){
-  const last = $('a-last').value.trim(), first = $('a-first').value.trim(); if (!last && !first) return $('a-err').textContent = 'Ajoute au moins un nom ou un prénom.';
-  const row = {last_name:last || null, first_name:first || null, kind:$('a-kind').value, description:$('a-desc').value.trim() || null};
+  const kind = $('a-kind').value, dj = kind === 'dj' ? $('a-dj').value.trim() : '', last = $('a-last').value.trim(), first = $('a-first').value.trim();
+  if (!dj && !last && !first) return $('a-err').textContent = kind === 'dj' ? 'Ajoute un nom DJ (ou un nom).' : 'Ajoute au moins un nom ou un prénom.';
+  const row = {dj_name:dj || null, last_name:last || null, first_name:first || null, kind, description:$('a-desc').value.trim() || null};
   const btn = document.querySelector('#af button:not([type])'); if (btn) btn.disabled = true;
   const {data, error} = await (AID ? db.from('repertoire').update(row).eq('id', AID).select().single() : db.from('repertoire').insert(row).select().single());
   if (error){ if (btn) btn.disabled = false; return $('a-err').textContent = 'Non enregistré : ' + error.message; }
-  logAct(AID ? 'a modifié' : 'a ajouté', 'repertoire', [first, last].filter(Boolean).join(' '));
+  logAct(AID ? 'a modifié' : 'a ajouté', 'repertoire', rTitle(data));
   S.repertoire = AID ? S.repertoire.map(x => x.id === AID ? data : x) : [...S.repertoire, data];
   rtab = data.kind || 'dj'; closeArt(); repDraw(true);
 }
 $('amodal').addEventListener('submit', e => { e.preventDefault(); saveArt(); });
+$('amodal').addEventListener('change', e => { if (e.target.id === 'a-kind') artKindUI(); });
 $('amodal').addEventListener('click', async e => {
   if (e.target.id === 'amodal' || e.target.closest('[data-acancel]')) return closeArt();
   if (e.target.closest('[data-adel]')){
     if (!await sure()) return;
     const {error} = await db.from('repertoire').delete().eq('id', AID); if (error) return $('a-err').textContent = error.message;
-    const g = S.repertoire.find(x => x.id === AID) || {}; logAct('a supprimé', 'repertoire', [g.first_name, g.last_name].filter(Boolean).join(' '));
+    const g = S.repertoire.find(x => x.id === AID) || {}; logAct('a supprimé', 'repertoire', rTitle(g));
     S.repertoire = S.repertoire.filter(x => x.id !== AID); closeArt(); repDraw(true);
   }
 });
@@ -2045,59 +2060,78 @@ $('app').addEventListener('click', e => {
 $('app').addEventListener('keydown', e => { const d = e.target.closest && e.target.closest('[data-aedit]'); if (d && e.key === 'Enter') openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); });
 $('app').addEventListener('input', e => { if (e.target.dataset && e.target.dataset.rq !== undefined){ rq = e.target.value; repDraw(false); } });
 
-const DAYS = {ven:'Vendredi', sam:'Samedi', dim:'Dimanche'}, HH = 44;
+/* ---- Programme ---- */
+const DAYS = {ven:'Vendredi', sam:'Samedi', dim:'Dimanche'}, PSCENES = {dj:['Main', 'Jour'], int:['Main', 'Jour', 'Remise', 'Grange']};
+let HH = 34, FSID = '';
 const pgT = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const pgD = d => d < 60 ? d + ' min' : Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + String(d % 60).padStart(2, '0') : '');
 const pgPl = x => x.day && DAYS[x.day] && x.start_min != null;
+const pgK = x => x.kind === 'int' ? 'int' : 'dj';
+const pgDet = x => (pgK(x) === 'int' ? x.activity : x.styles) || '';
+function pgFit(){ HH = FSID === 'pprog' ? Math.max(24, Math.min(64, Math.floor((innerHeight - 200) / 24))) : 34; }
 function pgLayout(list){
   const out = {}, a = [...list].sort((x, y) => x.start_min - y.start_min || y.duration - x.duration); let cl = [], cend = -1;
   const flush = () => { const ends = []; cl.forEach(it => { let l = ends.findIndex(e => e <= it.start_min); if (l < 0){ l = ends.length; ends.push(0); } ends[l] = it.start_min + it.duration; out[it.id] = {lane:l}; }); cl.forEach(it => out[it.id].lanes = ends.length); cl = []; };
   a.forEach(it => { if (it.start_min >= cend) flush(); cl.push(it); cend = Math.max(cend, it.start_min + it.duration); }); flush(); return out;
 }
 const PADL = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), PADO = ic('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.4"/>');
+const PFS = `<button type="button" class="pfs" data-pfs="1" aria-label="Plein écran" title="Plein écran (Échap pour réduire)"><svg class="ex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="rd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>`;
+const pfsc = id => FSID === id ? ' fs' : '';
+const pgInfo = x => `<b>${esc(x.name)}</b>${x.stage ? `<em class="pgst">${esc(x.stage)}</em>` : ''}${pgDet(x) ? `<i class="pgdt">${esc(pgDet(x))}</i>` : ''}`;
 function pgCard(x, lay){
-  const h = Math.max(18, x.duration * HH / 60 - 2), sm = h < 40, e = x.start_min + x.duration;
-  return `<div class="pgc ${x.locked ? 'pglk' : ''} ${sm ? 'sm' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc(x.name)}${x.description ? ' — ' + esc(x.description) : ''}">
+  const h = Math.max(16, x.duration * HH / 60 - 2), c = h < 26 ? 'h1' : h < 46 ? 'h2' : 'h3', e = x.start_min + x.duration;
+  return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} ${x.locked ? 'pglk' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc([x.name, x.stage, pgDet(x), pgT(x.start_min) + '–' + pgT(Math.min(1440, e))].filter(Boolean).join(' · '))}">
     <button type="button" class="pgk ${x.locked ? 'on' : ''}" data-pgk="${x.id}" aria-pressed="${!!x.locked}" aria-label="${x.locked ? 'Déverrouiller' : 'Verrouiller la place'}" title="${x.locked ? 'Verrouillée : cliquer pour déverrouiller' : 'Verrouiller la place'}">${x.locked ? PADL : PADO}</button>
-    <b>${esc(x.name)}</b><span>${pgT(x.start_min)}–${pgT(Math.min(1440, e))}</span></div>`;
+    ${pgInfo(x)}<span class="pgtm">${pgT(x.start_min)}–${pgT(Math.min(1440, e))}</span></div>`;
 }
 function progHtml(){
-  const un = S.programme.filter(x => !pgPl(x)), pl = S.programme.filter(pgPl);
+  pgFit();
+  const un = S.programme.filter(x => !pgPl(x)), pl = S.programme.filter(pgPl), canReset = pl.some(x => !x.locked);
   const cols = Object.entries(DAYS).map(([k]) => { const L = pl.filter(x => x.day === k), lay = pgLayout(L); return `<div class="pgd" data-pgday="${k}">${L.map(x => pgCard(x, lay[x.id])).join('')}</div>`; }).join('');
-  return `<div class="pmh"><h2>Programme</h2>${CHEV}</div>` + pbody(`<div class="pgw"><aside class="pgs" id="pgs"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button>
-    <div class="pgl">${un.length ? un.map(x => `<div class="pgc side" data-pgedit="${x.id}" data-pgid="${x.id}" title="${x.description ? esc(x.description) : ''}"><b>${esc(x.name)}</b><span>${pgD(x.duration)}</span></div>`).join('') : '<p class="mu">Les cards à placer apparaissent ici. Glisse-les sur le planning.</p>'}</div></aside>
-    <div class="pgp" id="pgp"><div class="pgg"><div class="pgh"><span></span>${Object.values(DAYS).map(d => `<div>${d}</div>`).join('')}</div>
+  return `<div class="pmh"><h2>Programme</h2>${CHEV}${PFS}</div>` + pbody(`<div class="pgw"><aside class="pgs" id="pgs"><div class="pgsb"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button><button type="button" class="btn sc" data-pgreset="1" ${canReset ? '' : 'disabled'} title="Remet les cards placées (sauf verrouillées) dans cette colonne">Réinitialiser</button></div>
+    <div class="pgleg"><span><i class="dj"></i>DJ</span><span><i class="in"></i>Intervenant.e</span></div>
+    <div class="pgl">${un.length ? un.map(x => `<div class="pgc side ${pgK(x) === 'int' ? 'in' : 'dj'}" data-pgedit="${x.id}" data-pgid="${x.id}">${pgInfo(x)}<span class="pgtm">${pgD(x.duration)}</span></div>`).join('') : '<p class="mu">Les cards à placer apparaissent ici. Glisse-les sur le planning.</p>'}</div></aside>
+    <div class="pgp" id="pgp"><div class="pgg" style="--hh:${HH}px"><div class="pgh"><span></span>${Object.values(DAYS).map(d => `<div>${d}</div>`).join('')}</div>
     <div class="pgb"><div class="pgx">${Array.from({length:24}, (_, h) => `<i style="top:${h * HH}px">${String(h).padStart(2, '0')}h</i>`).join('')}</div>${cols}</div></div></div></div>`);
 }
-let pgFirst = true;
 function progDraw(){
   const c = $('pprog'); if (!c || (PGD && PGD.on)) return;
-  const old = $('pgp'), st = old ? old.scrollTop : null;
-  c.innerHTML = progHtml(); const n = $('pgp'); if (n) n.scrollTop = st != null ? st : 12 * HH;
+  c.innerHTML = progHtml();
 }
 let PGID = null;
 function closePg(){ const m = $('pgmodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; PGID = null; }
+function pgNames(k){ return S.repertoire.filter(a => (a.kind || 'dj') === k).map(rTitle).filter(n => n !== '—').sort((a, b) => a.localeCompare(b, 'fr')); }
+function pgKindUI(){
+  const k = $('g-kind').value === 'int' ? 'int' : 'dj', cur = $('g-stage').value;
+  $('g-dl').innerHTML = pgNames(k).map(n => `<option value="${esc(n)}"></option>`).join('');
+  $('g-wst').hidden = k !== 'dj'; $('g-wact').hidden = k !== 'int';
+  $('g-stage').innerHTML = `<option value="">—</option>` + PSCENES[k].map(l => `<option ${l === cur ? 'selected' : ''}>${l}</option>`).join('');
+}
 function openPg(x){
-  PGID = x ? x.id : null; const v = x || {duration:60}, V = k => esc(v[k] == null ? '' : v[k]), lk = x && x.locked;
+  PGID = x ? x.id : null; const v = x || {duration:60, kind:'dj'}, V = k => esc(v[k] == null ? '' : v[k]), lk = x && x.locked;
   $('pgmodal').innerHTML = `<form class="md" id="pgf" novalidate>
-    <label class="f">Nom<input id="g-name" value="${V('name')}" maxlength="120" autocomplete="off" placeholder="Live, DJ set, atelier…"></label>
-    <label class="f">Durée (minutes)<input id="g-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}"></label>
-    <div class="mrow2"><label class="f">Jour<select id="g-day" ${lk ? 'disabled' : ''}><option value="">Non placé</option>${Object.entries(DAYS).map(([k, l]) => `<option value="${k}" ${v.day === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    <label class="f">Début<input id="g-start" type="time" step="900" value="${v.start_min != null ? pgT(v.start_min) : ''}" ${lk ? 'disabled' : ''}></label></div>
+    <label class="f">Type<select id="g-kind"><option value="dj" ${pgK(v) === 'dj' ? 'selected' : ''}>DJ</option><option value="int" ${pgK(v) === 'int' ? 'selected' : ''}>Intervenant.e</option></select></label>
+    <label class="f">Nom<input id="g-name" list="g-dl" value="${V('name')}" maxlength="120" ${NOAUTO} placeholder="Choisis dans le répertoire ou écris un nom"><datalist id="g-dl"></datalist></label>
+    <label class="f" id="g-wst">Style(s)<input id="g-styles" value="${V('styles')}" maxlength="120" ${NOAUTO} placeholder="Techno, psytrance…"></label>
+    <label class="f" id="g-wact">Activité<input id="g-act" value="${V('activity')}" maxlength="120" ${NOAUTO} placeholder="Atelier cirque, conférence…"></label>
+    <label class="f">Scène<select id="g-stage"><option value="${V('stage')}" selected>${V('stage')}</option></select></label>
+    <div class="mrow2"><label class="f">Durée (min)<input id="g-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}"></label>
+    <label class="f">Jour<select id="g-day" ${lk ? 'disabled' : ''}><option value="">Non placé</option>${Object.entries(DAYS).map(([k, l]) => `<option value="${k}" ${v.day === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
+    <label class="f">Début<input id="g-start" type="time" step="900" value="${v.start_min != null ? pgT(v.start_min) : ''}" ${lk ? 'disabled' : ''}></label>
     ${lk ? '<p class="mu" style="font-size:13px">Place verrouillée : déverrouille la card sur le planning pour la déplacer.</p>' : ''}
-    <label class="f">Description<textarea id="g-desc" maxlength="800" placeholder="Infos utiles, matériel, contact…">${V('description')}</textarea></label>
     <p id="g-err" class="mu" role="alert"></p>
     <div class="ma">${x ? `<button type="button" class="btn sc ib" data-pgdel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-pgcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
-  $('pgmodal').classList.add('on'); if (!mob()) $('g-name').focus();
+  pgKindUI(); $('pgmodal').classList.add('on'); if (!mob()) $('g-name').focus();
 }
 async function savePg(){
   const name = $('g-name').value.trim(); if (!name) return $('g-err').textContent = 'Ajoute un nom.';
+  const kind = $('g-kind').value === 'int' ? 'int' : 'dj';
   const dur = Math.round(+$('g-dur').value); if (!(dur >= 5 && dur <= 1440)) return $('g-err').textContent = 'Indique une durée en minutes (5 minimum).';
   const old = PGID ? S.programme.find(x => x.id === PGID) : null; let day = $('g-day').value || null, sm = null;
   if (old && old.locked){ day = old.day; sm = old.start_min; }
   else if (day){ const t = $('g-start').value; if (!/^\d{2}:\d{2}$/.test(t)) return $('g-err').textContent = 'Indique l’heure de début.'; sm = Math.round((+t.slice(0, 2) * 60 + +t.slice(3)) / 5) * 5; }
   if (day && sm + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée ou avance le début.';
-  const row = {name, duration:dur, description:$('g-desc').value.trim() || null, day, start_min:day ? sm : null};
+  const row = {name, kind, styles:kind === 'dj' ? ($('g-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('g-act').value.trim() || null) : null, stage:$('g-stage').value || null, duration:dur, day, start_min:day ? sm : null};
   const btn = document.querySelector('#pgf button:not([type])'); if (btn) btn.disabled = true;
   const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(row).select().single());
   if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = 'Non enregistré : ' + error.message; }
@@ -2105,6 +2139,7 @@ async function savePg(){
   S.programme = PGID ? S.programme.map(x => x.id === PGID ? data : x) : [...S.programme, data]; closePg(); progDraw();
 }
 $('pgmodal').addEventListener('submit', e => { e.preventDefault(); savePg(); });
+$('pgmodal').addEventListener('change', e => { if (e.target.id === 'g-kind') pgKindUI(); });
 $('pgmodal').addEventListener('click', async e => {
   if (e.target.id === 'pgmodal' || e.target.closest('[data-pgcancel]')) return closePg();
   if (e.target.closest('[data-pgdel]')){
@@ -2121,14 +2156,23 @@ async function pgPatch(id, patch, msg){
   if (error){ Object.assign(x, old); progDraw(); return toast('Non enregistré : ' + error.message); }
   S.programme = S.programme.map(i => i.id === id ? data : i); if (msg) logAct('a placé', 'programme', msg(data)); progDraw();
 }
+async function pgReset(){
+  const L = S.programme.filter(x => pgPl(x) && !x.locked); if (!L.length) return;
+  if (!await sure()) return;
+  const ids = L.map(x => x.id); L.forEach(x => { x.day = null; x.start_min = null; }); progDraw();
+  const res = await Promise.all(ids.map(id => db.from('programme').update({day:null, start_min:null}).eq('id', id)));
+  const err = res.find(r => r.error); if (err) toast('Certaines cards n’ont pas pu être remises : ' + err.error.message);
+  logAct('a remis', 'programme', L.length + ' card' + (L.length > 1 ? 's' : '') + ' dans la colonne');
+}
 /* glisser-déposer du programme (souris et tactile) */
 let PGD = null, PGJ = 0;
 const pgDay = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.pgd') : null; };
 function pgSnap(col, y){ const it = S.programme.find(i => i.id === PGD.id), r = col.getBoundingClientRect(); let m = Math.round(((y - PGD.dy - r.top) * 60 / HH) / 15) * 15; return Math.max(0, Math.min(1440 - it.duration, m)); }
+const pgScroller = () => document.querySelector('.pcard.fs');
 function pgStart(){
   const k = PGD.el; PGD.on = true; PGD.gh = k.cloneNode(true); PGD.gh.classList.add('ghost'); PGD.gh.style.cssText = `width:${k.offsetWidth}px;height:${k.offsetHeight}px`;
   document.body.appendChild(PGD.gh); k.classList.add('dragging'); document.body.style.userSelect = 'none'; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
-  PGD.iv = setInterval(() => { const sc = $('pgp'); if (!sc || !PGD) return; const r = sc.getBoundingClientRect(); if (PGD.y > r.top && PGD.y < r.top + 50) sc.scrollTop -= 12; else if (PGD.y < r.bottom && PGD.y > r.bottom - 50) sc.scrollTop += 12; else return; pgMove(PGD.x, PGD.y); }, 30);
+  PGD.iv = setInterval(() => { if (!PGD) return; const f = pgScroller(), d = PGD.y < 70 ? -14 : PGD.y > innerHeight - 70 ? 14 : 0; if (!d) return; if (f) f.scrollTop += d; else window.scrollBy(0, d); pgMove(PGD.x, PGD.y); }, 30);
 }
 function pgMove(x, y){
   const g = PGD.gh; g.style.left = (x - PGD.dx) + 'px'; g.style.top = (y - PGD.dy) + 'px';
@@ -2161,12 +2205,28 @@ document.addEventListener('pointerup', e => { if (PGD) pgEnd(true, e.clientX, e.
 document.addEventListener('pointercancel', () => { if (PGD) pgEnd(false); });
 document.addEventListener('touchmove', e => { if (PGD && PGD.on) e.preventDefault(); }, {passive:false});
 document.addEventListener('contextmenu', e => { if (PGD && PGD.touch) e.preventDefault(); });
+/* le clic qui suit un glisser-déposer ne doit rien déclencher (ex. verrouiller la card qu'on vient de poser) */
+document.addEventListener('click', e => { if (Date.now() - PGJ < 450){ e.stopPropagation(); e.preventDefault(); } }, true);
 $('app').addEventListener('click', e => {
   const k = e.target.closest('[data-pgk]');
   if (k){ e.stopPropagation(); const x = S.programme.find(i => i.id === k.dataset.pgk); if (x) pgPatch(x.id, {locked:!x.locked}); return; }
   if (e.target.closest('[data-pgnew]')) return openPg(null);
-  const d = e.target.closest('[data-pgedit]'); if (d && Date.now() - PGJ > 350) openPg(S.programme.find(i => i.id === d.dataset.pgedit));
+  if (e.target.closest('[data-pgreset]')) return pgReset();
+  const d = e.target.closest('[data-pgedit]'); if (d && Date.now() - PGJ > 450) openPg(S.programme.find(i => i.id === d.dataset.pgedit));
 });
+/* plein écran des encadrés Programme et Inventaire */
+function pfsSet(id){
+  FSID = id; document.querySelectorAll('.pcard.fs').forEach(c => c.classList.remove('fs'));
+  const c = id && $(id); if (c) c.classList.add('fs'); document.body.classList.toggle('pfs-on', !!c);
+  pgFit(); progDraw(); if (typeof invDraw === 'function') invDraw(true);
+}
+$('app').addEventListener('click', e => { const b = e.target.closest('[data-pfs]'); if (!b) return; const c = b.closest('.pcard'); pfsSet(c.classList.contains('fs') ? '' : c.id); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !FSID) return;
+  if (document.querySelector('#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#pmodal.on,#vmodal.on,#rmodal.on,#kmodal.on,#confirm.on,#who.on,.fpop.on')) return;
+  e.stopImmediatePropagation(); pfsSet('');
+}, true);
+addEventListener('resize', () => { if (FSID === 'pprog'){ pgFit(); progDraw(); } });
 
 /* ---- Inventaire scéno ---- */
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
@@ -2237,7 +2297,7 @@ function invSum(){
 function invHtml(){
   const nf = (it ? 1 : 0) + (ifs ? 1 : 0), fch = (k, v, l, on) => `<button type="button" class="fch ${on ? 'on' : ''}" data-${k}="${v}" aria-pressed="${on}">${l}</button>`;
   const wOn = iw || ifs === 'wishlist';
-  return `<div class="pmh"><h2>Inventaire</h2>${CHEV}<button type="button" class="btn" data-inew="1">+ Ajouter</button></div><div class="pxb"><div class="pxi">
+  return `<div class="pmh"><h2>Inventaire</h2>${CHEV}<button type="button" class="btn" data-inew="1">+ Ajouter</button>${PFS}</div><div class="pxb"><div class="pxi">
   <div class="itb"><input type="search" data-iq="1" placeholder="Rechercher" value="${esc(iq)}" aria-label="Rechercher dans l’inventaire" autocomplete="off">
   <div class="fwrap"><button type="button" class="btn sc fbtn2" data-ifo="1" aria-expanded="${ifo}">${FUNNEL}Filtrer${nf ? ` <span class="fcnt">${nf}</span>` : ''}</button>
     <div class="fpop ${ifo ? 'on' : ''}"><div class="fs"><b>Type</b><div class="fo">${fch('ift', '', 'Tous', !it)}${Object.entries(ITYPE).map(([k, l]) => fch('ift', k, l, it === k)).join('')}</div></div>
