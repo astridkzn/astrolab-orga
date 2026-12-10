@@ -567,7 +567,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .pgl{display:flex;flex-direction:column;gap:6px;max-height:calc(24 * 34px);overflow-y:auto}
 .pcard.fs .pgl{max-height:none}
 .pgl .mu{font-size:13px;margin:0}
-.pgc{--kc:var(--pc);position:relative;border-radius:7px;background:color-mix(in srgb,var(--kc) 30%,var(--c));border-left:4px solid var(--kc);padding:3px 7px;font-size:12px;line-height:1.25;cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--h)}
+.pgc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;--kc:var(--pc);position:relative;border-radius:7px;background:color-mix(in srgb,var(--kc) 30%,var(--c));border-left:4px solid var(--kc);padding:3px 7px;font-size:12px;line-height:1.25;cursor:grab;touch-action:pan-y;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;color:var(--h)}
 .pgc.in{--kc:#2dd4bf}
 .pgc b{font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .pgst{font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 6px;background:color-mix(in srgb,var(--kc) 55%,transparent);color:var(--h);white-space:nowrap;flex:none}
@@ -607,6 +607,9 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .rc{position:relative}.rcn{padding-right:24px}
 .rcp{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.6;padding:0;transition:opacity .15s,background .15s,color .15s}
 .rcp svg{width:17px;height:17px}.rcp:hover,.rcp:focus-visible{opacity:1;background:color-mix(in srgb,var(--pc) 28%,transparent);color:var(--h)}
+.pgp,.pgs,.pgtabs{-webkit-user-select:none;user-select:none}.pgc,.pgtab,.pgtx button{-webkit-tap-highlight-color:transparent}
+.pgc.cont{border-top-left-radius:0;border-top-right-radius:0;border-top:2px dashed var(--kc)}
+.pgc.ovr{border-bottom-left-radius:0;border-bottom-right-radius:0}
 /* scénarios du programme */
 .pgtabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
 .pgtab{flex:none;border:1px solid var(--bd);background:var(--l);color:var(--m);border-radius:10px;padding:0 14px;min-height:34px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -668,6 +671,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .pcard.coll .pxb{grid-template-rows:0fr}
 .pcard.coll .pxi{opacity:0;transform:translateY(-8px);padding-top:0;overflow:hidden}
 .grid2>.pcard{align-self:start}
+.grid2~.pcard+.pcard{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.pxb,.pxi,.pchev,.pcard .pmh>*{transition:none}}
 
 .pmh .btn{min-height:36px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
@@ -2115,18 +2119,25 @@ const PFS = `<button type="button" class="pfs" data-pfs="1" aria-label="Plein é
 const pfsc = id => FSID === id ? ' fs' : '';
 const pgTitle = x => x.name + (pgK(x) === 'dj' && x.b2b && x.name2 ? ' B2B ' + x.name2 : '');
 const pgInfo = x => `<b>${esc(pgTitle(x))}</b>${x.stage ? `<em class="pgst">${esc(x.stage)}</em>` : ''}${pgDet(x) ? `<i class="pgdt">${esc(pgDet(x))}</i>` : ''}`;
+const pgL = m => pgT(m > 1440 ? m - 1440 : m);
 function pgCard(x, lay){
-  const h = Math.max(16, x.duration * HH / 60 - 2), c = h < 26 ? 'h1' : h < 46 ? 'h2' : 'h3', e = x.start_min + x.duration;
-  return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} ${x.locked ? 'pglk' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc([pgTitle(x), x.stage, pgDet(x), pgT(x.start_min) + '–' + pgT(Math.min(1440, e))].filter(Boolean).join(' · '))}">
+  const h = Math.max(16, x.duration * HH / 60 - 2), c = h < 26 ? 'h1' : h < 46 ? 'h2' : 'h3', e = x.tend || (x.start_min + x.duration), ct = x.cont ? 'cont' : e > 1440 && !x.cont && x.start_min + x.duration === 1440 ? 'ovr' : '';
+  if (x.cont) return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} cont pglk" data-pgedit="${x.id}" style="top:1px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc(pgTitle(x) + ' · suite de la veille, jusqu’à ' + pgL(e))}">${pgInfo(x)}<span class="pgtm">↳ 00:00–${pgL(e)}</span></div>`;
+  return `<div class="pgc ${pgK(x) === 'int' ? 'in' : 'dj'} ${c} ${ct} ${x.locked ? 'pglk' : ''}" data-pgedit="${x.id}" data-pgid="${x.id}" style="top:${x.start_min * HH / 60 + 1}px;height:${h}px;left:calc(${lay.lane} * 100% / ${lay.lanes} + 1px);width:calc(100% / ${lay.lanes} - 2px)" title="${esc([pgTitle(x), x.stage, pgDet(x), pgT(x.start_min) + '–' + (e === 1440 ? '24:00' : pgL(e))].filter(Boolean).join(' · '))}">
     <button type="button" class="pgk ${x.locked ? 'on' : ''}" data-pgk="${x.id}" aria-pressed="${!!x.locked}" aria-label="${x.locked ? 'Déverrouiller' : 'Verrouiller la place'}" title="${x.locked ? 'Verrouillée : cliquer pour déverrouiller' : 'Verrouiller la place'}">${x.locked ? PADL : PADO}</button>
-    ${pgInfo(x)}<span class="pgtm">${pgT(x.start_min)}–${pgT(Math.min(1440, e))}</span></div>`;
+    ${pgInfo(x)}<span class="pgtm">${pgT(x.start_min)}–${e === 1440 ? '24:00' : pgL(e)}</span></div>`;
 }
 function progHtml(){
   pgFit();
   if (PSC && !S.programme_scenarios.some(z => z.id === PSC)) PSC = '';
   const cur = pgCur(), scs = pgScList(), tabs = [{id:'', name:'Principal'}, ...scs];
   const un = cur.filter(x => !pgPl(x)), pl = cur.filter(pgPl), canReset = pl.some(x => !x.locked);
-  const cols = Object.entries(DAYS).map(([k]) => { const L = pl.filter(x => x.day === k), lay = pgLayout(L); return `<div class="pgd" data-pgday="${k}">${L.map(x => pgCard(x, lay[x.id])).join('')}</div>`; }).join('');
+  const dk = Object.keys(DAYS);
+  const cols = dk.map((k, di) => {
+    const L = [];
+    pl.filter(x => x.day === k).forEach(x => { const e = x.start_min + x.duration; L.push(e > 1440 && pgNext(k) ? Object.assign({}, x, {duration:1440 - x.start_min, tend:e}) : x); });
+    if (di > 0) pl.filter(x => x.day === dk[di - 1]).forEach(x => { const e = x.start_min + x.duration; if (e > 1440) L.push(Object.assign({}, x, {start_min:0, duration:e - 1440, tend:e, cont:true})); });
+    const lay = pgLayout(L); return `<div class="pgd" data-pgday="${k}">${L.map(x => pgCard(x, lay[x.id])).join('')}</div>`; }).join('');
   const tabsH = `<div class="pgtabs" role="tablist" aria-label="Scénarios">${tabs.map(z => `<button type="button" role="tab" aria-selected="${z.id === PSC}" class="pgtab ${z.id === PSC ? 'on' : ''}" data-pgtab="${z.id}">${esc(z.name)}</button>`).join('')}<button type="button" class="pgtab add" data-pgsadd="1" aria-label="Nouveau scénario" title="Nouveau scénario">+</button>
     <span class="pgtx"><button type="button" data-pgsdup="1" title="Dupliquer ce scénario" aria-label="Dupliquer ce scénario">${ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')}</button>${PSC ? `<button type="button" data-pgsren="1" title="Renommer" aria-label="Renommer ce scénario">${ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}</button><button type="button" data-pgsdel="1" title="Supprimer ce scénario" aria-label="Supprimer ce scénario">${IC.trash}</button>` : ''}</span></div>`;
   return `<div class="pmh"><h2>Programme</h2>${CHEV}${PFS}</div>` + pbody(tabsH + `<div class="pgw"><aside class="pgs" id="pgs"><div class="pgsb"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button><button type="button" class="btn sc" data-pgreset="1" ${canReset ? '' : 'disabled'} title="Remet les cards placées (sauf verrouillées) dans cette colonne">Réinitialiser</button></div>
@@ -2170,7 +2181,7 @@ async function savePg(){
   const b2b = kind === 'dj' && $('g-b2b').checked, name2 = b2b ? $('g-name2').value.trim() : '';
   if (b2b && !name2) return $('g-err').textContent = 'Choisis ou écris le deuxième DJ du B2B.';
   const old = PGID ? S.programme.find(x => x.id === PGID) : null;
-  if (old && pgPl(old) && old.start_min + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée.';
+  if (old && pgPl(old) && !pgNext(old.day) && old.start_min + dur > 1440) return $('g-err').textContent = 'Ça dépasse la fin du dimanche : réduis la durée.';
   const row = {name, kind, b2b, name2:name2 || null, styles:kind === 'dj' ? ($('g-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('g-act').value.trim() || null) : null, stage:$('g-stage').value || null, duration:dur};
   const btn = document.querySelector('#pgf button:not([type])'); if (btn) btn.disabled = true;
   const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(PSC ? Object.assign(row, {scenario_id:PSC}) : row).select().single());
@@ -2263,17 +2274,20 @@ async function pgReset(){
 /* glisser-déposer du programme (souris et tactile) */
 let PGD = null, PGJ = 0;
 const pgDay = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('.pgd') : null; };
-function pgSnap(col, y){ const it = S.programme.find(i => i.id === PGD.id), r = col.getBoundingClientRect(); let m = Math.round(((y - PGD.dy - r.top) * 60 / HH) / 15) * 15; return Math.max(0, Math.min(1440 - it.duration, m)); }
+const PLAST = 'dim', pgNext = d => { const k = Object.keys(DAYS), i = k.indexOf(d); return i >= 0 && i < k.length - 1 ? k[i + 1] : null; };
+function pgSnap(col, y){ const it = S.programme.find(i => i.id === PGD.id), r = col.getBoundingClientRect(); let m = Math.round(((y - PGD.dy - r.top) * 60 / HH) / 15) * 15; return Math.max(0, Math.min(pgNext(col.dataset.pgday) ? 1440 - 15 : 1440 - it.duration, m)); }
 const pgScroller = () => document.querySelector('.pcard.fs');
 function pgStart(){
-  const k = PGD.el; PGD.on = true; PGD.gh = k.cloneNode(true); PGD.gh.classList.add('ghost'); PGD.gh.style.cssText = `width:${k.offsetWidth}px;height:${k.offsetHeight}px`;
+  const k = PGD.el; PGD.on = true; try { getSelection().removeAllRanges(); } catch (e) {} PGD.gh = k.cloneNode(true); PGD.gh.classList.add('ghost'); PGD.gh.style.cssText = `width:${k.offsetWidth}px;height:${k.offsetHeight}px`;
   document.body.appendChild(PGD.gh); k.classList.add('dragging'); document.body.style.userSelect = 'none'; if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
   PGD.iv = setInterval(() => { if (!PGD) return; const f = pgScroller(), d = PGD.y < 70 ? -14 : PGD.y > innerHeight - 70 ? 14 : 0; if (!d) return; if (f) f.scrollTop += d; else window.scrollBy(0, d); pgMove(PGD.x, PGD.y); }, 30);
 }
 function pgMove(x, y){
   const g = PGD.gh; g.style.left = (x - PGD.dx) + 'px'; g.style.top = (y - PGD.dy) + 'px';
   document.querySelectorAll('.pgpv').forEach(e => e.remove()); document.querySelectorAll('.pgs.over').forEach(e => e.classList.remove('over'));
-  const col = pgDay(x, y); if (col){ const it = S.programme.find(i => i.id === PGD.id), m = pgSnap(col, y), v = document.createElement('div'); v.className = 'pgpv'; v.style.cssText = `top:${m * HH / 60}px;height:${it.duration * HH / 60}px`; v.textContent = pgT(m) + '–' + pgT(m + it.duration); col.appendChild(v); return; }
+  const col = pgDay(x, y); if (col){ const it = S.programme.find(i => i.id === PGD.id), m = pgSnap(col, y), v = document.createElement('div'); v.className = 'pgpv'; const e = m + it.duration, vis = Math.min(e, 1440) - m; v.style.cssText = `top:${m * HH / 60}px;height:${vis * HH / 60}px`; v.textContent = pgT(m) + '–' + (e > 1440 ? pgT(e - 1440) + ' (+1 j)' : pgT(e)); col.appendChild(v);
+    const nx = pgNext(col.dataset.pgday), nc = nx && document.querySelector(`.pgd[data-pgday="${nx}"]`); if (e > 1440 && nc){ const w = document.createElement('div'); w.className = 'pgpv'; w.style.cssText = `top:0;height:${(e - 1440) * HH / 60}px`; nc.appendChild(w); }
+    return; }
   const sd = $('pgs'), r = sd && sd.getBoundingClientRect(); if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) sd.classList.add('over');
 }
 function pgEnd(drop, x, y){
@@ -2287,8 +2301,9 @@ function pgEnd(drop, x, y){
   if (r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && pgPl(it)) return pgPatch(it.id, {day:null, start_min:null}, z => `${z.name} → à placer`);
   progDraw();
 }
+document.addEventListener('mousedown', e => { if (e.button === 0 && e.target.closest && e.target.closest('.pgc') && !e.target.closest('[data-pgk]')){ e.preventDefault(); const a = document.activeElement; if (a && a.blur && a !== document.body && !/INPUT|TEXTAREA|SELECT/.test(a.tagName)) a.blur(); } });
 document.addEventListener('pointerdown', e => {
-  const k = e.target.closest && e.target.closest('.pgc'); if (!k || k.classList.contains('pglk') || e.target.closest('[data-pgk]') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  const k = e.target.closest && e.target.closest('.pgc'); if (!k || !k.dataset.pgid || k.classList.contains('pglk') || e.target.closest('[data-pgk]') || (e.pointerType === 'mouse' && e.button !== 0)) return;
   const r = k.getBoundingClientRect(); PGD = {id:k.dataset.pgid, el:k, x:e.clientX, y:e.clientY, dx:e.clientX - r.left, dy:e.clientY - r.top, on:false, touch:e.pointerType !== 'mouse'};
   if (PGD.touch) PGD.timer = setTimeout(() => { if (PGD && !PGD.on){ pgStart(); pgMove(PGD.x, PGD.y); } }, 380);
 });
