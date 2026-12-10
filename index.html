@@ -607,6 +607,15 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .rc{position:relative}.rcn{padding-right:24px}
 .rcp{position:absolute;top:6px;right:6px;width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.6;padding:0;transition:opacity .15s,background .15s,color .15s}
 .rcp svg{width:17px;height:17px}.rcp:hover,.rcp:focus-visible{opacity:1;background:color-mix(in srgb,var(--pc) 28%,transparent);color:var(--h)}
+/* scénarios du programme */
+.pgtabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.pgtab{flex:none;border:1px solid var(--bd);background:var(--l);color:var(--m);border-radius:10px;padding:0 14px;min-height:34px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.pgtab:hover{color:var(--h)}.pgtab.on{background:color-mix(in srgb,var(--pc) 30%,var(--l));border-color:var(--pc);color:var(--h)}
+.pgtab.add{padding:0 12px;font-size:17px;line-height:1}
+.pgtx{margin-left:auto;display:flex;gap:2px;flex:none}
+.pgtx button{width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;padding:0}
+.pgtx button:hover{background:color-mix(in srgb,var(--pc) 24%,transparent);color:var(--h)}.pgtx svg{width:17px;height:17px}
+.rcs{font-size:12px;font-style:italic;color:var(--m);margin:2px 0 4px}
 /* plein écran */
 .pfs{width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;opacity:.55;flex:none;padding:0;transition:opacity .15s,background .15s}
 .pfs:hover,.pfs:focus-visible{opacity:1;background:var(--l)}.pfs svg{width:16px;height:16px}
@@ -912,14 +921,15 @@ CFG.merch = {order:'created_at', def:{}, cols:[]};
 CFG.inventory = {order:'created_at', def:{}, cols:[]};
 CFG.repertoire = {order:'created_at', def:{}, cols:[]};
 CFG.programme = {order:'created_at', def:{}, cols:[]};
-const S = {inventory:[], merch:[], repertoire:[], programme:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+CFG.programme_scenarios = {order:'created_at', def:{}, cols:[]};
+const S = {inventory:[], merch:[], repertoire:[], programme:[], programme_scenarios:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory' || t === 'repertoire' || t === 'programme') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory' || t === 'repertoire' || t === 'programme' || t === 'programme_scenarios') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -948,7 +958,7 @@ async function enter(){
       if (p.table === 'inventory'){ if (typeof invDraw === 'function') invDraw(false); return; }
       if (p.table === 'merch'){ if (typeof merchDraw === 'function') merchDraw(); return; }
       if (p.table === 'repertoire'){ if (typeof repDraw === 'function') repDraw(false); return; }
-      if (p.table === 'programme'){ if (typeof progDraw === 'function') progDraw(); return; }
+      if (p.table === 'programme' || p.table === 'programme_scenarios'){ if (typeof progDraw === 'function') progDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
     });
@@ -2005,14 +2015,14 @@ let rtab = 'dj', rq = '';
 const RTAB = {dj:'DJ', int:'Intervenant.es'}, RONE = {dj:'DJ', int:'Intervenant.e'};
 const rFull = a => [a.first_name, a.last_name].filter(Boolean).join(' ');
 const rTitle = a => (a.kind === 'int' ? rFull(a) : (a.dj_name || rFull(a))) || '—';
-const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.dj_name, a.last_name, a.first_name, a.description].join(' ')).includes(q)))
+const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.dj_name, a.last_name, a.first_name, a.description, a.styles, a.activity].join(' ')).includes(q)))
   .sort((a, b) => rTitle(a).localeCompare(rTitle(b), 'fr')); };
 function repRows(){
   const L = rList();
   return L.length ? `<div class="rgrid">${L.map(a => `<div class="rc" data-aedit="${a.id}" tabindex="0" role="button">
     <div class="rcn"><b>${esc(rTitle(a))}</b>${a.kind !== 'int' && a.dj_name && rFull(a) ? `<span>${esc(rFull(a))}</span>` : ''}</div>
     <button type="button" class="rcp" data-atoprog="${a.id}" title="Créer une card dans le Programme" aria-label="Créer une card dans le Programme">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>')}</button>
-    <span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span>${a.description ? `<div class="rcd">${md2(a.description)}</div>` : ''}</div>`).join('')}</div>`
+    <span class="rk ${a.kind === 'int' ? 'int' : ''}">${RONE[a.kind] || 'DJ'}</span>${(a.styles || a.activity || a.duration) ? `<div class="rcs">${esc([a.kind === 'int' ? a.activity : a.styles, a.duration ? pgD(a.duration) : ''].filter(Boolean).join(' · '))}</div>` : ''}${a.description ? `<div class="rcd">${md2(a.description)}</div>` : ''}</div>`).join('')}</div>`
     : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
 }
 function repHtml(){
@@ -2027,21 +2037,25 @@ function repDraw(full){
 }
 async function atoProg(id){
   const a = S.repertoire.find(x => x.id === id); if (!a) return;
-  const name = rTitle(a), {data, error} = await db.from('programme').insert({name, kind:a.kind === 'int' ? 'int' : 'dj', duration:60}).select().single();
-  if (error) return toast('Non ajouté : ' + error.message);
+  const name = rTitle(a), {data, error} = await db.from('programme').insert(Object.assign({name, kind:a.kind === 'int' ? 'int' : 'dj', duration:a.duration || 60, styles:a.kind === 'int' ? null : (a.styles || null), activity:a.kind === 'int' ? (a.activity || null) : null}, PSC ? {scenario_id:PSC} : {})).select().single();
+  if (error) return toast(dbErr(error.message));
   S.programme = [...S.programme, data]; logAct('a ajouté', 'programme', name); progDraw(); toast('« ' + name + ' » ajouté·e au Programme (colonne de gauche)');
 }
+const dbErr = m => /schema cache|does not exist|Could not find/i.test(m || '') ? 'Il manque une mise à jour de la base : lance programmation_v2.sql dans Supabase (SQL Editor), puis réessaie.' : 'Non enregistré : ' + m;
 let AID = null;
 const NOAUTO = 'autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"';
 const kseg = (p, k) => `<div class="f">Type<div class="seg kseg" role="radiogroup" aria-label="Type">${Object.entries(RONE).map(([c, l]) => `<button type="button" role="radio" aria-checked="${k === c}" class="${k === c ? 'on' : ''}" data-kseg="${c}">${l}</button>`).join('')}</div><input type="hidden" id="${p}-kind" value="${k}"></div>`;
 function ksegSet(b){ const w = b.closest('.kseg'); w.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); w.parentElement.querySelector('input[type=hidden]').value = b.dataset.kseg; }
 function closeArt(){ const m = $('amodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; AID = null; }
-function artKindUI(){ const dj = $('a-kind').value !== 'int'; $('a-wdj').hidden = !dj; }
+function artKindUI(){ const dj = $('a-kind').value !== 'int'; $('a-wdj').hidden = !dj; $('a-wst').hidden = !dj; $('a-wact').hidden = dj; }
 function openArt(a){
   AID = a ? a.id : null; const v = a || {kind:rtab}, V = x => esc(v[x] == null ? '' : v[x]);
   $('amodal').innerHTML = `<form class="md" id="af" novalidate>
     ${kseg('a', v.kind === 'int' ? 'int' : 'dj')}
     <label class="f" id="a-wdj">Nom DJ<input id="a-dj" value="${V('dj_name')}" maxlength="80" ${NOAUTO} placeholder="Nom de scène"></label>
+    <label class="f" id="a-wst">Style(s)<input id="a-styles" value="${V('styles')}" maxlength="120" ${NOAUTO} placeholder="Techno, psytrance…"></label>
+    <label class="f" id="a-wact">Activité<input id="a-act" value="${V('activity')}" maxlength="120" ${NOAUTO} placeholder="Atelier cirque, conférence…"></label>
+    <label class="f">Durée habituelle (minutes)<input id="a-dur" type="number" inputmode="numeric" min="5" max="1440" step="5" value="${V('duration')}" placeholder="60"></label>
     <div class="mrow2"><label class="f">Nom<input id="a-last" value="${V('last_name')}" maxlength="80" ${NOAUTO}></label><label class="f">Prénom<input id="a-first" value="${V('first_name')}" maxlength="80" ${NOAUTO}></label></div>
     <label class="f">Description<textarea id="a-desc" maxlength="1500" placeholder="Style, contact, cachet, rider, liens…">${V('description')}</textarea></label>
     <p id="a-err" class="mu" role="alert"></p>
@@ -2051,10 +2065,11 @@ function openArt(a){
 async function saveArt(){
   const kind = $('a-kind').value, dj = kind === 'dj' ? $('a-dj').value.trim() : '', last = $('a-last').value.trim(), first = $('a-first').value.trim();
   if (!dj && !last && !first) return $('a-err').textContent = kind === 'dj' ? 'Ajoute un nom DJ (ou un nom).' : 'Ajoute au moins un nom ou un prénom.';
-  const row = {dj_name:dj || null, last_name:last || null, first_name:first || null, kind, description:$('a-desc').value.trim() || null};
+  const du = Math.round(+$('a-dur').value); if ($('a-dur').value && !(du >= 5 && du <= 1440)) return $('a-err').textContent = 'Durée en minutes : entre 5 et 1440 (ou laisse vide).';
+  const row = {dj_name:dj || null, last_name:last || null, first_name:first || null, kind, description:$('a-desc').value.trim() || null, styles:kind === 'dj' ? ($('a-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('a-act').value.trim() || null) : null, duration:$('a-dur').value ? du : null};
   const btn = document.querySelector('#af button:not([type])'); if (btn) btn.disabled = true;
   const {data, error} = await (AID ? db.from('repertoire').update(row).eq('id', AID).select().single() : db.from('repertoire').insert(row).select().single());
-  if (error){ if (btn) btn.disabled = false; return $('a-err').textContent = 'Non enregistré : ' + error.message; }
+  if (error){ if (btn) btn.disabled = false; return $('a-err').textContent = dbErr(error.message); }
   logAct(AID ? 'a modifié' : 'a ajouté', 'repertoire', rTitle(data));
   S.repertoire = AID ? S.repertoire.map(x => x.id === AID ? data : x) : [...S.repertoire, data];
   rtab = data.kind || 'dj'; closeArt(); repDraw(true);
@@ -2080,13 +2095,16 @@ $('app').addEventListener('input', e => { if (e.target.dataset && e.target.datas
 
 /* ---- Programme ---- */
 const DAYS = {ven:'Vendredi', sam:'Samedi', dim:'Dimanche'}, PSCENES = {dj:['Main', 'Jour'], int:['Main', 'Jour', 'Remise', 'Grange']};
-let HH = 34, FSID = '';
+let HH = 34, FSID = '', PSC = '', PSID = null;
+const pgSc = x => x.scenario_id || '';
+const pgCur = () => S.programme.filter(x => pgSc(x) === PSC);
+const pgScList = () => [...S.programme_scenarios].sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
 const pgT = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const pgD = d => d < 60 ? d + ' min' : Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + String(d % 60).padStart(2, '0') : '');
 const pgPl = x => x.day && DAYS[x.day] && x.start_min != null;
 const pgK = x => x.kind === 'int' ? 'int' : 'dj';
 const pgDet = x => (pgK(x) === 'int' ? x.activity : x.styles) || '';
-function pgFit(){ HH = FSID === 'pprog' ? Math.max(24, Math.min(64, Math.floor((innerHeight - 200) / 24))) : 34; }
+function pgFit(){ HH = FSID === 'pprog' ? Math.max(24, Math.min(64, Math.floor((innerHeight - 245) / 24))) : 34; }
 function pgLayout(list){
   const out = {}, a = [...list].sort((x, y) => x.start_min - y.start_min || y.duration - x.duration); let cl = [], cend = -1;
   const flush = () => { const ends = []; cl.forEach(it => { let l = ends.findIndex(e => e <= it.start_min); if (l < 0){ l = ends.length; ends.push(0); } ends[l] = it.start_min + it.duration; out[it.id] = {lane:l}; }); cl.forEach(it => out[it.id].lanes = ends.length); cl = []; };
@@ -2105,9 +2123,13 @@ function pgCard(x, lay){
 }
 function progHtml(){
   pgFit();
-  const un = S.programme.filter(x => !pgPl(x)), pl = S.programme.filter(pgPl), canReset = pl.some(x => !x.locked);
+  if (PSC && !S.programme_scenarios.some(z => z.id === PSC)) PSC = '';
+  const cur = pgCur(), scs = pgScList(), tabs = [{id:'', name:'Principal'}, ...scs];
+  const un = cur.filter(x => !pgPl(x)), pl = cur.filter(pgPl), canReset = pl.some(x => !x.locked);
   const cols = Object.entries(DAYS).map(([k]) => { const L = pl.filter(x => x.day === k), lay = pgLayout(L); return `<div class="pgd" data-pgday="${k}">${L.map(x => pgCard(x, lay[x.id])).join('')}</div>`; }).join('');
-  return `<div class="pmh"><h2>Programme</h2>${CHEV}${PFS}</div>` + pbody(`<div class="pgw"><aside class="pgs" id="pgs"><div class="pgsb"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button><button type="button" class="btn sc" data-pgreset="1" ${canReset ? '' : 'disabled'} title="Remet les cards placées (sauf verrouillées) dans cette colonne">Réinitialiser</button></div>
+  const tabsH = `<div class="pgtabs" role="tablist" aria-label="Scénarios">${tabs.map(z => `<button type="button" role="tab" aria-selected="${z.id === PSC}" class="pgtab ${z.id === PSC ? 'on' : ''}" data-pgtab="${z.id}">${esc(z.name)}</button>`).join('')}<button type="button" class="pgtab add" data-pgsadd="1" aria-label="Nouveau scénario" title="Nouveau scénario">+</button>
+    <span class="pgtx"><button type="button" data-pgsdup="1" title="Dupliquer ce scénario" aria-label="Dupliquer ce scénario">${ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>')}</button>${PSC ? `<button type="button" data-pgsren="1" title="Renommer" aria-label="Renommer ce scénario">${ic('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}</button><button type="button" data-pgsdel="1" title="Supprimer ce scénario" aria-label="Supprimer ce scénario">${IC.trash}</button>` : ''}</span></div>`;
+  return `<div class="pmh"><h2>Programme</h2>${CHEV}${PFS}</div>` + pbody(tabsH + `<div class="pgw"><aside class="pgs" id="pgs"><div class="pgsb"><button type="button" class="btn" data-pgnew="1">+ Ajouter</button><button type="button" class="btn sc" data-pgreset="1" ${canReset ? '' : 'disabled'} title="Remet les cards placées (sauf verrouillées) dans cette colonne">Réinitialiser</button></div>
     <div class="pgleg"><span><i class="dj"></i>DJ</span><span><i class="in"></i>Intervenant.e</span></div>
     <div class="pgl">${un.length ? un.map(x => `<div class="pgc side ${pgK(x) === 'int' ? 'in' : 'dj'}" data-pgedit="${x.id}" data-pgid="${x.id}">${pgInfo(x)}<span class="pgtm">${pgD(x.duration)}</span></div>`).join('') : '<p class="mu">Les cards à placer apparaissent ici. Glisse-les sur le planning.</p>'}</div></aside>
     <div class="pgp" id="pgp"><div class="pgg" style="--hh:${HH}px"><div class="pgh"><span></span>${Object.values(DAYS).map(d => `<div>${d}</div>`).join('')}</div>
@@ -2151,13 +2173,68 @@ async function savePg(){
   if (old && pgPl(old) && old.start_min + dur > 1440) return $('g-err').textContent = 'Ça dépasse minuit : réduis la durée.';
   const row = {name, kind, b2b, name2:name2 || null, styles:kind === 'dj' ? ($('g-styles').value.trim() || null) : null, activity:kind === 'int' ? ($('g-act').value.trim() || null) : null, stage:$('g-stage').value || null, duration:dur};
   const btn = document.querySelector('#pgf button:not([type])'); if (btn) btn.disabled = true;
-  const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(row).select().single());
-  if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = 'Non enregistré : ' + error.message; }
+  const {data, error} = await (PGID ? db.from('programme').update(row).eq('id', PGID).select().single() : db.from('programme').insert(PSC ? Object.assign(row, {scenario_id:PSC}) : row).select().single());
+  if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = dbErr(error.message); }
   logAct(PGID ? 'a modifié' : 'a ajouté', 'programme', name);
   S.programme = PGID ? S.programme.map(x => x.id === PGID ? data : x) : [...S.programme, data]; closePg(); progDraw();
 }
-$('pgmodal').addEventListener('submit', e => { e.preventDefault(); savePg(); });
+function openScen(mode){
+  PSID = mode; const cur = PSC ? S.programme_scenarios.find(z => z.id === PSC) : null;
+  $('pgmodal').innerHTML = `<form class="md" id="psf" novalidate><h3>${mode === 'ren' ? 'Renommer le scénario' : 'Nouveau scénario'}</h3>
+    <label class="f">Nom<input id="ps-name" value="${mode === 'ren' && cur ? esc(cur.name) : ''}" maxlength="40" ${NOAUTO} placeholder="Ex. : Plan B, Version courte…"></label>
+    ${mode === 'new' ? `<label class="chk"><input type="checkbox" id="ps-copy" checked> Copier le scénario actuel (« ${esc(cur ? cur.name : 'Principal')} »)</label>` : ''}
+    <p id="g-err" class="mu" role="alert"></p>
+    <div class="ma"><button type="button" class="btn sc" data-pgcancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('pgmodal').classList.add('on'); if (!mob()) $('ps-name').focus();
+}
+async function saveScen(){
+  const name = $('ps-name').value.trim(); if (!name) return $('g-err').textContent = 'Donne un nom au scénario.';
+  if (name.toLowerCase() === 'principal' || S.programme_scenarios.some(z => z.name.toLowerCase() === name.toLowerCase() && z.id !== PSC)) return $('g-err').textContent = 'Ce nom existe déjà.';
+  const btn = document.querySelector('#psf button:not([type])'); if (btn) btn.disabled = true;
+  if (PSID === 'ren'){
+    const {data, error} = await db.from('programme_scenarios').update({name}).eq('id', PSC).select().single();
+    if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = dbErr(error.message); }
+    S.programme_scenarios = S.programme_scenarios.map(z => z.id === PSC ? data : z); logAct('a renommé', 'programme', 'scénario ' + name); closePg(); return progDraw();
+  }
+  const copy = $('ps-copy') && $('ps-copy').checked, src = pgCur();
+  const {data, error} = await db.from('programme_scenarios').insert({name}).select().single();
+  if (error){ if (btn) btn.disabled = false; return $('g-err').textContent = dbErr(error.message); }
+  S.programme_scenarios = [...S.programme_scenarios, data];
+  if (copy && src.length){
+    const rows = src.map(x => ({name:x.name, kind:x.kind, b2b:!!x.b2b, name2:x.name2 || null, styles:x.styles || null, activity:x.activity || null, stage:x.stage || null, duration:x.duration, day:x.day || null, start_min:x.start_min, locked:!!x.locked, scenario_id:data.id}));
+    const r = await db.from('programme').insert(rows).select();
+    if (r.error) toast('Scénario créé, mais la copie a échoué : ' + r.error.message); else S.programme = [...S.programme, ...r.data];
+  }
+  PSC = data.id; logAct('a créé', 'programme', 'scénario ' + name); closePg(); progDraw();
+}
+async function dupScen(){
+  const src = pgCur(), cur = PSC ? S.programme_scenarios.find(z => z.id === PSC) : null, base = (cur ? cur.name : 'Principal') + ' (copie)';
+  let name = base, i = 2; while (S.programme_scenarios.some(z => z.name === name)) name = base.replace('(copie)', '(copie ' + i++ + ')');
+  const {data, error} = await db.from('programme_scenarios').insert({name}).select().single();
+  if (error) return toast(dbErr(error.message));
+  S.programme_scenarios = [...S.programme_scenarios, data];
+  if (src.length){
+    const rows = src.map(x => ({name:x.name, kind:x.kind, b2b:!!x.b2b, name2:x.name2 || null, styles:x.styles || null, activity:x.activity || null, stage:x.stage || null, duration:x.duration, day:x.day || null, start_min:x.start_min, locked:!!x.locked, scenario_id:data.id}));
+    const r = await db.from('programme').insert(rows).select(); if (!r.error) S.programme = [...S.programme, ...r.data];
+  }
+  PSC = data.id; logAct('a dupliqué', 'programme', 'scénario ' + name); progDraw(); toast('Scénario « ' + name + ' » créé');
+}
+async function delScen(){
+  const cur = S.programme_scenarios.find(z => z.id === PSC); if (!cur || !await sure()) return;
+  const {error} = await db.from('programme_scenarios').delete().eq('id', PSC); if (error) return toast(error.message);
+  S.programme = S.programme.filter(x => x.scenario_id !== PSC); S.programme_scenarios = S.programme_scenarios.filter(z => z.id !== PSC);
+  logAct('a supprimé', 'programme', 'scénario ' + cur.name); PSC = ''; progDraw();
+}
+$('pgmodal').addEventListener('submit', e => { e.preventDefault(); if (e.target.id === 'psf') saveScen(); else savePg(); });
 $('pgmodal').addEventListener('change', e => { if (e.target.id === 'g-b2b') pgKindUI(); });
+$('pgmodal').addEventListener('input', e => {
+  if (e.target.id === 'g-dur') e.target.dataset.t = '1';
+  if (e.target.id !== 'g-name') return;
+  const k = $('g-kind').value === 'int' ? 'int' : 'dj', n = e.target.value.trim(), a = S.repertoire.find(r => (r.kind || 'dj') === k && rTitle(r) === n); if (!a) return;
+  const f = k === 'dj' ? $('g-styles') : $('g-act'), val = k === 'dj' ? a.styles : a.activity;
+  if (f && !f.value.trim() && val) f.value = val;
+  if (a.duration && !PGID && !$('g-dur').dataset.t) $('g-dur').value = a.duration;
+});
 $('pgmodal').addEventListener('click', async e => {
   if (e.target.id === 'pgmodal' || e.target.closest('[data-pgcancel]')) return closePg();
   const ks = e.target.closest('[data-kseg]'); if (ks){ ksegSet(ks); return pgKindUI(); }
@@ -2176,7 +2253,7 @@ async function pgPatch(id, patch, msg){
   S.programme = S.programme.map(i => i.id === id ? data : i); if (msg) logAct('a placé', 'programme', msg(data)); progDraw();
 }
 async function pgReset(){
-  const L = S.programme.filter(x => pgPl(x) && !x.locked); if (!L.length) return;
+  const L = pgCur().filter(x => pgPl(x) && !x.locked); if (!L.length) return;
   if (!await sure()) return;
   const ids = L.map(x => x.id); L.forEach(x => { x.day = null; x.start_min = null; }); progDraw();
   const res = await Promise.all(ids.map(id => db.from('programme').update({day:null, start_min:null}).eq('id', id)));
@@ -2229,6 +2306,11 @@ document.addEventListener('click', e => { if (Date.now() - PGJ < 450){ e.stopPro
 $('app').addEventListener('click', e => {
   const k = e.target.closest('[data-pgk]');
   if (k){ e.stopPropagation(); const x = S.programme.find(i => i.id === k.dataset.pgk); if (x) pgPatch(x.id, {locked:!x.locked}); return; }
+  const tb = e.target.closest('[data-pgtab]'); if (tb){ PSC = tb.dataset.pgtab; return progDraw(); }
+  if (e.target.closest('[data-pgsadd]')) return openScen('new');
+  if (e.target.closest('[data-pgsren]')) return openScen('ren');
+  if (e.target.closest('[data-pgsdup]')) return dupScen();
+  if (e.target.closest('[data-pgsdel]')) return delScen();
   if (e.target.closest('[data-pgnew]')) return openPg(null);
   if (e.target.closest('[data-pgreset]')) return pgReset();
   const d = e.target.closest('[data-pgedit]'); if (d && Date.now() - PGJ > 450) openPg(S.programme.find(i => i.id === d.dataset.pgedit));
