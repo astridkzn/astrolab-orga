@@ -58,8 +58,8 @@ main.rt{max-width:none;margin:0;height:100dvh;display:flex;flex-direction:column
 #add{position:fixed;left:16px;bottom:16px;z-index:19;box-shadow:0 4px 16px var(--sh)}
 @media(max-width:767px){.tk{height:22px;padding:0 6px;font-size:10px;border-radius:7px}.pn{font-size:11px;padding:8px 4px 8px 12px}#add{width:56px;height:56px;border-radius:50%;padding:0;font-size:28px}#add .l{display:none}}
 @media(min-width:768px){#add{left:84px;bottom:20px}}
-#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#imodal,#amodal,#pgmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#confirm.on,#who.on{display:flex}
+#modal,#gmodal,#dmodal,#cmodal,#bmodal,#mmodal,#imodal,#amodal,#pgmodal,#idmodal,#confirm,#who{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#idmodal.on,#confirm.on,#who.on{display:flex}
 #confirm{z-index:60}
 #who{z-index:70}
 .lk{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;text-decoration:underline;padding:4px;min-height:32px}
@@ -369,8 +369,8 @@ main.enter .chips .chip{animation:dotin .3s var(--ease) both}
 .tk:hover:not(.dragging){transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 6px 16px var(--sh);z-index:3}
 input[type=checkbox]{transition:transform .15s var(--ease)}input[type=checkbox]:active{transform:scale(.85)}
 /* fenêtres et menus */
-#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
-#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#imodal.on>*,#amodal.on>*,#pgmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
+#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#idmodal.on,#confirm.on,#who.on{animation:fade .22s ease both}
+#modal.on>*,#gmodal.on>*,#dmodal.on>*,#cmodal.on>*,#bmodal.on>*,#mmodal.on>*,#imodal.on>*,#amodal.on>*,#pgmodal.on>*,#idmodal.on>*,#confirm.on>*,#who.on>*{animation:pop .32s var(--ease) both}
 .pop:not([hidden]){animation:pop .22s var(--ease) both}
 input,select,textarea{transition:border-color .2s,box-shadow .2s,background .2s}
 input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px #a78bfa44}
@@ -612,6 +612,23 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),summary:focus:not(:
 .pgc.ovr{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .pgsl{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--m) 13%,transparent);border-top:1px solid color-mix(in srgb,var(--m) 28%,transparent);border-bottom:1px solid color-mix(in srgb,var(--m) 28%,transparent);pointer-events:none;overflow:hidden;z-index:0}
 .pgsl span{display:block;padding:2px 6px;font-size:10.5px;line-height:1.2;font-style:italic;color:var(--m);opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* boîte à idées */
+.idgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:1000px){.idgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.idgrid{grid-template-columns:1fr}#pidea .itb{flex-wrap:wrap}#pidea .itb input[type=search]{flex:1 1 100%;width:100%;max-width:none}#pidea .itbr{width:100%;margin-left:0}#pidea .itbr .seg{width:100%}#pidea .itbr .seg button{flex:1;padding:0 6px}}
+.idc{background:var(--l);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-width:0;border:1px solid transparent;transition:border-color .15s,opacity .15s}
+.idc:hover,.idc:focus-visible{border-color:color-mix(in srgb,var(--pc) 60%,transparent);outline:0}
+.idc.st-ecartee{opacity:.5}
+.idst{margin-bottom:10px;overflow-x:auto}.idc{position:relative}.idct{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-right:26px}.idct b{font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.itgs{display:flex;flex-wrap:wrap;gap:5px}
+.itg{display:inline-block;font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 9px;background:color-mix(in srgb,var(--m) 18%,transparent);color:var(--h);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.itg.int{background:color-mix(in srgb,#2dd4bf 26%,transparent)}.itg.st{background:color-mix(in srgb,var(--pc) 28%,transparent);flex:none}
+.st-ecartee .itg.st{background:color-mix(in srgb,var(--m) 18%,transparent)}
+.idcg{font-size:12.5px;line-height:1.35;color:var(--m);overflow-wrap:anywhere}.idcg em{font-style:normal;font-weight:700;color:var(--h);margin-right:4px}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ichip input{position:absolute;opacity:0;pointer-events:none}.ichip span{display:inline-block;border:1px solid var(--bd);border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer;color:var(--kt);transition:background .15s,color .15s,border-color .15s}
+.ichip input:checked+span{background:var(--ac);color:#0f0b19;border-color:transparent;font-weight:600}.ichip input:focus-visible+span{outline:2px solid var(--pc);outline-offset:2px}
+#ia-spkn{margin-top:8px}
 /* scénarios du programme */
 .pgtw{flex:none;display:inline-flex;align-items:center;border:1px solid var(--bd);background:var(--l);border-radius:10px;transition:background .15s,border-color .15s}
 .pgtw.on{background:color-mix(in srgb,var(--pc) 30%,var(--l));border-color:var(--pc)}
@@ -704,7 +721,7 @@ a.pdl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(-
 .mca{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
 .mca .btn{min-height:34px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .mca .mx{margin-left:auto;width:34px;padding:0;justify-content:center}
-#mmodal textarea,#imodal textarea,#amodal textarea,#pgmodal textarea{min-height:80px;resize:vertical}
+#mmodal textarea,#imodal textarea,#amodal textarea,#pgmodal textarea,#idmodal textarea{min-height:80px;resize:vertical}
 .mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .itb{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .itb input[type=search]{flex:1;min-width:160px;max-width:260px;min-height:38px;font-size:14px}
@@ -860,6 +877,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-theme-togg
 <div id="mmodal" role="dialog" aria-modal="true" aria-label="Prestataire merch"></div>
 <div id="amodal" role="dialog" aria-modal="true" aria-label="Fiche du répertoire"></div>
 <div id="pgmodal" role="dialog" aria-modal="true" aria-label="Élément du programme"></div>
+<div id="idmodal" role="dialog" aria-modal="true" aria-label="Idée d’activité"></div>
 <div id="imodal" role="dialog" aria-modal="true" aria-label="Objet d’inventaire"></div>
 <div id="pmodal" role="dialog" aria-modal="true" aria-label="Tableau Pinterest"></div>
 <aside id="sidep" aria-label="Aperçu du document"></aside>
@@ -934,14 +952,15 @@ CFG.inventory = {order:'created_at', def:{}, cols:[]};
 CFG.repertoire = {order:'created_at', def:{}, cols:[]};
 CFG.programme = {order:'created_at', def:{}, cols:[]};
 CFG.programme_scenarios = {order:'created_at', def:{}, cols:[]};
-const S = {inventory:[], merch:[], repertoire:[], programme:[], programme_scenarios:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
+CFG.idees = {order:'created_at', def:{}, cols:[]};
+const S = {inventory:[], merch:[], repertoire:[], programme:[], programme_scenarios:[], idees:[], settings:[], tasks:[], budget_lines:[], budget_est:[], guests:[], meetings:[], docs:[], activity:[], notifs:[], meeting_comments:[]};
 let tab = ['dash', 'retro', 'budget', 'compta', 'guests', 'meetings', 'docs', 'logs', ...['catering','communication','prestas','programmation','logistique','scenographie'].map(k => 'p-' + k)].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'dash';
 const poleOf = () => tab.startsWith('p-') ? tab.slice(2) : null;
 
 /* ---- Données ---- */
 async function load(t){
   const {data, error} = await db.from(t).select('*').order(CFG[t].order, {ascending:true, nullsFirst:false});
-  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory' || t === 'repertoire' || t === 'programme' || t === 'programme_scenarios') return; return toast(error.message); }
+  if (error){ if (t === 'notifs' || t === 'meeting_comments' || t === 'settings' || t === 'merch' || t === 'inventory' || t === 'repertoire' || t === 'programme' || t === 'programme_scenarios' || t === 'idees') return; return toast(error.message); }
   S[t] = data;
 }
 const loadAll = () => Promise.all(Object.keys(CFG).map(load));
@@ -970,6 +989,7 @@ async function enter(){
       if (p.table === 'inventory'){ if (typeof invDraw === 'function') invDraw(false); return; }
       if (p.table === 'merch'){ if (typeof merchDraw === 'function') merchDraw(); return; }
       if (p.table === 'repertoire'){ if (typeof repDraw === 'function') repDraw(false); return; }
+      if (p.table === 'idees'){ if (typeof ideaDraw === 'function') ideaDraw(false); return; }
       if (p.table === 'programme' || p.table === 'programme_scenarios'){ if (typeof progDraw === 'function') progDraw(); return; }
       if (poleOf() && (p.table === 'tasks' || p.table === 'docs')){ const k = poleOf(); if ($('pnx')) $('pnx').innerHTML = pnext(k); if ($('pdc')) $('pdc').innerHTML = pdocs(k); return; }
       if (!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) render();
@@ -1171,6 +1191,7 @@ function render(){
   if (typeof merchDraw === 'function') merchDraw();
   if (typeof repDraw === 'function') repDraw(true);
   if (typeof progDraw === 'function') progDraw();
+  if (typeof ideaDraw === 'function') ideaDraw(true);
   if (typeof invDraw === 'function') invDraw(true);
   animEnter();
   if (typeof RM !== 'undefined' && RM) drawComments();
@@ -1658,7 +1679,7 @@ $('modal').addEventListener('change', e => {
     if (x !== i && (i.dataset.p === 'global' || x.dataset.p === 'global')) x.checked = false;
   });
 });
-document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); tryCloseInv(); closeArt(); closePg(); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (PK){ e.stopPropagation(); return pkClose(); } const k = $('kmodal'); if (k.classList.contains('on')) return closeK(); if ($('vmodal').classList.contains('on') || $('sidep').classList.contains('on')) return closePdf(); const c = $('confirm'); if (c.classList.contains('on')) c.querySelector('[data-no]').click(); else if ($('rmodal').classList.contains('on')) tryCloseCR(); else { closeTask(); closeGuest(); closeDoc(); closeCompta(); closeBud(); closePin(); closeMerch(); tryCloseInv(); closeArt(); closePg(); closeIdea(); } });
 
 /* ---- Confirmation de suppression ---- */
 const SURE = ['Ah bon ?', 'Vraiment ?', 'Ah ouais ?', 'On se fait ça ?', 'Let’s go ?', 'Bye bye ?'];
@@ -2024,12 +2045,14 @@ $('app').addEventListener('change', e => { if (e.target.dataset.mf !== undefined
 
 /* ---- Programmation : répertoire + programme ---- */
 let rtab = 'dj', rq = '';
-const RTAB = {dj:'DJ', int:'Intervenant.es'}, RONE = {dj:'DJ', int:'Intervenant.e'};
+const RTAB = {dj:'DJ', int:'Intervenant.es', act:'Activités'}, RONE = {dj:'DJ', int:'Intervenant.e'};
 const rFull = a => [a.first_name, a.last_name].filter(Boolean).join(' ');
 const rTitle = a => (a.kind === 'int' ? rFull(a) : (a.dj_name || rFull(a))) || '—';
+const rCnt = k => k === 'act' ? S.idees.length : S.repertoire.filter(a => (a.kind || 'dj') === k).length;
 const rList = () => { const q = nrm(rq.trim()); return S.repertoire.filter(a => (a.kind || 'dj') === rtab && (!q || nrm([a.dj_name, a.last_name, a.first_name, a.description, a.styles, a.activity].join(' ')).includes(q)))
   .sort((a, b) => rTitle(a).localeCompare(rTitle(b), 'fr')); };
 function repRows(){
+  if (rtab === 'act') return ideaBlock();
   const L = rList();
   return L.length ? `<div class="rgrid">${L.map(a => `<div class="rc" data-aedit="${a.id}" tabindex="0" role="button">
     <div class="rcn"><b>${esc(rTitle(a))}</b>${a.kind !== 'int' && a.dj_name && rFull(a) ? `<span>${esc(rFull(a))}</span>` : ''}</div>
@@ -2038,14 +2061,14 @@ function repRows(){
     : `<p class="mu">${rq.trim() ? 'Aucun résultat pour cette recherche.' : rtab === 'dj' ? 'Aucun DJ pour l’instant. Ajoute le premier avec « + Ajouter ».' : 'Aucun·e intervenant·e pour l’instant. Ajoute le premier avec « + Ajouter ».'}</p>`;
 }
 function repHtml(){
-  const cnt = k => S.repertoire.filter(a => (a.kind || 'dj') === k).length;
-  return `<div class="pmh"><h2>Répertoire</h2>${CHEV}<button type="button" class="btn" data-anew="1">+ Ajouter</button></div>`
-    + pbody(`<div class="itb"><input type="search" data-rq="1" placeholder="Rechercher" value="${esc(rq)}" aria-label="Rechercher dans le répertoire" autocomplete="off">
+  const cnt = rCnt;
+  return `<div class="pmh"><h2>Lineup et activités</h2>${CHEV}<button type="button" class="btn" data-anew="1">+ Ajouter</button></div>`
+    + pbody(`<div class="itb"><input type="search" data-rq="1" placeholder="Rechercher" value="${esc(rq)}" aria-label="Rechercher dans le lineup et les activités" autocomplete="off">
     <div class="itbr"><div class="seg" role="group" aria-label="Type">${Object.entries(RTAB).map(([k, l]) => `<button type="button" class="${rtab === k ? 'on' : ''}" data-rtab="${k}">${l} <span class="fcnt">${cnt(k)}</span></button>`).join('')}</div></div></div><div id="rbody">${repRows()}</div>`);
 }
 function repDraw(full){
   const c = $('prep'); if (!c) return;
-  if (full || !$('rbody')) c.innerHTML = repHtml(); else { $('rbody').innerHTML = repRows(); c.querySelectorAll('[data-rtab]').forEach(b => { b.classList.toggle('on', b.dataset.rtab === rtab); b.querySelector('.fcnt').textContent = S.repertoire.filter(a => (a.kind || 'dj') === b.dataset.rtab).length; }); }
+  if (full || !$('rbody')) c.innerHTML = repHtml(); else { $('rbody').innerHTML = repRows(); c.querySelectorAll('[data-rtab]').forEach(b => { b.classList.toggle('on', b.dataset.rtab === rtab); b.querySelector('.fcnt').textContent = rCnt(b.dataset.rtab); }); }
 }
 async function atoProg(id){
   const a = S.repertoire.find(x => x.id === id); if (!a) return;
@@ -2099,6 +2122,7 @@ $('amodal').addEventListener('click', async e => {
 });
 $('app').addEventListener('click', e => {
   const n = e.target.closest('[data-anew]'), d = e.target.closest('[data-aedit]'), t = e.target.closest('[data-rtab]');
+  if (n && rtab === 'act') return openIdea(null);
   const pr = e.target.closest('[data-atoprog]'); if (pr) return atoProg(pr.dataset.atoprog);
   if (n) openArt(null); else if (d) openArt(S.repertoire.find(x => x.id === d.dataset.aedit)); else if (t){ rtab = t.dataset.rtab; repDraw(false); }
 });
@@ -2361,10 +2385,83 @@ function pfsSet(id){
 $('app').addEventListener('click', e => { const b = e.target.closest('[data-pfs]'); if (!b) return; const c = b.closest('.pcard'); pfsSet(c.classList.contains('fs') ? '' : c.id); });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape' || !FSID) return;
-  if (document.querySelector('#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#pmodal.on,#vmodal.on,#rmodal.on,#kmodal.on,#confirm.on,#who.on,.fpop.on')) return;
+  if (document.querySelector('#modal.on,#gmodal.on,#dmodal.on,#cmodal.on,#bmodal.on,#mmodal.on,#imodal.on,#amodal.on,#pgmodal.on,#idmodal.on,#pmodal.on,#vmodal.on,#rmodal.on,#kmodal.on,#confirm.on,#who.on,.fpop.on')) return;
   e.stopImmediatePropagation(); pfsSet('');
 }, true);
 addEventListener('resize', () => { if (FSID === 'pprog'){ pgFit(); progDraw(); } });
+
+/* ---- Boîte à idées ---- */
+let ideaTab = 'all', IDID = null;
+const ISTAT = {idee:'À étudier', retenue:'Retenue', ecartee:'Écartée'}, IZONES = ['Main', 'Jour', 'Remise', 'Grange', 'Extérieur', 'Autre'];
+const IDAYS = {ven:'Ven', sam:'Sam', dim:'Dim'}, IPER = {matin:'Matin', aprem:'Après-midi', soir:'Soirée', nuit:'Nuit'};
+const idSplit = v => (v || '').split(',').filter(Boolean);
+const idWhen = x => x.when_any === false ? ([...idSplit(x.days).map(k => IDAYS[k]), ...idSplit(x.periods).map(k => (IPER[k] || '').toLowerCase())].filter(Boolean).join(' · ') || 'Moment à définir') : 'Tout le temps';
+const idList = () => { const q = nrm(rq.trim()); return S.idees.filter(x => (ideaTab === 'all' || (x.status || 'idee') === ideaTab) && (!q || nrm([x.title, x.description, x.gear, x.zone, x.speaker].join(' ')).includes(q))).sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '')); };
+function ideaRows(){
+  const L = idList();
+  return L.length ? `<div class="idgrid">${L.map(x => { const st = x.status || 'idee', gear = (x.gear || '').split(/\n|,/).map(g => g.trim()).filter(Boolean);
+    return `<div class="idc st-${st}" data-iaedit="${x.id}" tabindex="0" role="button"><div class="idct"><b>${esc(x.title)}</b></div>
+    <button type="button" class="rcp" data-iatoprog="${x.id}" title="Créer une card dans le Programme" aria-label="Créer une card dans le Programme">${ic('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>')}</button>
+    <div class="itgs">${st !== 'idee' ? `<span class="itg st">${ISTAT[st]}</span>` : ''}<span class="itg">${esc(idWhen(x))}</span>${x.zone ? `<span class="itg">${esc(x.zone)}</span>` : ''}${x.needs_speaker ? `<span class="itg int">Intervenant·e${x.speaker ? ' : ' + esc(x.speaker) : ''}</span>` : ''}</div>
+    ${gear.length ? `<div class="idcg"><em>Matos</em> ${esc(gear.join(' · '))}</div>` : ''}${x.description ? `<div class="rcd">${md2(x.description)}</div>` : ''}</div>`; }).join('')}</div>`
+    : `<p class="mu">${rq.trim() || ideaTab !== 'all' ? 'Aucune idée pour ce filtre.' : 'Aucune idée pour l’instant. Ajoute la première avec « + Ajouter ».'}</p>`;
+}
+function ideaBlock(){
+  const cnt = k => k === 'all' ? S.idees.length : S.idees.filter(x => (x.status || 'idee') === k).length;
+  return `<div class="idst"><div class="seg" role="group" aria-label="Statut">${Object.entries({all:'Toutes', ...ISTAT}).map(([k, l]) => `<button type="button" class="${ideaTab === k ? 'on' : ''}" data-idtab="${k}">${l} <span class="fcnt">${cnt(k)}</span></button>`).join('')}</div></div>` + ideaRows();
+}
+const ideaDraw = full => repDraw(full);
+async function iatoProg(id){
+  const x = S.idees.find(z => z.id === id); if (!x) return;
+  const row = Object.assign({name:x.title, kind:'int', duration:60, activity:null, stage:['Main', 'Jour', 'Remise', 'Grange'].includes(x.zone) ? x.zone : null}, PSC ? {scenario_id:PSC} : {});
+  const {data, error} = await db.from('programme').insert(row).select().single();
+  if (error) return toast(dbErr(error.message));
+  S.programme = [...S.programme, data]; logAct('a ajouté', 'programme', x.title); progDraw(); toast('« ' + x.title + ' » ajouté·e au Programme (colonne de gauche)');
+}
+function closeIdea(){ const m = $('idmodal'); if (!m) return; m.classList.remove('on'); m.innerHTML = ''; IDID = null; }
+const idChips = (nm, map, sel) => Object.entries(map).map(([k, l]) => `<label class="ichip"><input type="checkbox" data-iac="${nm}" value="${k}" ${sel.includes(k) ? 'checked' : ''}><span>${l}</span></label>`).join('');
+function openIdea(x){
+  IDID = x ? x.id : null; const v = x || {status:'idee', when_any:true}, V = k => esc(v[k] == null ? '' : v[k]), any = v.when_any !== false;
+  $('idmodal').innerHTML = `<form class="md" id="idf" novalidate>
+    <label class="f">Idée<input id="ia-title" value="${V('title')}" maxlength="120" ${NOAUTO} placeholder="Ex. : tournoi de pétanque, blind test…"></label>
+    <div class="f">Statut<div class="seg kseg" role="radiogroup" aria-label="Statut">${Object.entries(ISTAT).map(([k, l]) => `<button type="button" role="radio" aria-checked="${(v.status || 'idee') === k}" class="${(v.status || 'idee') === k ? 'on' : ''}" data-iastat="${k}">${l}</button>`).join('')}</div><input type="hidden" id="ia-status" value="${esc(v.status || 'idee')}"></div>
+    <div class="f">Quand ?<label class="chk"><input type="checkbox" id="ia-any" ${any ? 'checked' : ''}> Dispo tout le temps</label>
+      <div id="ia-wsel" ${any ? 'hidden' : ''}><div class="ichips">${idChips('d', IDAYS, idSplit(v.days))}</div><div class="ichips">${idChips('p', IPER, idSplit(v.periods))}</div></div></div>
+    <label class="f">Zone<select id="ia-zone"><option value="">—</option>${IZONES.map(z => `<option ${v.zone === z ? 'selected' : ''}>${z}</option>`).join('')}</select></label>
+    <label class="f">Matériel nécessaire<textarea id="ia-gear" maxlength="800" placeholder="Un micro, le jeu de société de Thomas…&#10;(un élément par ligne)">${V('gear')}</textarea></label>
+    <div class="f"><label class="chk"><input type="checkbox" id="ia-spk" ${v.needs_speaker ? 'checked' : ''}> Besoin d’un·e intervenant·e</label><input id="ia-spkn" value="${V('speaker')}" maxlength="120" ${NOAUTO} placeholder="Qui ? (facultatif)" ${v.needs_speaker ? '' : 'hidden'}></div>
+    <label class="f">Description<textarea id="ia-desc" maxlength="1500" placeholder="Principe, règles, durée, idées de déroulé…">${V('description')}</textarea></label>
+    <p id="ia-err" class="mu" role="alert"></p>
+    <div class="ma">${x ? `<button type="button" class="btn sc ib" data-iadel="1" aria-label="Supprimer">${IC.trash}</button>` : ''}<button type="button" class="btn sc" data-iacancel="1">Annuler</button><button class="btn">Confirmer</button></div></form>`;
+  $('idmodal').classList.add('on'); if (!mob() && !x) $('ia-title').focus();
+}
+async function saveIdea(){
+  const title = $('ia-title').value.trim(); if (!title) return $('ia-err').textContent = 'Donne un titre à l’idée.';
+  const any = $('ia-any').checked, pick = n => [...document.querySelectorAll(`#idf [data-iac=${n}]:checked`)].map(i => i.value).join(',');
+  const row = {title, status:$('ia-status').value, when_any:any, days:any ? null : (pick('d') || null), periods:any ? null : (pick('p') || null), zone:$('ia-zone').value || null, gear:$('ia-gear').value.trim() || null, needs_speaker:$('ia-spk').checked, speaker:$('ia-spk').checked ? ($('ia-spkn').value.trim() || null) : null, description:$('ia-desc').value.trim() || null};
+  const btn = document.querySelector('#idf button:not([type])'); if (btn) btn.disabled = true;
+  const {data, error} = await (IDID ? db.from('idees').update(row).eq('id', IDID).select().single() : db.from('idees').insert(row).select().single());
+  if (error){ if (btn) btn.disabled = false; return $('ia-err').textContent = /schema cache|does not exist|Could not find/i.test(error.message) ? 'La table des idées n’existe pas encore : lance idees.sql dans Supabase (SQL Editor), puis réessaie.' : 'Non enregistré : ' + error.message; }
+  logAct(IDID ? 'a modifié' : 'a ajouté', 'idees', title);
+  S.idees = IDID ? S.idees.map(z => z.id === IDID ? data : z) : [...S.idees, data]; closeIdea(); ideaDraw(true);
+}
+$('idmodal').addEventListener('submit', e => { e.preventDefault(); saveIdea(); });
+$('idmodal').addEventListener('change', e => { if (e.target.id === 'ia-any') $('ia-wsel').hidden = e.target.checked; if (e.target.id === 'ia-spk') $('ia-spkn').hidden = !e.target.checked; });
+$('idmodal').addEventListener('click', async e => {
+  if (e.target.id === 'idmodal' || e.target.closest('[data-iacancel]')) return closeIdea();
+  const b = e.target.closest('[data-iastat]'); if (b){ $('ia-status').value = b.dataset.iastat; b.parentElement.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); }); return; }
+  if (e.target.closest('[data-iadel]')){
+    if (!await sure()) return;
+    const {error} = await db.from('idees').delete().eq('id', IDID); if (error) return $('ia-err').textContent = error.message;
+    const g = S.idees.find(z => z.id === IDID) || {}; logAct('a supprimé', 'idees', g.title); S.idees = S.idees.filter(z => z.id !== IDID); closeIdea(); ideaDraw(true);
+  }
+});
+$('app').addEventListener('click', e => {
+  const ip = e.target.closest('[data-iatoprog]'); if (ip) return iatoProg(ip.dataset.iatoprog);
+  const d = e.target.closest('[data-iaedit]'); if (d) return openIdea(S.idees.find(x => x.id === d.dataset.iaedit));
+  const t = e.target.closest('[data-idtab]'); if (t){ ideaTab = t.dataset.idtab; repDraw(false); }
+});
+$('app').addEventListener('keydown', e => { const d = e.target.closest && e.target.closest('[data-iaedit]'); if (d && e.key === 'Enter') openIdea(S.idees.find(x => x.id === d.dataset.iaedit)); });
 
 /* ---- Inventaire scéno ---- */
 const ITYPE = {deco:'Déco', mobilier:'Mobilier', outil:'Outils', matiere:'Matières premières'};
@@ -2851,7 +2948,7 @@ addEventListener('resize', () => { if (!sideOk() && $('sidep').classList.contain
 let pvT; window.addEventListener('resize', () => { const pl = document.getElementById('plan'); if (pl && pl.dataset.nc && +pl.dataset.nc !== (mob() ? 4 : 6) && typeof rview !== 'undefined' && rview === 'table') drawTable(pl); clearTimeout(pvT); pvT = setTimeout(() => { if (PV && PV.doc) pvDraw(); }, 250); });
 
 /* ---- Historique des modifications + identité par appareil ---- */
-const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch', inventory:'Inventaire', repertoire:'Répertoire', programme:'Programme'};
+const SECT = {settings:'Moodboard', tasks:'Rétroplanning', budget_lines:'Compta', budget_est:'Budget', guests:'Festivaliers', meetings:'Comptes rendus', docs:'Documentation', merch:'Merch', inventory:'Inventaire', repertoire:'Répertoire', programme:'Programme', idees:'Boîte à idées'};
 function whoGet(){ try { return localStorage.getItem('astrolab-who'); } catch (e) { return null; } }
 async function loadAct(){
   const {data} = await db.from('activity').select('*').order('created_at', {ascending:false}).limit(300);
